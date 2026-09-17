@@ -85,24 +85,39 @@ constructor(
         activeFolder = folder
 
         val folderIcon = folder.folderIcon
-        val folderNameVisibility: Int = folderIcon.folderName.visibility
+        val folderName = folderIcon.folderName
+        val folderNameVisibility = folderName.visibility
         val isIconVisible = folderIcon.iconVisible
 
-        folderIcon.setTextVisible(false)
-        folderIcon.setIconVisible(false)
-
         try {
+            folderName.visibility = View.INVISIBLE
+            folderIcon.setIconVisible(false)
+
             val dragLayer = activityContext.dragLayer
-            val canvas =
-                workspaceBlurRenderNode.beginRecording(dragLayer.getWidth(), dragLayer.getHeight())
+
+            // Exclude other folders attached to the drag layer to protect against
+            // a possible RenderThread crash
+            val openFolders =
+                (0 until dragLayer.childCount).mapNotNull { dragLayer.getChildAt(it) as? Folder }
+            openFolders.forEach { it.visibility = View.INVISIBLE }
+
             try {
-                dragLayer.drawForBlur(canvas)
+                val canvas =
+                    workspaceBlurRenderNode.beginRecording(dragLayer.width, dragLayer.height)
+                try {
+                    dragLayer.drawForBlur(canvas)
+                } finally {
+                    workspaceBlurRenderNode.endRecording()
+                }
+                workspaceBlurRenderNode.setPosition(0, 0, dragLayer.width, dragLayer.height)
             } finally {
-                workspaceBlurRenderNode.endRecording()
+                openFolders.forEach {
+                    it.visibility = View.VISIBLE
+                    it.invalidate()
+                }
             }
-            workspaceBlurRenderNode.setPosition(0, 0, dragLayer.getWidth(), dragLayer.getHeight())
         } finally {
-            folderIcon.folderName.visibility = folderNameVisibility
+            folderName.visibility = folderNameVisibility
             folderIcon.setIconVisible(isIconVisible)
         }
     }
