@@ -217,7 +217,7 @@ public class MemInfoView extends TextView implements Insettable {
         setOnClickListener(view -> {
             Intent intent = new Intent(Intent.ACTION_MAIN);
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            intent.setClassName("com.android.settings", "com.android.settings.Settings$DevRunningServicesActivity");
+            intent.setClassName("com.android.settings", "com.android.settings.Settings$RunningServicesActivity");
             context.startActivity(intent);
         });
     }
