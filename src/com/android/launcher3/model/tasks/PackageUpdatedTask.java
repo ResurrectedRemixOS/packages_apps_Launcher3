@@ -43,6 +43,7 @@ import com.android.launcher3.model.BgDataModel;
 import com.android.launcher3.model.ModelTaskController;
 import com.android.launcher3.model.data.AppInfo;
 import com.android.launcher3.model.data.ItemInfo;
+import com.android.launcher3.model.data.ItemInfoWithIcon;
 import com.android.launcher3.model.data.LauncherAppWidgetInfo;
 import com.android.launcher3.model.data.WorkspaceItemInfo;
 import com.android.launcher3.pm.UserCache;
@@ -104,11 +105,12 @@ public class PackageUpdatedTask implements ModelUpdateTask {
         final HashMap<String, List<LauncherActivityInfo>> activitiesLists = new HashMap<>();
         boolean needsRestart = false;
         for (String packageName : mPackages) {
+            if (isTargetPackage(packageName) && !isInstalled(appsList, packageName)) {
+                needsRestart = true;
+            }
             iconCache.updateIconsForPkg(packageName, mUser);
             activitiesLists.put(packageName, appsList.updatePackage(context, packageName, mUser));
         }
-
-        needsRestart = mPackages.stream().anyMatch(this::isTargetPackage);
 
         taskController.bindApplicationsIfNeeded();
 
@@ -238,6 +240,19 @@ public class PackageUpdatedTask implements ModelUpdateTask {
             Toast.makeText(context, R.string.updating_launcher_components, Toast.LENGTH_SHORT).show();
             Utilities.restart();
         }
+    }
+
+    private boolean isInstalled(AllAppsList appsList, String packageName) {
+        for (AppInfo info : appsList.data) {
+            if (info.componentName != null
+                    && packageName.equals(info.componentName.getPackageName())
+                    && mUser.equals(info.user)
+                    && (info.runtimeStatusFlags
+                            & ItemInfoWithIcon.FLAG_SHOW_DOWNLOAD_PROGRESS_MASK) == 0) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private boolean isTargetPackage(String packageName) {
