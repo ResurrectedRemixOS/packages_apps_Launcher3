@@ -571,4 +571,38 @@
 
     </grid-option>
 
+    <grid-option
+        launcher:name="6_by_10"
+        launcher:numRows="10"
+        launcher:numColumns="6"
+        launcher:numFolderRows="6"
+        launcher:numFolderColumns="4"
+        launcher:numHotseatIcons="6"
+        launcher:dbFile="launcher_6_by_10.db"
+        launcher:isScalable="true"
+        launcher:inlineNavButtonsEndSpacing="@dimen/taskbar_button_margin_split"
+        launcher:defaultLayoutId="@xml/default_workspace_6x7"
+        launcher:deviceCategory="phone|multi_display" >
+
+        <display-option
+            launcher:allAppsBorderSpace="16.0"
+            launcher:allAppsCellHeight="104.0"
+            launcher:allAppsCellWidth="61.0"
+            launcher:allAppsIconSize="57.0"
+            launcher:allAppsIconTextSize="12.0"
+            launcher:borderSpace="16.0"
+            launcher:borderSpaceVertical="4.0"
+            launcher:canBeDefault="true"
+            launcher:horizontalMargin="22.0"
+            launcher:iconImageSize="42.0"
+            launcher:iconSizeLandscape="42.0"
+            launcher:iconTextSize="11.0"
+            launcher:minCellHeight="69.2"
+            launcher:minCellWidth="61.0"
+            launcher:minHeightDps="750.0"
+            launcher:minWidthDps="387.0"
+            launcher:name="Pixel 2020" />
+
+    </grid-option>
+
 </profiles>
