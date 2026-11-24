@@ -231,6 +231,9 @@ final class BigFolderPager {
     /** The app was dropped in: keep its page until it lands. */
     void onDropped() {
         mIcon.removeCallbacks(mDropHoverEnd);
+        if (mSettleAnimator != null) {
+            mSettleAnimator.end();
+        }
         mDropHovering = false;
     }
 
@@ -247,7 +250,9 @@ final class BigFolderPager {
     }
 
     private void returnToFirstPage() {
-        animateToPage(0, () -> mPreview.setDropPending(false));
+        animateToPage(0, () -> {
+            if (!mDropHovering) mPreview.setDropPending(false);
+        });
     }
 
     private void showDots() {
