@@ -225,6 +225,12 @@ public abstract class SwipeUpAnimationLogic implements
             return cropRectF.width() / 2f;
         }
 
+        /** Returns the window's springs, or null for the stock ones. */
+        @Nullable
+        public DefaultSpringConfig getSpringConfig(RectF startRect, RectF targetRect) {
+            return null;
+        }
+
         public abstract @NonNull AnimatorPlaybackController createActivityAnimationToHome();
 
         public void setSwipeVelocity(float velocity) {
@@ -401,7 +407,10 @@ public abstract class SwipeUpAnimationLogic implements
         boolean useTaskbarHotseatParams =
                 mDp.getDeviceProperties().getTaskbarConfiguration().isTaskbarPresent()
                 && homeAnimationFactory.isInHotseat();
-        RectFSpringAnim anim = new RectFSpringAnim(useTaskbarHotseatParams
+        DefaultSpringConfig springConfig =
+                homeAnimationFactory.getSpringConfig(startRect, targetRect);
+        RectFSpringAnim anim = new RectFSpringAnim(springConfig != null ? springConfig
+                : useTaskbarHotseatParams
                 ? new TaskbarHotseatSpringConfig(mContext, mDp, startRect, targetRect)
                 : (homeAnimationFactory.isWidget()
                         ? new WidgetSpringConfig(mContext, mDp, startRect, targetRect)
