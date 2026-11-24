@@ -450,6 +450,8 @@ constructor(@ApplicationContext private val encryptedContext: Context) {
 
         @JvmField val FOLDERS_START_BIG = backedUpItem("pref_folders_start_big", false)
 
+        @JvmField val SMALL_FOLDER_NINE_APPS = backedUpItem("pref_small_folder_nine_apps", true)
+
         @JvmField val SHOW_HOTSEAT_QSB = backedUpItem("pref_show_hotseat_qsb", false)
 
         @JvmField val DOCK_SEARCH_WIDGET = backedUpItem("pref_dock_search_widget", "")

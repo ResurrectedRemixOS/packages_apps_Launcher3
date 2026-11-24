@@ -494,7 +494,7 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
 
         // This will animate the dragView (srcView) into the new folder
         onDrop(srcInfo, d, dstRect, scaleRelativeToDragLayer, 1,
-                false /* itemReturnedOnFailedDrop */);
+                false /* itemReturnedOnFailedDrop */, true /* creating */);
     }
 
     public void performDestroyAnimation(Runnable onCompleteRunnable) {
@@ -510,7 +510,8 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
     }
 
     private void onDrop(final ItemInfo item, DragObject d, Rect finalRect,
-            float scaleRelativeToDragLayer, int index, boolean itemReturnedOnFailedDrop) {
+            float scaleRelativeToDragLayer, int index, boolean itemReturnedOnFailedDrop,
+            boolean creating) {
         item.cellX = -1;
         item.cellY = -1;
         DragView animateView = d.dragView;
@@ -541,7 +542,7 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
 
             boolean usesWorkspacePreview = usesWorkspacePreviewLayout();
             PreviewDropAnimationTarget target = usesWorkspacePreview
-                    ? prepareWorkspacePreviewDrop(item, index)
+                    ? prepareWorkspacePreviewDrop(item, index, creating)
                     : prepareLegacyPreviewDrop(
                             item, index, itemReturnedOnFailedDrop);
 
@@ -609,7 +610,7 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
     }
 
     private PreviewDropAnimationTarget prepareWorkspacePreviewDrop(
-            ItemInfo item, int index) {
+            ItemInfo item, int index, boolean creating) {
         FolderPreviewLayout.Snapshot oldSnapshot =
                 mPreviewItemManager.calculateWorkspacePreviewSnapshot();
 
@@ -620,7 +621,7 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
         FolderPreviewLayout.Snapshot newSnapshot =
                 mPreviewItemManager.calculateWorkspacePreviewSnapshot();
         mPreviewItemManager.animateWorkspacePreviewSnapshot(
-                oldSnapshot, newSnapshot, item);
+                oldSnapshot, newSnapshot, item, creating);
 
         FolderPreviewLayout.ItemPlacement placement =
                 mPreviewItemManager.findWorkspacePreviewPlacement(
@@ -958,7 +959,7 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
         mPager.onDropped();
         onDrop(item, d, null, 1.0f,
                 itemReturnedOnFailedDrop ? item.rank : mInfo.getContents().size(),
-                itemReturnedOnFailedDrop
+                itemReturnedOnFailedDrop, false
         );
     }
 
@@ -1583,7 +1584,7 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
         String folder_type = getContext().getString(
                 HomeScreenFilesUtils.isFeatureEnabled() ? R.string.app_folder_type_name
                         : R.string.folder_type_name);
-        if (size < MAX_NUM_ITEMS_IN_PREVIEW) {
+        if (size < MAX_NUM_ITEMS_IN_PREVIEW || usesWorkspacePreviewLayout()) {
             return getContext().getString(hasDot()
                             ? R.string.apps_folder_name_format_exact_with_dot
                             : R.string.apps_folder_name_format_exact,

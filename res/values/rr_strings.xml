@@ -73,4 +73,7 @@
     <string name="big_folder_category_title">Folders</string>
     <string name="big_folder_start_big_title">New folders start big</string>
     <string name="big_folder_start_big_summary">When you drop one app on another, the new folder takes 2×2 if the page has room</string>
+    <string name="big_folder_small_nine_title">Small folders</string>
+    <string name="big_folder_small_nine_on">Show 9 apps on the home screen</string>
+    <string name="big_folder_small_nine_off">Show 4 apps</string>
 </resources>
