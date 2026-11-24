@@ -3020,7 +3020,14 @@ public class Workspace<T extends View & PageIndicator> extends PagedView<T>
             int reorderX = mTargetCell[0];
             int reorderY = mTargetCell[1];
 
-            setCurrentDropOverCell(mTargetCell[0], mTargetCell[1]);
+            if (mDragMode == DRAG_MODE_ADD_TO_FOLDER && mDragOverFolderIcon != null
+                    && mDragTargetLayout.getChildAt(mTargetCell[0], mTargetCell[1])
+                            == mDragOverFolderIcon) {
+                mDragOverX = mTargetCell[0];
+                mDragOverY = mTargetCell[1];
+            } else {
+                setCurrentDropOverCell(mTargetCell[0], mTargetCell[1]);
+            }
 
             float targetCellDistance = mDragTargetLayout.getDistanceFromWorkspaceCellVisualCenter(
                     mDragViewVisualCenter[0], mDragViewVisualCenter[1], mTargetCell);
