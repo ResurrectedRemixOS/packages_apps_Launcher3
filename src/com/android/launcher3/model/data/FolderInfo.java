@@ -160,6 +160,17 @@ public class FolderInfo extends CollectionInfo {
         }
     }
 
+    public int getOptionField(int mask, int shift) {
+        return (options & mask) >>> shift;
+    }
+
+    public void setOptionField(int mask, int shift, int value, @Nullable IModelWriter writer) {
+        int next = (options & ~mask) | ((value << shift) & mask);
+        if (next == options) return;
+        options = next;
+        if (writer != null) writer.updateItemInDatabase(this);
+    }
+
     @Override
     protected String dumpProperties() {
         return String.format("%s; labelState=%s", super.dumpProperties(), getLabelState());
@@ -233,6 +244,7 @@ public class FolderInfo extends CollectionInfo {
         super.copyFrom(info);
         if (info instanceof FolderInfo fi) {
             contents.addAll(fi.getContents());
+            options = fi.options;
         }
     }
 
