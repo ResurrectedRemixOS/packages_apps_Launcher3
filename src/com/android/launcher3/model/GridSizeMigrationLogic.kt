@@ -15,6 +15,7 @@
  */
 package com.android.launcher3.model
 
+import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.graphics.Point
@@ -34,6 +35,7 @@ import com.android.launcher3.logging.StatsLogManager.LauncherEvent.LAUNCHER_STAN
 import com.android.launcher3.logging.StatsLogManager.LauncherEvent.LAUNCHER_STANDARD_ONE_GRID_MIGRATION
 import com.android.launcher3.logging.StatsLogManager.StatsLogManagerFactory
 import com.android.launcher3.model.GridSizeMigrationDBController.isOneGridMigration
+import com.android.launcher3.model.data.FolderInfo
 import com.android.launcher3.model.data.ItemInfo
 import com.android.launcher3.provider.LauncherDbUtils.SQLiteTransaction
 import com.android.launcher3.provider.LauncherDbUtils.copyTable
@@ -209,6 +211,7 @@ constructor(
         }
 
         val remainingDstHotseatItems = destReader.loadHotseatEntries()
+        keepFolderState(srcHotseatItems, remainingDstHotseatItems, srcReader, destReader)
 
         placeHotseatItems(
             itemsToBeAdded,
@@ -293,6 +296,7 @@ constructor(
         }
 
         val remainingDstWorkspaceItems = destReader.loadAllWorkspaceEntries()
+        keepFolderState(srcWorkspaceItems, remainingDstWorkspaceItems, srcReader, destReader)
         placeWorkspaceItems(
             workspaceToBeAdded,
             remainingDstWorkspaceItems,
@@ -464,6 +468,44 @@ constructor(
         return entryCountDiff
     }
 
+    private fun keepFolderState(
+        src: List<DbEntry>,
+        dest: List<DbEntry>,
+        srcReader: DbReader,
+        destReader: DbReader,
+    ) {
+        val unmatched = src.filterTo(ArrayList()) { it.itemType == Favorites.ITEM_TYPE_FOLDER }
+        for (entry in dest) {
+            if (entry.itemType != Favorites.ITEM_TYPE_FOLDER) continue
+            val i = unmatched.indexOf(entry)
+            if (i < 0) continue
+            val state = readOptions(srcReader, unmatched.removeAt(i).id) and FOLDER_STATE
+            val options = readOptions(destReader, entry.id)
+            if ((options and FOLDER_STATE) == state) continue
+            destReader.mDb.update(
+                destReader.mTableName,
+                ContentValues().apply {
+                    put(Favorites.OPTIONS, (options and FOLDER_STATE.inv()) or state)
+                },
+                "${Favorites._ID} = ${entry.id}",
+                null,
+            )
+        }
+    }
+
+    private fun readOptions(reader: DbReader, id: Int): Int =
+        reader.mDb
+            .query(
+                reader.mTableName,
+                arrayOf(Favorites.OPTIONS),
+                "${Favorites._ID} = $id",
+                null,
+                null,
+                null,
+                null,
+            )
+            .use { if (it.moveToFirst()) it.getInt(0) else 0 }
+
     private fun solveHotseatPlacement(
         hotseatSize: Int,
         placedHotseatItems: List<DbEntry>,
@@ -581,5 +623,7 @@ constructor(
     companion object {
         private const val TAG = "GridSizeMigrationLogic"
         private const val DEBUG = true
+        private const val FOLDER_STATE =
+            FolderInfo.LAYOUT_MASK or FolderInfo.FLAG_LOCKED or FolderInfo.STYLE_MASK
     }
 }

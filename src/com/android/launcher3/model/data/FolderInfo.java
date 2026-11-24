@@ -70,6 +70,25 @@ public class FolderInfo extends CollectionInfo {
 
     public static final int FLAG_LOCKED = 0x00000100;
 
+    public static final int STYLE_GLASS_SHIFT = 9;
+    public static final int STYLE_GLASS_MASK = 0x00000600;
+    public static final int STYLE_OPACITY_SHIFT = 11;
+    public static final int STYLE_OPACITY_MASK = 0x00007800;
+    public static final int STYLE_COLOR_SHIFT = 15;
+    public static final int STYLE_COLOR_MASK = 0x00038000;
+    public static final int STYLE_BORDER = 0x00040000;
+    public static final int STYLE_CORNERS_SHIFT = 19;
+    public static final int STYLE_CORNERS_MASK = 0x00380000;
+    public static final int STYLE_ICON_SIZE_SHIFT = 22;
+    public static final int STYLE_ICON_SIZE_MASK = 0x01C00000;
+    public static final int STYLE_APP_NAMES = 0x02000000;
+    public static final int STYLE_HIDE_NAME = 0x04000000;
+    public static final int STYLE_NO_NAME_SHADOW = 0x08000000;
+    public static final int STYLE_BADGES_SHIFT = 28;
+    public static final int STYLE_BADGES_MASK = 0x30000000;
+    public static final int STYLE_TAP_OPENS_FOLDER = 0x40000000;
+    public static final int STYLE_MASK = 0x7FFFFE00;
+
     /**
      * Different states of folder label.
      */

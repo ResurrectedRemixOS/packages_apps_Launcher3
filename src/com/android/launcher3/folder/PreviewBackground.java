@@ -67,7 +67,6 @@ import com.android.launcher3.views.ActivityContext;
 public class PreviewBackground extends DelegatedCellDrawing {
 
     private static final boolean DRAW_SHADOW = false;
-    private static final boolean DRAW_STROKE = false;
 
     @VisibleForTesting protected static final int CONSUMPTION_ANIMATION_DURATION = 100;
 
@@ -79,6 +78,9 @@ public class PreviewBackground extends DelegatedCellDrawing {
     private static final float BIG_CARD_CORNER = 0.35f;
     private static final float BIG_CARD_MIN_MARGIN = 0.11f;
     private static final float BIG_CARD_ACCEPT_SCALE = 1.03f;
+
+    private static final float BORDER_WIDTH = 1.5f;
+    private static final int BORDER_ALPHA = 0x66;
 
     private final Context mContext;
     private final PorterDuffXfermode mShadowPorterDuffXfermode
@@ -104,12 +106,13 @@ public class PreviewBackground extends DelegatedCellDrawing {
     private int mPlainColor;
     private int mLastFill;
     private int mOptions;
+    private boolean mBorder;
+    private float mCornerFactor = 1f;
     private boolean mGlassAllowed = true;
     private boolean mGlassDrawn;
     private BlurBackgroundHelper mBlurHelper;
     private final BlurBackgroundHelper.FolderCardPaint mCardPaint =
             new BlurBackgroundHelper.FolderCardPaint();
-    private int mStrokeColor;
     private float mStrokeWidth;
     private int mStrokeAlpha = MAX_BG_OPACITY;
     private int mShadowAlpha = 255;
@@ -273,10 +276,9 @@ public class PreviewBackground extends DelegatedCellDrawing {
         mShape = shape;
 
         TypedArray ta = context.getTheme().obtainStyledAttributes(R.styleable.FolderIconPreview);
-        mStrokeColor = ta.getColor(R.styleable.FolderIconPreview_folderIconBorderColor, 0);
         mBgColor = ta.getColor(R.styleable.FolderIconPreview_folderPreviewColor, 0);
         ta.recycle();
-        mPlainColor = mBgColor;
+        mPlainColor = FolderStyle.plainColor(mContext, mOptions, mBgColor);
         mLastFill = mPlainColor;
         mBlurHelper = activity.getActivityComponent().getBlurBackgroundHelper();
 
@@ -461,8 +463,12 @@ public class PreviewBackground extends DelegatedCellDrawing {
     }
 
     void setCardInputs(int options, boolean allowGlass) {
-        mOptions = options;
         mGlassAllowed = allowGlass;
+        if (options == mOptions) return;
+        mOptions = options;
+        mPlainColor = FolderStyle.plainColor(mContext, options, mBgColor);
+        mBorder = FolderStyle.border(options);
+        mCornerFactor = FolderStyle.cornerFactor(options);
     }
 
     public void setGlassAllowed(boolean allowed) {
@@ -521,6 +527,10 @@ public class PreviewBackground extends DelegatedCellDrawing {
             return Math.min(bounds.width(), bounds.height()) / 2f;
         }
         if (mIsBigCard) {
+            float half = Math.min(bounds.width(), bounds.height()) / 2f;
+            if (mCornerFactor == FolderStyle.CORNER_MAX) {
+                return half;
+            }
             // A big card keeps round corners of one size, never a stretched shape.
             float radius = previewSize * BIG_CARD_CORNER * scale;
             if (shape instanceof ShapeDelegate.RoundedSquare roundedSquare
@@ -528,7 +538,7 @@ public class PreviewBackground extends DelegatedCellDrawing {
                 radius = Math.min(radius,
                         previewSize / 2f * roundedSquare.getRadiusRatio() * scale);
             }
-            return Math.min(radius, Math.min(bounds.width(), bounds.height()) / 2f);
+            return Math.min(radius * mCornerFactor, half);
         }
         if (!(shape instanceof ShapeDelegate.RoundedSquare roundedSquare)) {
             return 0f;
@@ -668,7 +678,7 @@ public class PreviewBackground extends DelegatedCellDrawing {
     }
 
     public void animateBackgroundStroke() {
-        if (!DRAW_STROKE) {
+        if (!mBorder) {
             return;
         }
 
@@ -688,15 +698,17 @@ public class PreviewBackground extends DelegatedCellDrawing {
     }
 
     public void drawBackgroundStroke(Canvas canvas) {
-        if (!DRAW_STROKE) {
+        if (!mBorder) {
             return;
         }
-        mPaint.setColor(setColorAlphaBound(mStrokeColor, mStrokeAlpha));
+        mPaint.setColor(setColorAlphaBound(getContentColor(),
+                Math.round(BORDER_ALPHA * mStrokeAlpha / 255f)));
         mPaint.setStyle(Paint.Style.STROKE);
-        mPaint.setStrokeWidth(mStrokeWidth);
+        float width = BORDER_WIDTH * mStrokeWidth;
+        mPaint.setStrokeWidth(width);
 
         RectF bounds = getBoundsAtScale(mScale);
-        bounds.inset(1f, 1f);
+        bounds.inset(width / 2f, width / 2f);
         drawShapeInBounds(canvas, bounds, mScale, mPaint);
     }
 

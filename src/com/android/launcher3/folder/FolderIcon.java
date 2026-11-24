@@ -106,6 +106,7 @@ import com.android.launcher3.util.SafeCloseable;
 import com.android.launcher3.util.Themes;
 import com.android.launcher3.util.Thunk;
 import com.android.launcher3.views.ActivityContext;
+import com.android.launcher3.views.DoubleShadowBubbleTextView;
 import com.android.launcher3.views.FloatingIconViewCompanion;
 import com.android.launcher3.widget.PendingAddShortcutInfo;
 
@@ -240,8 +241,16 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
     private boolean mRequestedTextVisible = true;
 
     private boolean shouldShowFolderName() {
+        return hasFolderNameRoom() && !FolderStyle.hideName(getFolderOptions());
+    }
+
+    private boolean hasFolderNameRoom() {
         return mFolderName != null && mRequestedTextVisible
                 && mFolderName.shouldShowLabel();
+    }
+
+    int getFolderOptions() {
+        return mInfo != null ? mInfo.options : 0;
     }
 
     int getCurrentSpanX() {
@@ -393,6 +402,7 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
         icon.setCustomActionsListener(WorkspaceItemCustomActionsListener.INSTANCE);
         icon.mInfo = folderInfo;
         icon.mActivity = activity;
+        icon.applyNameShadow();
         icon.mDotRenderer = new DotRenderer(
                 grid.getWorkspaceProfile().getIconSizePx()
         );
@@ -1217,6 +1227,19 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
         invalidate();
     }
 
+    public void onStyleChanged() {
+        applyNameShadow();
+        updateTextVisibility();
+        requestLayout();
+        invalidate();
+    }
+
+    private void applyNameShadow() {
+        if (mFolderName instanceof DoubleShadowBubbleTextView name) {
+            name.setShadowsDisabled(FolderStyle.noNameShadow(getFolderOptions()));
+        }
+    }
+
     public void onCustomThumbnailChanged() {
         onCustomThumbnailChanged(false);
     }
@@ -1319,11 +1342,15 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
 
     /** A big folder puts the dots on its apps instead of on its corner. */
     boolean shouldDrawItemDots() {
-        return !mForceHideDot && isMultiSpanFolder() && !FolderLock.isSealed(mInfo);
+        return !mForceHideDot && isMultiSpanFolder() && !FolderLock.isSealed(mInfo)
+                && FolderStyle.badges(getFolderOptions()) != FolderStyle.BADGES_NONE;
     }
 
     public void drawDot(Canvas canvas) {
-        if (isMultiSpanFolder() || FolderLock.isSealed(mInfo)) return;
+        if (isMultiSpanFolder() || FolderLock.isSealed(mInfo)
+                || FolderStyle.badges(getFolderOptions()) == FolderStyle.BADGES_NONE) {
+            return;
+        }
         if (!mForceHideDot && ((mDotInfo != null && mDotInfo.hasDot()) || mDotScale > 0)) {
             Rect iconBounds = mDotParams.iconBounds;
             // FolderIcon draws the icon to be top-aligned (with padding) & horizontally-centered
@@ -1349,13 +1376,13 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
 
     private boolean shouldShowNotificationCount() {
         return mDotInfo != null && mDotInfo.hasDot()
-                && LauncherPrefs.NOTIFICATION_BADGE_COUNT.get(getContext());
+                && FolderStyle.counts(getContext(), getFolderOptions());
     }
 
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         updateTextVisibility();
-        boolean shouldShowLabel = shouldShowFolderName();
+        boolean shouldShowLabel = hasFolderNameRoom();
         boolean shouldCenterIcon = mActivity.getDeviceProfile().getWorkspaceProfile()
                 .getIconCenterVertically();
         if (shouldCenterIcon || !shouldShowLabel) {

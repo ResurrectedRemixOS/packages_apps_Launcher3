@@ -43,6 +43,7 @@ import com.android.launcher3.R;
 public class DoubleShadowBubbleTextView extends BubbleTextView {
 
     private final ShadowInfo mShadowInfo;
+    private boolean mShadowsDisabled;
 
     public DoubleShadowBubbleTextView(Context context) {
         this(context, null);
@@ -138,7 +139,17 @@ public class DoubleShadowBubbleTextView extends BubbleTextView {
         drawRunningAppIndicatorIfNecessary(canvas);
     }
 
+    public void setShadowsDisabled(boolean disabled) {
+        if (mShadowsDisabled == disabled) return;
+        mShadowsDisabled = disabled;
+        invalidate();
+    }
+
     private boolean skipDoubleShadow() {
+        if (mShadowsDisabled) {
+            getPaint().clearShadowLayer();
+            return true;
+        }
         int textAlpha = Color.alpha(getCurrentTextColor());
         int keyShadowAlpha = Color.alpha(mShadowInfo.getKeyShadowColor());
         int ambientShadowAlpha = Color.alpha(mShadowInfo.getAmbientShadowColor());
