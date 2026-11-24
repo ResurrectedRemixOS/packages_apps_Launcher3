@@ -69,6 +69,7 @@
     <string name="big_folder_layout_grid">3 by 3</string>
     <string name="big_folder_layout_large">2 by 2</string>
     <string name="big_folder_layout_hierarchical">One large app</string>
+    <string name="big_folder_layout_circle">Circle</string>
     <!-- Shown once, under a home screen folder that has more apps than fit -->
     <string name="big_folder_swipe_tip">Swipe left in the folder for more apps</string>
     <!-- Same tip for right-to-left languages, where the next page is on the left -->

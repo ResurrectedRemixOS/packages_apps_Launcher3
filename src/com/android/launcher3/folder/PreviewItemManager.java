@@ -142,6 +142,10 @@ public class PreviewItemManager {
     private FolderPreviewLayout.Snapshot mFirstPageSnapshot;
     private FolderPreviewLayout.Snapshot mNeighborSnapshot;
     private final Paint mHolderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private Drawable mCenterButtonIcon;
+    private float mCenterButtonAlpha;
+    private ValueAnimator mCenterButtonAnim;
+    private final Rect mCardBounds = new Rect();
     private final Path mCardPath = new Path();
     private final Paint mPageDotPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final float mPageDotRadius;
@@ -339,6 +343,10 @@ public class PreviewItemManager {
                 rows = spanY;
             } else if (layout == FolderInfo.LAYOUT_HIERARCHICAL) {
                 kind = FolderPreviewLayout.Kind.HIERARCHICAL;
+            } else if (layout == FolderInfo.LAYOUT_CIRCLE) {
+                return new FolderPreviewLayout.Spec(FolderPreviewLayout.Kind.CIRCLE,
+                        FolderPreviewLayout.CIRCLE_SIZE, 1,
+                        FolderPreviewLayout.CardShape.CIRCLE, false);
             }
         }
         return new FolderPreviewLayout.Spec(kind, columns, rows,
@@ -667,6 +675,7 @@ public class PreviewItemManager {
             // A page swipe: both pages slide inside the card.
             bg.getDrawnShapePath(mCardPath);
             canvas.clipPath(mCardPath);
+            drawCenterButton(canvas, bg, firstPageOffset.x + mPageOffset, firstPageOffset.y);
             drawStackHolders(canvas, mFirstPageSnapshot, bg,
                     firstPageOffset.x + mPageOffset, firstPageOffset.y);
             drawParams(canvas, mFirstPageParams,
@@ -677,6 +686,8 @@ public class PreviewItemManager {
                 float pageWidth = getPageWidth();
                 float neighborOffset = mPageOffset > 0
                         ? mPageOffset - pageWidth : mPageOffset + pageWidth;
+                drawCenterButton(canvas, bg, firstPageOffset.x + neighborOffset,
+                        firstPageOffset.y);
                 drawStackHolders(canvas, mNeighborSnapshot, bg,
                         firstPageOffset.x + neighborOffset, firstPageOffset.y);
                 drawParams(canvas, mNeighborPageParams,
@@ -693,6 +704,7 @@ public class PreviewItemManager {
                         || Math.abs(firstPageItemsTransX) > mClipThreshold
                         || mIcon.usesWorkspacePreviewLayout())
                 && !mIcon.isMultiSpanFolder();
+        drawCenterButton(canvas, bg, firstPageOffset.x, firstPageOffset.y);
         drawStackHolders(canvas, mFirstPageSnapshot, bg, firstPageOffset.x, firstPageOffset.y);
         drawParams(
                 canvas,
@@ -721,6 +733,50 @@ public class PreviewItemManager {
             shape.drawShape(canvas, slot.left + dx, slot.top + dy, slot.width() / 2f,
                     mHolderPaint);
         }
+    }
+
+    private void drawCenterButton(Canvas canvas, PreviewBackground bg, float originX,
+            float originY) {
+        if (mCenterButtonAlpha <= 0f || !mIcon.isMultiSpanFolder()) return;
+        bg.getBounds(mCardBounds);
+        float button = FolderPreviewLayout.CIRCLE_BUTTON_SHARE
+                * Math.min(mCardBounds.width(), mCardBounds.height());
+        float centerX = mCardBounds.exactCenterX() + originX - bg.getPreviewLeft();
+        float centerY = mCardBounds.exactCenterY() + originY - bg.getPreviewTop();
+        int content = bg.getContentColor();
+        mHolderPaint.setColor(ColorUtils.setAlphaComponent(content,
+                Math.round(0x1F * mCenterButtonAlpha)));
+        canvas.drawCircle(centerX, centerY, button / 2f, mHolderPaint);
+        if (mCenterButtonIcon == null) {
+            mCenterButtonIcon = mContext.getDrawable(R.drawable.ic_big_folder_open).mutate();
+        }
+        int size = Math.round(button / 2f);
+        mCenterButtonIcon.setBounds(0, 0, size, size);
+        mCenterButtonIcon.setTint(ColorUtils.setAlphaComponent(content,
+                Math.round(0xCC * mCenterButtonAlpha)));
+        canvas.save();
+        canvas.translate(centerX - size / 2f, centerY - size / 2f);
+        mCenterButtonIcon.draw(canvas);
+        canvas.restore();
+    }
+
+    private void updateCenterButton(FolderPreviewLayout.Snapshot snapshot, boolean animate) {
+        float alpha = snapshot.getCenterButton() != null ? 1f : 0f;
+        if (mCenterButtonAnim != null) {
+            mCenterButtonAnim.cancel();
+            mCenterButtonAnim = null;
+        }
+        if (!animate || mCenterButtonAlpha == alpha) {
+            mCenterButtonAlpha = alpha;
+            return;
+        }
+        mCenterButtonAnim = ValueAnimator.ofFloat(mCenterButtonAlpha, alpha);
+        mCenterButtonAnim.addUpdateListener(animation -> {
+            mCenterButtonAlpha = (float) animation.getAnimatedValue();
+            onParamsChanged();
+        });
+        mCenterButtonAnim.setDuration(DROP_IN_ANIMATION_DURATION);
+        mCenterButtonAnim.start();
     }
 
     private void drawPageDecor(Canvas canvas, @Nullable FolderPreviewLayout.Snapshot snapshot,
@@ -1005,6 +1061,7 @@ public class PreviewItemManager {
         mFirstPageParams.clear();
         mFirstPageParams.addAll(nextParams);
         mFirstPageSnapshot = newSnapshot;
+        updateCenterButton(newSnapshot, true);
         onParamsChanged();
     }
 
@@ -1041,6 +1098,7 @@ public class PreviewItemManager {
         }
         if (params == mFirstPageParams) {
             mFirstPageSnapshot = snapshot;
+            updateCenterButton(snapshot, false);
         } else if (params == mNeighborPageParams) {
             mNeighborSnapshot = snapshot;
         }

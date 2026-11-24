@@ -466,6 +466,11 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
         return mTouchArea.contains((int) x, (int) y);
     }
 
+    public boolean isPointInDropArea(float x, float y) {
+        mBackground.getDropBounds(mTouchArea);
+        return mTouchArea.contains((int) x, (int) y);
+    }
+
     private boolean isPointInFolderName(float x, float y) {
         if (!shouldShowFolderName()) return false;
         mTouchArea.set(mFolderName.getLeft(), mFolderName.getTop(), mFolderName.getRight(),

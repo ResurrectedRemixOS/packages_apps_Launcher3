@@ -19,12 +19,16 @@ package com.android.launcher3.folder
 import android.graphics.RectF
 import com.android.launcher3.icons.IconNormalizer.ICON_VISIBLE_AREA_FACTOR
 import com.android.launcher3.model.data.ItemInfo
+import kotlin.math.PI
+import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.roundToInt
+import kotlin.math.sin
 
 object FolderPreviewLayout {
 
     const val STACK_SIZE = 4
+    const val CIRCLE_SIZE = 8
 
     // A big folder's padding, as a share of its card's shorter side, and how much of each app's
     // share of the card the app's icon fills.
@@ -36,6 +40,10 @@ object FolderPreviewLayout {
     private const val NINE_ROUND_ICON_SHARE = 0.18f
     private const val NINE_GAP_RATIO = 0.38f
     private const val NINE_ROUND_GAP_RATIO = 0.20f
+
+    private const val CIRCLE_ICON_SHARE = 0.20f
+    private const val CIRCLE_MARGIN = 0.06f
+    const val CIRCLE_BUTTON_SHARE = 0.24f
 
     enum class Kind {
         SMALL_FOUR,
@@ -89,6 +97,7 @@ object FolderPreviewLayout {
         }
 
         fun pageCount(count: Int): Int {
+            if (kind == Kind.CIRCLE) return 1
             var p = 0
             while (p < count) {
                 val pl = plan(count, p)
@@ -315,6 +324,7 @@ object FolderPreviewLayout {
                     page,
                 )
             Kind.SMALL_NINE -> calculateSmallNine(items, card, spec, isRtl)
+            Kind.CIRCLE -> calculateCirclePage(items, card, spec, metrics, isRtl, page, count)
             else -> calculateGridPage(items, card, spec, metrics, isRtl, page, count)
         }
 
@@ -414,6 +424,45 @@ object FolderPreviewLayout {
                 )
             }
         return Snapshot(RectF(card), RectF(card), placements, itemSize)
+    }
+
+    private fun calculateCirclePage(
+        items: List<ItemInfo>,
+        card: RectF,
+        spec: Spec,
+        metrics: Metrics,
+        isRtl: Boolean,
+        page: Int,
+        count: Int,
+    ): Snapshot {
+        val side = min(card.width(), card.height())
+        val shapeSize =
+            min(CIRCLE_ICON_SHARE * side * spec.iconFill / BIG_ICON_FILL, metrics.folderIconSize)
+        val itemSize = shapeSize / ICON_VISIBLE_AREA_FACTOR
+        val radius = side / 2f - CIRCLE_MARGIN * side - shapeSize / 2f
+        val plan = spec.plan(count, page)
+        val step = (if (isRtl) -2 else 2) * PI / maxOf(1, plan.direct)
+        val placements =
+            items.drop(plan.start).take(plan.direct).mapIndexed { index, item ->
+                val angle = index * step - PI / 2
+                val centerX = card.centerX() + radius * cos(angle).toFloat()
+                val centerY = card.centerY() + radius * sin(angle).toFloat()
+                ItemPlacement(
+                    item = item,
+                    role = ItemRole.DIRECT,
+                    bounds =
+                        squareBounds(centerX - itemSize / 2f, centerY - itemSize / 2f, itemSize),
+                )
+            }
+        val button = side * CIRCLE_BUTTON_SHARE
+        return Snapshot(
+            RectF(card),
+            null,
+            placements,
+            itemSize,
+            centerButton =
+                squareBounds(card.centerX() - button / 2f, card.centerY() - button / 2f, button),
+        )
     }
 
     // Super folders: laid out like a OnePlus big folder. A 2x2 holds three rows of three, each app
