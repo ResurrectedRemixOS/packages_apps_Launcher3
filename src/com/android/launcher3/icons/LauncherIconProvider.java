@@ -16,6 +16,7 @@
 package com.android.launcher3.icons;
 
 import android.content.Context;
+import android.content.res.AssetManager;
 import android.content.res.Resources;
 import android.content.res.XmlResourceParser;
 import android.text.TextUtils;
@@ -49,6 +50,7 @@ public class LauncherIconProvider extends IconProvider {
     private static final Map<String, ThemeData> DISABLED_MAP = Collections.emptyMap();
 
     private Map<String, ThemeData> mThemedIconMap;
+    private AssetManager mThemedIconAssets;
 
     protected final ThemeManager mThemeManager;
 
@@ -106,11 +108,13 @@ public class LauncherIconProvider extends IconProvider {
             return DISABLED_MAP;
         }
 
-        if (mThemedIconMap != null) {
+        Resources res = mContext.getResources();
+        // RR: an overlay change renumbers the icon overlay's drawables, so the map's IDs go stale
+        if (mThemedIconMap == DISABLED_MAP
+                || (mThemedIconMap != null && mThemedIconAssets == res.getAssets())) {
             return mThemedIconMap;
         }
         ArrayMap<String, ThemeData> map = new ArrayMap<>();
-        Resources res = mContext.getResources();
         try (XmlResourceParser parser = res.getXml(R.xml.grayscale_icon_map)) {
             final int depth = parser.getDepth();
             int type;
@@ -134,6 +138,7 @@ public class LauncherIconProvider extends IconProvider {
             Log.e(TAG, "Unable to parse icon map", e);
         }
         mThemedIconMap = map;
+        mThemedIconAssets = res.getAssets();
         return mThemedIconMap;
     }
 }
