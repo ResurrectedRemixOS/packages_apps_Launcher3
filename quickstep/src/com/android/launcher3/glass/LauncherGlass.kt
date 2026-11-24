@@ -30,6 +30,7 @@ import com.android.launcher3.dagger.ActivityContextSingleton
 import com.android.launcher3.folder.Folder
 import com.android.launcher3.folder.FolderIcon
 import com.android.launcher3.folder.FolderStyle
+import com.android.launcher3.folder.FolderStyleSheet
 import com.android.launcher3.graphics.PathWrapper
 import com.android.launcher3.model.data.FolderInfo
 import com.android.launcher3.util.BlurBackgroundHelper
@@ -497,6 +498,8 @@ constructor(
             cardStyle(options, plainColor).fallback
         }
 
+    override fun folderCardOpacity() = opacity
+
     override fun onFolderCardDetached(card: View) {
         cards.remove(card)?.release()
     }
@@ -633,7 +636,10 @@ constructor(
                 launcher.dragLayer.getDescendantRectRelativeToSelf(card, coverCard)
                 cardKnown = true
             }
-            launcher.dragLayer.getDescendantRectRelativeToSelf(view, coverView)
+            launcher.dragLayer.getDescendantRectRelativeToSelf(
+                (view as? FolderStyleSheet)?.content ?: view,
+                coverView,
+            )
             if (Rect.intersects(coverCard, coverView)) {
                 return true
             }
@@ -734,6 +740,7 @@ constructor(
                 AbstractFloatingView.TYPE_ACTION_POPUP,
                 AbstractFloatingView.TYPE_OPTIONS_POPUP,
                 AbstractFloatingView.TYPE_ICON_PICKER_BOTTOM_SHEET,
+                AbstractFloatingView.TYPE_FOLDER_STYLE_SHEET,
             )
     }
 }
