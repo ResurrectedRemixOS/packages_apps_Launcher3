@@ -25,6 +25,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ObjectAnimator;
 import android.animation.RectEvaluator;
+import android.animation.TimeInterpolator;
 import android.animation.ValueAnimator;
 import android.content.Context;
 import android.content.res.TypedArray;
@@ -316,6 +317,10 @@ public class PreviewBackground extends DelegatedCellDrawing {
     }
 
     void animateBoundsFrom(Rect startBounds, long duration) {
+        animateBoundsFrom(startBounds, duration, null);
+    }
+
+    void animateBoundsFrom(Rect startBounds, long duration, TimeInterpolator interpolator) {
         if (mBoundsAnimator != null) {
             mBoundsAnimator.cancel();
         }
@@ -346,6 +351,9 @@ public class PreviewBackground extends DelegatedCellDrawing {
             }
         });
         animator.setDuration(duration);
+        if (interpolator != null) {
+            animator.setInterpolator(interpolator);
+        }
         animator.start();
     }
 

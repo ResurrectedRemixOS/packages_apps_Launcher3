@@ -257,6 +257,8 @@ public class PreviewItemManager {
                         || mPrevTopPadding != mIcon.getPaddingTop();
 
         if (mIntrinsicIconSize != drawableSize || geometryChanged) {
+            FolderSpring spring = geometryChanged && mIcon.consumeSpringResize()
+                    ? FolderSpring.get(mContext) : null;
             boolean animateResize =
                     geometryChanged
                             && mIntrinsicIconSize > 0
@@ -321,10 +323,11 @@ public class PreviewItemManager {
             if (animateResize) {
                 FolderPreviewLayout.Snapshot newSnapshot =
                         calculateWorkspacePreviewSnapshot();
-                animateWorkspacePreviewResize(previousSnapshot, newSnapshot);
+                animateWorkspacePreviewResize(previousSnapshot, newSnapshot, spring);
                 mIcon.mBackground.animateBoundsFrom(
                         previousBackgroundBounds,
-                        DROP_IN_ANIMATION_DURATION);
+                        spring != null ? spring.duration : DROP_IN_ANIMATION_DURATION,
+                        spring != null ? spring.interpolator : null);
             } else {
                 updatePreviewItems(false);
             }
@@ -466,7 +469,7 @@ public class PreviewItemManager {
         mDropPending = pending;
         if (mIcon.isMultiSpanFolder() && mIntrinsicIconSize > 0) {
             animateWorkspacePreviewParams(new ArrayList<>(mFirstPageParams),
-                    calculateWorkspacePreviewSnapshot(), null, false, null);
+                    calculateWorkspacePreviewSnapshot(), null, false, null, null);
         } else {
             onParamsChanged();
         }
@@ -1032,7 +1035,8 @@ public class PreviewItemManager {
     private void animateToPlacement(
             PreviewItemDrawingParams params,
             FolderPreviewLayout.ItemPlacement placement,
-            Runnable onComplete) {
+            Runnable onComplete,
+            @Nullable FolderSpring motion) {
         PreviewItemDrawingParams target = createPlacementParams(placement);
         FolderPreviewItemAnim anim = new FolderPreviewItemAnim(
                 this,
@@ -1042,6 +1046,10 @@ public class PreviewItemManager {
                 target.transY,
                 DROP_IN_ANIMATION_DURATION,
                 onComplete);
+        if (motion != null) {
+            anim.setDuration(motion.duration);
+            anim.setInterpolator(motion.interpolator);
+        }
 
         if (params.anim != null) {
             if (params.anim.hasEqualFinalState(anim)) return;
@@ -1083,6 +1091,7 @@ public class PreviewItemManager {
                 newSnapshot,
                 droppedItem,
                 true,
+                null,
                 null);
     }
 
@@ -1091,7 +1100,8 @@ public class PreviewItemManager {
             FolderPreviewLayout.Snapshot newSnapshot,
             @Nullable ItemInfo hiddenItem,
             boolean updateHiddenState,
-            @Nullable FolderPreviewLayout.Snapshot resizeStartSnapshot) {
+            @Nullable FolderPreviewLayout.Snapshot resizeStartSnapshot,
+            @Nullable FolderSpring motion) {
         ArrayList<PreviewItemDrawingParams> nextParams =
                 new ArrayList<>();
 
@@ -1114,7 +1124,7 @@ public class PreviewItemManager {
             }
             applyPlacementMeta(placement, params);
             nextParams.add(params);
-            animateToPlacement(params, placement, null);
+            animateToPlacement(params, placement, null, motion);
         }
 
         for (PreviewItemDrawingParams params : unmatchedParams) {
@@ -1154,13 +1164,15 @@ public class PreviewItemManager {
 
     private void animateWorkspacePreviewResize(
             FolderPreviewLayout.Snapshot oldSnapshot,
-            FolderPreviewLayout.Snapshot newSnapshot) {
+            FolderPreviewLayout.Snapshot newSnapshot,
+            @Nullable FolderSpring motion) {
         animateWorkspacePreviewParams(
                 new ArrayList<>(mFirstPageParams),
                 newSnapshot,
                 null,
                 false,
-                oldSnapshot);
+                oldSnapshot,
+                motion);
     }
 
     private void applySnapshot(
@@ -1203,7 +1215,7 @@ public class PreviewItemManager {
                     : calculateWorkspacePreviewSnapshotForPage(page);
             if (animate && params == mFirstPageParams && animatesItemChanges()) {
                 animateWorkspacePreviewParams(
-                        new ArrayList<>(params), snapshot, null, false, null);
+                        new ArrayList<>(params), snapshot, null, false, null, null);
             } else {
                 applySnapshot(snapshot, params);
             }

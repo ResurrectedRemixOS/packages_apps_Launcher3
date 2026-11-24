@@ -150,6 +150,7 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
     // Super folders: swipes a big folder through its pages of apps.
     private BigFolderPager mPager;
     private boolean mPageSwipeTipPending;
+    private boolean mSpringNextResize;
     private PreviewItemDrawingParams mTmpParams = new PreviewItemDrawingParams(0, 0, 0);
     private final List<ItemInfo> mCurrentPreviewItems = new ArrayList<>();
 
@@ -1487,6 +1488,16 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
     public void requestPageSwipeTip() {
         mPageSwipeTipPending = true;
         requestLayout();
+    }
+
+    public void springNextResize() {
+        mSpringNextResize = true;
+    }
+
+    public boolean consumeSpringResize() {
+        boolean spring = mSpringNextResize;
+        mSpringNextResize = false;
+        return spring;
     }
 
     private void maybeShowPageSwipeTip() {
