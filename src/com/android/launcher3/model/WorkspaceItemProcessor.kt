@@ -730,7 +730,9 @@ class WorkspaceItemProcessor(
                     info is WorkspaceItemInfo &&
                         info.matchingLookupFlag.isVisuallyLessThan(Favorites.DESKTOP_ICON_FLAG) &&
                         info.itemType == Favorites.ITEM_TYPE_APPLICATION &&
-                        verifiers.any { it.isItemInPreview(info.rank) }
+                        (verifiers.any { it.isItemInPreview(info.rank) } ||
+                            (itemInfo.container == Favorites.CONTAINER_DESKTOP &&
+                                info.rank < DESKTOP_FOLDER_PREVIEW_ITEMS))
                 ) {
                     iconCache.getTitleAndIcon(info, Favorites.DESKTOP_ICON_FLAG)
                 }
@@ -796,6 +798,7 @@ class WorkspaceItemProcessor(
 
     companion object {
         private const val TAG = "WorkspaceItemProcessor"
+        private const val DESKTOP_FOLDER_PREVIEW_ITEMS = 20
 
         // language=sql
         private const val EMPTY_FOLDER_QUERY =
