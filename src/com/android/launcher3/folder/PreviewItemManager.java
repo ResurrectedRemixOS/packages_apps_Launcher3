@@ -193,7 +193,8 @@ public class PreviewItemManager {
                         / spanX;
                 Rect cell = new Rect();
                 PreviewBackground.calculateBackgroundBounds(dp, cellWidth, 0,
-                        mIcon.getPaddingTop(), 1, 1, cell);
+                        mIcon.getPaddingTop(), 1, 1, FolderPreviewLayout.CardShape.ICON_SHAPE,
+                        cell);
                 Rect card = new Rect();
                 mIcon.mBackground.getTargetBounds(card);
                 to.transX += cell.exactCenterX() - card.exactCenterX();
@@ -289,7 +290,8 @@ public class PreviewItemManager {
                     mTotalHeight,
                     mIcon.getPaddingTop(),
                     spanX,
-                    spanY);
+                    spanY,
+                    spec.getShape());
 
             mIcon.mPreviewLayoutRule.init(
                     mIcon.mBackground.previewSize,
@@ -340,7 +342,10 @@ public class PreviewItemManager {
             }
         }
         return new FolderPreviewLayout.Spec(kind, columns, rows,
-                FolderPreviewLayout.CardShape.ROUND_RECT, true);
+                spanY == 1 && spanX >= 2
+                        ? FolderPreviewLayout.CardShape.CAPSULE
+                        : FolderPreviewLayout.CardShape.ROUND_RECT,
+                true);
     }
 
     private FolderPreviewLayout.Spec getCurrentSpec() {
@@ -1041,12 +1046,22 @@ public class PreviewItemManager {
         }
     }
 
+    boolean animatesItemChanges() {
+        return mIcon.isMultiSpanFolder() && mIcon.isLaidOut() && mIntrinsicIconSize > 0
+                && !mFirstPageParams.isEmpty() && mIcon.mInfo.getContents().size() > 1;
+    }
+
     void buildParamsForPage(int page, ArrayList<PreviewItemDrawingParams> params, boolean animate) {
         if (mIcon.usesWorkspacePreviewLayout() && mIntrinsicIconSize > 0) {
             FolderPreviewLayout.Snapshot snapshot = page == 0
                     ? calculateWorkspacePreviewSnapshot()
                     : calculateWorkspacePreviewSnapshotForPage(page);
-            applySnapshot(snapshot, params);
+            if (animate && params == mFirstPageParams && animatesItemChanges()) {
+                animateWorkspacePreviewParams(
+                        new ArrayList<>(params), snapshot, null, false, null);
+            } else {
+                applySnapshot(snapshot, params);
+            }
             return;
         }
 

@@ -30,6 +30,7 @@ object FolderPreviewLayout {
     // share of the card the app's icon fills.
     private const val BIG_PADDING = 0.08f
     const val BIG_ICON_FILL = 0.875f
+    private const val PILL_SIDE_PADDING = 0.16f
 
     private const val NINE_ICON_SHARE = 0.20f
     private const val NINE_ROUND_ICON_SHARE = 0.18f
@@ -427,24 +428,31 @@ object FolderPreviewLayout {
         count: Int,
     ): Snapshot {
         val padding = min(card.width(), card.height()) * BIG_PADDING
-        val columnWidth = (card.width() - 2 * padding) / spec.columns
+        val pill = spec.shape == CardShape.CAPSULE
+        val sidePadding = if (pill) card.height() * PILL_SIDE_PADDING else padding
+        val columnWidth = (card.width() - 2 * sidePadding) / spec.columns
         val rowHeight = (card.height() - 2 * padding) / spec.rows
         // An icon's shape fills ICON_VISIBLE_AREA_FACTOR of its bounds.
         val shapeSize = min(spec.iconFill * min(columnWidth, rowHeight), metrics.folderIconSize)
         val itemSize = shapeSize / ICON_VISIBLE_AREA_FACTOR
         val columnGap = columnWidth - itemSize
         val rowGap = rowHeight - itemSize
+        val plan = spec.plan(count, page)
+        val used = plan.direct + if (plan.stacked > 0) 1 else 0
+        val columns = if (pill && used in 1 until spec.columns) used else spec.columns
+        val spread =
+            if (columns == spec.columns) 0f
+            else (card.width() - 2 * sidePadding - columns * columnWidth) / (columns + 1)
         val grid =
             Grid(
-                spec.columns,
+                columns,
                 spec.rows,
-                card.left + padding + columnGap / 2f,
+                card.left + sidePadding + spread + columnGap / 2f,
                 card.top + padding + rowGap / 2f,
                 itemSize,
-                columnGap,
+                columnGap + spread,
                 rowGap,
             )
-        val plan = spec.plan(count, page)
         val hero = spec.kind == Kind.HIERARCHICAL && page == 0
         val shown = items.drop(plan.start).take(plan.direct)
         val placements =
