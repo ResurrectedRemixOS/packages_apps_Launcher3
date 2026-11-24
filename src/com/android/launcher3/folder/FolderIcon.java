@@ -173,6 +173,9 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
     private float mThumbnailFadeProgress = 1f;
     @Nullable private ValueAnimator mThumbnailFadeAnimator;
 
+    @Nullable private Drawable mLockGlyph;
+    private final RectF mLockCard = new RectF();
+
     private final Alarm mOpenAlarm = new Alarm(getContext().getMainLooper());
     @Nullable DragObject mOpenedForDrag;
     @Nullable private FolderHoldRing mHoldRing;
@@ -497,7 +500,7 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
         }
         mOpenAlarm.setOnAlarmListener(mOnOpenListener);
         DragObject d = mActivity.getDragController().mDragObject;
-        if (SPRING_LOADING_ENABLED && d != mOpenedForDrag &&
+        if (SPRING_LOADING_ENABLED && d != mOpenedForDrag && !FolderLock.isSealed(mInfo) &&
                 ((dragInfo instanceof WorkspaceItemFactory)
                         || (dragInfo instanceof PendingAddShortcutInfo)
                         || Folder.willAccept(dragInfo))) {
@@ -591,10 +594,10 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
             }
 
             boolean usesWorkspacePreview = usesWorkspacePreviewLayout();
-            PreviewDropAnimationTarget target = usesWorkspacePreview
+            PreviewDropAnimationTarget target = sealDropTarget(usesWorkspacePreview
                     ? prepareWorkspacePreviewDrop(item, index, creating)
                     : prepareLegacyPreviewDrop(
-                            item, index, itemReturnedOnFailedDrop);
+                            item, index, itemReturnedOnFailedDrop));
 
             int centerX = Math.round(
                     scaleRelativeToDragLayer * target.centerX);
@@ -747,6 +750,14 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
                 center[0], center[1], scale, alpha, index, itemAdded);
     }
 
+    private PreviewDropAnimationTarget sealDropTarget(PreviewDropAnimationTarget target) {
+        if (!FolderLock.isSealed(mInfo)) return target;
+        Rect card = new Rect();
+        mBackground.getTargetBounds(card);
+        return new PreviewDropAnimationTarget(card.centerX(), card.centerY(), target.scale, 0f,
+                target.index, target.itemAdded);
+    }
+
     private float calculateTargetScale(
             FolderPreviewLayout.Snapshot snapshot) {
         for (FolderPreviewLayout.ItemPlacement candidate
@@ -883,7 +894,7 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
     public View getPreviewItemLaunchSourceForAppClose(
             Predicate<ItemInfo> matcher) {
         if (!usesWorkspacePreviewLayout() || !isLaidOut()
-                || mPreviewItemManager.getIntrinsicIconSize() <= 0) {
+                || mPreviewItemManager.getIntrinsicIconSize() <= 0 || FolderLock.isSealed(mInfo)) {
             return null;
         }
         mPreviewItemManager.recomputePreviewDrawingParams();
@@ -1158,12 +1169,14 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
         mPreviewItemManager.recomputePreviewDrawingParams();
 
         mBackground.setCardInputs(mInfo != null ? mInfo.options : 0,
-                !mDrawingOffscreen && mCustomThumbnail == null);
+                !mDrawingOffscreen && (mCustomThumbnail == null || FolderLock.isSealed(mInfo)));
         if (!mBackground.drawingDelegated()) {
             mBackground.drawBackground(canvas);
         }
 
-        if (mThumbnailFading && !thumbnailOnly) {
+        if (FolderLock.isSealed(mInfo)) {
+            drawLock(canvas);
+        } else if (mThumbnailFading && !thumbnailOnly) {
             drawIconContent(canvas, mFadeFromThumbnail, 255);
             drawIconContent(canvas, mCustomThumbnail,
                     Math.round(mThumbnailFadeProgress * 255));
@@ -1184,6 +1197,24 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
         }
 
         drawDot(canvas);
+    }
+
+    public void drawLock(Canvas canvas) {
+        if (mLockGlyph == null) {
+            mLockGlyph = getContext().getDrawable(R.drawable.ic_lock).mutate();
+        }
+        mBackground.getScaledBounds(mLockCard);
+        int half = Math.round(0.2f * Math.min(mLockCard.width(), mLockCard.height()));
+        int x = Math.round(mLockCard.centerX());
+        int y = Math.round(mLockCard.centerY());
+        mLockGlyph.setBounds(x - half, y - half, x + half, y + half);
+        mLockGlyph.setTint(mBackground.getContentColor());
+        mLockGlyph.draw(canvas);
+    }
+
+    public void onLockChanged() {
+        setContentDescription(getAccessiblityTitle(mInfo.title));
+        invalidate();
     }
 
     public void onCustomThumbnailChanged() {
@@ -1288,11 +1319,11 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
 
     /** A big folder puts the dots on its apps instead of on its corner. */
     boolean shouldDrawItemDots() {
-        return !mForceHideDot && isMultiSpanFolder();
+        return !mForceHideDot && isMultiSpanFolder() && !FolderLock.isSealed(mInfo);
     }
 
     public void drawDot(Canvas canvas) {
-        if (isMultiSpanFolder()) return;
+        if (isMultiSpanFolder() || FolderLock.isSealed(mInfo)) return;
         if (!mForceHideDot && ((mDotInfo != null && mDotInfo.hasDot()) || mDotScale > 0)) {
             Rect iconBounds = mDotParams.iconBounds;
             // FolderIcon draws the icon to be top-aligned (with padding) & horizontally-centered
@@ -1480,6 +1511,7 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
                 && mCustomThumbnail == null
                 && mFolder != null && !mFolder.isOpen()
                 && mPreviewItemManager.getPreviewPageCount() > 1
+                && !FolderLock.isSealed(mInfo)
                 && mActivity instanceof Launcher launcher
                 && launcher.isInState(LauncherState.NORMAL)
                 && !launcher.getDragController().isDragging();
@@ -1666,6 +1698,9 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
         if (title == null) {
             // Avoids "Talkback -> Folder: null" announcement.
             title = getContext().getString(R.string.unnamed_folder);
+        }
+        if (FolderLock.isSealed(mInfo)) {
+            return getContext().getString(R.string.big_folder_locked_description, title);
         }
         int size = mInfo.getContents().size();
         String folder_type = getContext().getString(

@@ -11,6 +11,7 @@ import com.android.launcher3.LauncherSettings.Favorites.CONTAINER_DESKTOP
 import com.android.launcher3.R
 import com.android.launcher3.Utilities
 import com.android.launcher3.folder.FolderIcon
+import com.android.launcher3.folder.FolderLock
 import com.android.launcher3.model.data.FolderInfo
 import com.android.launcher3.views.ActivityContext
 
@@ -50,6 +51,7 @@ object FolderLayoutRow {
     fun addTo(popup: PopupContainer<*>, icon: FolderIcon) {
         val info = icon.mInfo
         if (info.container != CONTAINER_DESKTOP || info.spanX < 2 || info.spanY < 2) return
+        if (FolderLock.isSealed(info)) return
         val activityContext: ActivityContext = ActivityContext.lookupContext(icon.context)
         val row: ViewGroup = popup.inflateAndAdd(R.layout.folder_layout_row, popup)
         val current = info.folderLayout

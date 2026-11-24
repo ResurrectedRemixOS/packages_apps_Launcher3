@@ -28,6 +28,7 @@ import com.android.launcher3.Launcher;
 import com.android.launcher3.R;
 import com.android.launcher3.Workspace;
 import com.android.launcher3.accessibility.BaseAccessibilityDelegate.DragType;
+import com.android.launcher3.folder.FolderLock;
 import com.android.launcher3.homescreenfiles.HomeScreenFilesUtilsKt;
 import com.android.launcher3.model.data.AppInfo;
 import com.android.launcher3.model.data.FolderInfo;
@@ -152,6 +153,11 @@ public class WorkspaceAccessibilityHelper extends DragAndDropAccessibilityDelega
                         row, col, pageDescription);
         } else if (info instanceof FolderInfo) {
             if (TextUtils.isEmpty(info.title)) {
+                if (FolderLock.isSealed(info)) {
+                    return context.getString(R.string.add_to_folder_with_position,
+                            context.getString(R.string.unnamed_folder), row, col,
+                            pageDescription);
+                }
                 // Find the first item in the folder.
                 FolderInfo folder = (FolderInfo) info;
                 ItemInfo firstItem = null;

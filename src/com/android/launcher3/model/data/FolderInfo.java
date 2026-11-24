@@ -68,6 +68,8 @@ public class FolderInfo extends CollectionInfo {
     public static final int LAYOUT_CIRCLE = 3;
     public static final int LAYOUT_LIST = 4;
 
+    public static final int FLAG_LOCKED = 0x00000100;
+
     /**
      * Different states of folder label.
      */

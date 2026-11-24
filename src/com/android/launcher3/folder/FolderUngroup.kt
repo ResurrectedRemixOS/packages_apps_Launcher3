@@ -46,6 +46,10 @@ object FolderUngroup {
         val info = icon.mInfo
         if (!Utilities.isWorkspaceEditAllowed(launcher) || launcher.isWorkspaceLoading) return
         if (info.container != CONTAINER_DESKTOP || !icon.isAttachedToWindow) return
+        if (FolderLock.isSealed(info)) {
+            FolderLock.unlock(launcher, icon, { ungroup(launcher, id) }, null)
+            return
+        }
         if (icon.folder.isOpen()) icon.folder.close(false)
         val apps = ArrayList(info.getContents())
         val pos = launcher.cellPosMapper.mapModelToPresenter(info)

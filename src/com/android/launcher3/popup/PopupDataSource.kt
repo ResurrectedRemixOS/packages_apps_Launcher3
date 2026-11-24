@@ -48,6 +48,7 @@ import com.android.launcher3.homescreenfiles.HomeScreenFilesUtils
 import com.android.launcher3.homescreenfiles.homeScreenFile
 import com.android.launcher3.logging.StatsLogManager.LauncherEvent
 import com.android.launcher3.folder.FolderIcon
+import com.android.launcher3.folder.FolderLock
 import com.android.launcher3.folder.FolderThumbnailManager
 import com.android.launcher3.folder.FolderUngroup
 import com.android.launcher3.model.data.FolderInfo
@@ -137,6 +138,30 @@ object PopupDataSource {
             }
         }
 
+    val lockFolderPopupData =
+        PopupData(
+            iconResId = R.drawable.ic_lock,
+            labelResId = R.string.big_folder_lock,
+            category = PopupCategory.SYSTEM_SHORTCUT_FIXED,
+        ) { activityContext: ActivityContext, _: ItemInfo, view: View ->
+            AbstractFloatingView.closeAllOpenViews(activityContext)
+            if (activityContext is Launcher && view is FolderIcon) {
+                FolderLock.lock(activityContext, view)
+            }
+        }
+
+    val unlockFolderPopupData =
+        PopupData(
+            iconResId = R.drawable.ic_disable_app_lock_button,
+            labelResId = R.string.big_folder_unlock,
+            category = PopupCategory.SYSTEM_SHORTCUT_FIXED,
+        ) { activityContext: ActivityContext, _: ItemInfo, view: View ->
+            AbstractFloatingView.closeAllOpenViews(activityContext)
+            if (activityContext is Launcher && view is FolderIcon) {
+                FolderLock.removeLock(activityContext, view)
+            }
+        }
+
     val ungroupFolderPopupData =
         PopupData(
             iconResId = R.drawable.ic_folder_ungroup,
@@ -178,6 +203,7 @@ object FolderSystemShortcuts : PopupDataMapper {
 
     override fun getPopupDataByItemInfo(itemInfo: ItemInfo): List<PopupData>? {
         if (itemInfo.itemType != ITEM_TYPE_FOLDER) return null
+        val sealed = FolderLock.isSealed(itemInfo)
         return buildList {
             if (itemInfo.container == CONTAINER_DESKTOP) {
                 add(
@@ -193,13 +219,24 @@ object FolderSystemShortcuts : PopupDataMapper {
                 itemInfo.container == CONTAINER_DESKTOP || itemInfo.container == CONTAINER_HOTSEAT
             ) {
                 add(PopupDataSource.renameFolderPopupData)
+                add(
+                    if (FolderLock.isLocked(itemInfo)) {
+                        PopupDataSource.unlockFolderPopupData
+                    } else {
+                        PopupDataSource.lockFolderPopupData
+                    }
+                )
             }
-            if (itemInfo.container == CONTAINER_DESKTOP) {
+            if (itemInfo.container == CONTAINER_DESKTOP && !sealed) {
                 add(PopupDataSource.ungroupFolderPopupData)
             }
-            add(PopupDataSource.setFolderThumbnailPopupData)
-            if (itemInfo is FolderInfo && itemInfo.hasOption(FolderInfo.FLAG_CUSTOM_THUMBNAIL)) {
-                add(PopupDataSource.resetFolderThumbnailPopupData)
+            if (!sealed) {
+                add(PopupDataSource.setFolderThumbnailPopupData)
+                if (
+                    itemInfo is FolderInfo && itemInfo.hasOption(FolderInfo.FLAG_CUSTOM_THUMBNAIL)
+                ) {
+                    add(PopupDataSource.resetFolderThumbnailPopupData)
+                }
             }
             add(PopupDataSource.removePopupData)
         }
