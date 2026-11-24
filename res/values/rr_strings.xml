@@ -66,6 +66,11 @@
     <string name="big_folder_shrink">Shrink folder</string>
     <string name="big_folder_open">Open folder</string>
     <string name="big_folder_rename">Rename</string>
+    <string name="big_folder_ungroup">Ungroup</string>
+    <!-- Super folders: asks before Ungroup moves a folder's apps back to the home screen -->
+    <string name="big_folder_ungroup_title">Ungroup apps from \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"?</string>
+    <string name="big_folder_ungroup_message">Apps in the folder will be moved to the Home screen.</string>
+    <string name="big_folder_ungroup_confirm">Ungroup</string>
     <!-- Super folders: buttons at the top of a big folder's long-press menu that pick how its apps are laid out -->
     <string name="big_folder_layout_grid">3 by 3</string>
     <string name="big_folder_layout_large">2 by 2</string>
