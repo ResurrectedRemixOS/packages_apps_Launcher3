@@ -1379,10 +1379,11 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
     }
 
     public void onItemsChanged(boolean animate) {
-        updatePreviewItems(false);
+        boolean animateItems = mPreviewItemManager.animatesItemChanges();
+        if (!animateItems) updatePreviewItems(false);
         updateDotInfo();
         setContentDescription(getAccessiblityTitle(mInfo.title));
-        updatePreviewItems(animate);
+        updatePreviewItems(animate || animateItems);
         invalidate();
         requestLayout();
     }

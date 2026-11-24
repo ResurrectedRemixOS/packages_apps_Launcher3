@@ -101,6 +101,7 @@ public class PreviewBackground extends DelegatedCellDrawing {
 
     int previewSize;
     private boolean mIsBigCard;
+    private FolderPreviewLayout.CardShape mShape = FolderPreviewLayout.CardShape.ICON_SHAPE;
 
     private CellLayout mDrawingDelegate;
 
@@ -160,6 +161,7 @@ public class PreviewBackground extends DelegatedCellDrawing {
             int topPadding,
             int spanX,
             int spanY,
+            FolderPreviewLayout.CardShape shape,
             Rect outBounds) {
         int previewSize = grid.getFolderProfile().getFolderIconSizePx();
 
@@ -236,7 +238,15 @@ public class PreviewBackground extends DelegatedCellDrawing {
 
     public void setup(Context context, ActivityContext activity, View invalidateDelegate,
             int availableSpaceX, int availableSpaceY, int topPadding, int spanX, int spanY) {
+        setup(context, activity, invalidateDelegate, availableSpaceX, availableSpaceY, topPadding,
+                spanX, spanY, FolderPreviewLayout.CardShape.ICON_SHAPE);
+    }
+
+    public void setup(Context context, ActivityContext activity, View invalidateDelegate,
+            int availableSpaceX, int availableSpaceY, int topPadding, int spanX, int spanY,
+            FolderPreviewLayout.CardShape shape) {
         mInvalidateDelegate = invalidateDelegate;
+        mShape = shape;
 
         TypedArray ta = context.getTheme().obtainStyledAttributes(R.styleable.FolderIconPreview);
         mStrokeColor = ta.getColor(R.styleable.FolderIconPreview_folderIconBorderColor, 0);
@@ -254,6 +264,7 @@ public class PreviewBackground extends DelegatedCellDrawing {
             topPadding,
             spanX,
             spanY,
+            shape,
             mBackgroundBounds);
         mTargetBackgroundBounds.set(mBackgroundBounds);
 
@@ -425,8 +436,11 @@ public class PreviewBackground extends DelegatedCellDrawing {
             ShapeDelegate shape,
             RectF bounds,
             float scale) {
+        if (mShape == FolderPreviewLayout.CardShape.CAPSULE) {
+            return Math.min(previewSize * scale, Math.min(bounds.width(), bounds.height())) / 2f;
+        }
         if (mIsBigCard) {
-            // A big card keeps round corners of one size: never a pill, never a stretched shape.
+            // A big card keeps round corners of one size, never a stretched shape.
             float radius = previewSize * BIG_CARD_CORNER * scale;
             if (shape instanceof ShapeDelegate.RoundedSquare roundedSquare
                     && !(shape instanceof ShapeDelegate.Circle)) {
