@@ -16,7 +16,12 @@
 
 package com.android.launcher3.folder
 
+import android.graphics.Path
 import android.graphics.RectF
+import androidx.graphics.shapes.CornerRounding
+import androidx.graphics.shapes.RoundedPolygon
+import androidx.graphics.shapes.rectangle
+import androidx.graphics.shapes.toPath
 import com.android.launcher3.icons.IconNormalizer.ICON_VISIBLE_AREA_FACTOR
 import com.android.launcher3.model.data.ItemInfo
 import kotlin.math.PI
@@ -51,6 +56,8 @@ object FolderPreviewLayout {
     private const val LIST_ROW_INSET = 0.12f
     private const val LIST_LABEL_GAP = 0.25f
     private const val LIST_TEXT_SHARE = 0.42f
+
+    private const val CORNER_SMOOTHING = 0.28f
 
     enum class Kind {
         SMALL_FOUR,
@@ -199,6 +206,18 @@ object FolderPreviewLayout {
 
     private fun squareBounds(left: Float, top: Float, size: Float) =
         RectF(left, top, left + size, top + size)
+
+    @JvmStatic
+    fun smoothRoundRect(width: Float, height: Float, radius: Float, out: Path) {
+        RoundedPolygon.rectangle(
+                width = width,
+                height = height,
+                rounding = CornerRounding(radius, CORNER_SMOOTHING),
+                centerX = width / 2,
+                centerY = height / 2,
+            )
+            .toPath(out)
+    }
 
     @JvmStatic
     fun selectItems(items: List<ItemInfo>, capacity: Int): ContentSelection {
