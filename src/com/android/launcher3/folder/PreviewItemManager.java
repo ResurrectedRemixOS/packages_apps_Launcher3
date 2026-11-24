@@ -51,6 +51,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 
 import com.android.launcher3.BubbleTextView;
+import com.android.launcher3.DeviceProfile;
 import com.android.launcher3.Flags;
 import com.android.launcher3.LauncherAppState;
 import com.android.launcher3.LauncherPrefs;
@@ -62,6 +63,7 @@ import com.android.launcher3.apppairs.AppPairIconGraphic;
 import com.android.launcher3.dot.DotInfo;
 import com.android.launcher3.dot.NotificationBadgeCounter;
 import com.android.launcher3.graphics.AutomatedIconDelegate;
+import com.android.launcher3.graphics.ShapeDelegate;
 import com.android.launcher3.icons.DotRenderer;
 import com.android.launcher3.icons.FastBitmapDrawable;
 import com.android.launcher3.model.data.AppPairInfo;
@@ -175,6 +177,25 @@ public class PreviewItemManager {
      */
     public FolderPreviewItemAnim createFirstItemAnimation(final boolean reverse,
             final Runnable onCompleteRunnable) {
+        if (reverse && mIcon.usesWorkspacePreviewLayout()) {
+            PreviewItemDrawingParams to = getFinalIconParams(null);
+            if (mIcon.isMultiSpanFolder()) {
+                DeviceProfile dp = mIcon.mActivity.getDeviceProfile();
+                int spanX = mIcon.getCurrentSpanX();
+                int cellWidth = (mTotalWidth
+                        - (spanX - 1) * dp.getWorkspaceProfile().getCellLayoutBorderSpacePx().x)
+                        / spanX;
+                Rect cell = new Rect();
+                PreviewBackground.calculateBackgroundBounds(dp, cellWidth, 0,
+                        mIcon.getPaddingTop(), 1, 1, cell);
+                Rect card = new Rect();
+                mIcon.mBackground.getTargetBounds(card);
+                to.transX += cell.exactCenterX() - card.exactCenterX();
+                to.transY += cell.exactCenterY() - card.exactCenterY();
+            }
+            return new FolderPreviewItemAnim(this, mFirstPageParams.get(0), to.scale, to.transX,
+                    to.transY, FINAL_ITEM_ANIMATION_DURATION, onCompleteRunnable);
+        }
         return reverse
                 ? new FolderPreviewItemAnim(this, mFirstPageParams.get(0), 0, 2, -1, -1,
                 FINAL_ITEM_ANIMATION_DURATION, onCompleteRunnable)
@@ -249,6 +270,9 @@ public class PreviewItemManager {
             mPrevSpanY = spanY;
             mPrevSpec = spec;
             mPrevTopPadding = mIcon.getPaddingTop();
+            if (mPrevUsesWorkspacePreviewLayout != usesWorkspacePreview) {
+                mIcon.setContentDescription(mIcon.getAccessiblityTitle(mIcon.mInfo.title));
+            }
             mPrevUsesWorkspacePreviewLayout = usesWorkspacePreview;
 
             mIcon.mBackground.setup(
@@ -284,8 +308,18 @@ public class PreviewItemManager {
 
     private FolderPreviewLayout.Spec resolveSpec(int spanX, int spanY) {
         if (spanX <= 1 && spanY <= 1) {
-            return new FolderPreviewLayout.Spec(FolderPreviewLayout.Kind.SMALL_FOUR, 1, 1,
-                    FolderPreviewLayout.CardShape.ICON_SHAPE, false);
+            if (!LauncherPrefs.SMALL_FOLDER_NINE_APPS.get(mContext)) {
+                return new FolderPreviewLayout.Spec(FolderPreviewLayout.Kind.SMALL_FOUR, 1, 1,
+                        FolderPreviewLayout.CardShape.ICON_SHAPE, false);
+            }
+            ThemeManager themeManager = ThemeManager.INSTANCE.get(mContext);
+            ShapeDelegate iconShape = themeManager.getIconShape();
+            boolean roundIcons = themeManager.getFolderShape() instanceof ShapeDelegate.Circle
+                    || !(iconShape instanceof ShapeDelegate.RoundedSquare)
+                    || iconShape instanceof ShapeDelegate.Circle;
+            return new FolderPreviewLayout.Spec(FolderPreviewLayout.Kind.SMALL_NINE, 3, 3,
+                    FolderPreviewLayout.CardShape.ICON_SHAPE, false,
+                    FolderPreviewLayout.BIG_ICON_FILL, false, roundIcons);
         }
         return new FolderPreviewLayout.Spec(FolderPreviewLayout.Kind.GRID,
                 getBigFolderLineCount(spanX), getBigFolderLineCount(spanY),
@@ -790,11 +824,15 @@ public class PreviewItemManager {
     void animateWorkspacePreviewSnapshot(
             FolderPreviewLayout.Snapshot oldSnapshot,
             FolderPreviewLayout.Snapshot newSnapshot,
-            @Nullable ItemInfo droppedItem) {
+            @Nullable ItemInfo droppedItem,
+            boolean creating) {
         ArrayList<PreviewItemDrawingParams> unmatchedParams = new ArrayList<>();
+        boolean growIn = creating
+                && getCurrentSpec().getKind() == FolderPreviewLayout.Kind.SMALL_NINE;
 
         for (FolderPreviewLayout.ItemPlacement placement : oldSnapshot.getItems()) {
-            PreviewItemDrawingParams params = createPlacementParams(placement);
+            PreviewItemDrawingParams params = growIn
+                    ? getFinalIconParams(null) : createPlacementParams(placement);
             setDrawable(params, placement.getItem());
             unmatchedParams.add(params);
         }

@@ -81,6 +81,7 @@ public class FolderAnimationManager implements FolderAnimationCreator {
     private Context mContext;
 
     private boolean mIsOpening;
+    private int mPreviewCount = MAX_NUM_ITEMS_IN_PREVIEW;
 
     private final int mDuration;
     private final int mDelay;
@@ -165,6 +166,7 @@ public class FolderAnimationManager implements FolderAnimationCreator {
         if (mFolderIcon.usesWorkspacePreviewLayout()) {
             workspacePreviewSnapshot = mFolderIcon.getPreviewItemManager()
                     .calculateWorkspacePreviewSnapshotForPage(mContent.getCurrentPage());
+            mPreviewCount = workspacePreviewSnapshot.getItems().size();
             if (workspacePreviewSnapshot.getItems().isEmpty()
                     || workspacePreviewSnapshot.getRegularItemSize() <= 0) {
                 previewSize = mFolderIcon.getPreviewItemManager().mIconSize;
@@ -173,6 +175,7 @@ public class FolderAnimationManager implements FolderAnimationCreator {
             }
         } else {
             workspacePreviewSnapshot = null;
+            mPreviewCount = MAX_NUM_ITEMS_IN_PREVIEW;
             float previewScale = rule.scaleForItem(itemsInPreview.size(), 0);
             previewSize = rule.getIconSize() * previewScale;
         }
@@ -519,7 +522,7 @@ public class FolderAnimationManager implements FolderAnimationCreator {
             scaleAnimator.setInterpolator(previewItemInterpolator);
             play(animatorSet, scaleAnimator);
 
-            if (mFolder.getItemCount() > MAX_NUM_ITEMS_IN_PREVIEW) {
+            if (isLargeFolder()) {
                 // These delays allows the preview items to move as part of the Folder's motion,
                 // and its only necessary for large folders because of differing interpolators.
                 int delay = mIsOpening ? mDelay : mDelay * 2;
@@ -595,7 +598,7 @@ public class FolderAnimationManager implements FolderAnimationCreator {
     }
 
     private boolean isLargeFolder() {
-        return mFolder.getItemCount() > MAX_NUM_ITEMS_IN_PREVIEW;
+        return mFolder.getItemCount() > mPreviewCount;
     }
 
     private Interpolator getPreviewItemInterpolator() {

@@ -136,7 +136,8 @@ public class SettingsHomescreen extends CollapsingToolbarBaseActivity
                 LauncherPrefs.SEARCH_RADIUS_SIZE.getSharedPrefKey().equals(key) ||
                 LauncherPrefs.HOTSEAT_QSB_OPACITY.getSharedPrefKey().equals(key) ||
                 LauncherPrefs.HOTSEAT_QSB_STROKE_WIDTH.getSharedPrefKey().equals(key) ||
-                LauncherPrefs.DOCK_SEARCH_WIDGET.getSharedPrefKey().equals(key)) {
+                LauncherPrefs.DOCK_SEARCH_WIDGET.getSharedPrefKey().equals(key) ||
+                LauncherPrefs.SMALL_FOLDER_NINE_APPS.getSharedPrefKey().equals(key)) {
             LauncherAppState.INSTANCE.executeIfCreated(app -> app.setNeedsRestart());
         }
     }

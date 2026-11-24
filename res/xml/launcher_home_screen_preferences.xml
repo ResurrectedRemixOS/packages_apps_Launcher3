@@ -335,6 +335,15 @@
             android:persistent="true"
             launcher:iconSpaceReserved="false" />
 
+        <SwitchPreferenceCompat
+            android:key="pref_small_folder_nine_apps"
+            android:title="@string/big_folder_small_nine_title"
+            android:summaryOn="@string/big_folder_small_nine_on"
+            android:summaryOff="@string/big_folder_small_nine_off"
+            android:defaultValue="true"
+            android:persistent="true"
+            launcher:iconSpaceReserved="false" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

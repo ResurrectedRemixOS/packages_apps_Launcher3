@@ -31,6 +31,11 @@ object FolderPreviewLayout {
     private const val BIG_PADDING = 0.08f
     const val BIG_ICON_FILL = 0.875f
 
+    private const val NINE_ICON_SHARE = 0.20f
+    private const val NINE_ROUND_ICON_SHARE = 0.18f
+    private const val NINE_GAP_RATIO = 0.38f
+    private const val NINE_ROUND_GAP_RATIO = 0.20f
+
     enum class Kind {
         SMALL_FOUR,
         SMALL_NINE,
@@ -307,6 +312,7 @@ object FolderPreviewLayout {
                     folderColumnCount,
                     page,
                 )
+            Kind.SMALL_NINE -> calculateSmallNine(items, card, spec, isRtl)
             else -> calculateGridPage(items, card, spec, metrics, isRtl, page)
         }
 
@@ -378,6 +384,34 @@ object FolderPreviewLayout {
             )
 
         return Snapshot(snapshotBounds, overviewBounds, directPlacements + overviewPlacements)
+    }
+
+    private fun calculateSmallNine(
+        items: List<ItemInfo>,
+        card: RectF,
+        spec: Spec,
+        isRtl: Boolean,
+    ): Snapshot {
+        val side = min(card.width(), card.height())
+        val shapeSize = side * if (spec.roundIcons) NINE_ROUND_ICON_SHARE else NINE_ICON_SHARE
+        val gapRatio = if (spec.roundIcons) NINE_ROUND_GAP_RATIO else NINE_GAP_RATIO
+        val padding = (side - spec.columns * shapeSize) / (2 * spec.columns * gapRatio + 2)
+        val step = shapeSize + (side - 2 * padding - spec.columns * shapeSize) / spec.columns
+        val itemSize = shapeSize / ICON_VISIBLE_AREA_FACTOR
+        val placements =
+            items.take(spec.cells).mapIndexed { index, item ->
+                val logicalColumn = index % spec.columns
+                val column = if (isRtl) spec.columns - logicalColumn - 1 else logicalColumn
+                val centerX = card.centerX() + (column - (spec.columns - 1) / 2f) * step
+                val centerY = card.centerY() + (index / spec.columns - (spec.rows - 1) / 2f) * step
+                ItemPlacement(
+                    item = item,
+                    role = ItemRole.OVERVIEW,
+                    bounds =
+                        squareBounds(centerX - itemSize / 2f, centerY - itemSize / 2f, itemSize),
+                )
+            }
+        return Snapshot(RectF(card), RectF(card), placements, itemSize)
     }
 
     // Super folders: laid out like a OnePlus big folder. A 2x2 holds three rows of three, each app
