@@ -159,6 +159,8 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
             new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Path mThumbnailClipPath = new Path();
     private final RectF mThumbnailBounds = new RectF();
+    private final Rect mNameCardBounds = new Rect();
+    private final Rect mNameCardTarget = new Rect();
     @Nullable private Bitmap mCustomThumbnail;
     private boolean mShowThumbnailWhileHidden = false;
 
@@ -312,6 +314,7 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
         mPreviewLayoutRule = new ClippedFolderIconLayoutRule();
         mPreviewItemManager = new PreviewItemManager(this);
         mPager = new BigFolderPager(this, mPreviewItemManager);
+        mBackground.setBoundsListener(this::moveNameWithCard);
         mDotParams = new DotRenderer.DrawParams();
         mDotColor = Themes.getAttrColor(context, R.attr.notificationDotColor);
         mDotParams.setDotColor(mDotColor);
@@ -1079,6 +1082,21 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
     public void setFolderBackground(PreviewBackground bg) {
         mBackground = bg;
         mBackground.setInvalidateDelegate(this);
+        mBackground.setBoundsListener(this::moveNameWithCard);
+    }
+
+    private void moveNameWithCard() {
+        if (mFolderName == null) return;
+        float dx = 0;
+        float dy = 0;
+        if (mBackground.isBoundsAnimating()) {
+            mBackground.getBounds(mNameCardBounds);
+            mBackground.getTargetBounds(mNameCardTarget);
+            dx = mNameCardBounds.exactCenterX() - mNameCardTarget.exactCenterX();
+            dy = mNameCardBounds.bottom - mNameCardTarget.bottom;
+        }
+        mFolderName.setTranslationX(dx);
+        mFolderName.setTranslationY(dy);
     }
 
     @Override
@@ -1310,8 +1328,12 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
             mPageSwipeTipPending = false;
             post(this::maybeShowPageSwipeTip);
         }
-        if (shouldShowFolderName() && mFolderName != null && isMultiSpanFolder()) {
+        boolean namedBigFolder = shouldShowFolderName() && mFolderName != null
+                && isMultiSpanFolder();
+        if (namedBigFolder || (isLaidOut() && usesWorkspacePreviewLayout())) {
             mPreviewItemManager.recomputePreviewDrawingParams();
+        }
+        if (namedBigFolder) {
             Rect bgBounds = new Rect();
             mBackground.getTargetBounds(bgBounds);
             int textWidth = mFolderName.getMeasuredWidth();

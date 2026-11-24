@@ -119,6 +119,8 @@ public class PreviewItemManager {
     private FolderPreviewLayout.Spec mPrevSpec;
     private int mPrevTopPadding = -1;
     private boolean mPrevUsesWorkspacePreviewLayout;
+    private int mLastViewLeft = Integer.MIN_VALUE;
+    private int mLastViewTop;
     private Drawable mReferenceDrawable = null;
 
     private int mNumOfPrevItems = 0;
@@ -272,6 +274,12 @@ public class PreviewItemManager {
                 previousSnapshot = calculateWorkspacePreviewSnapshot(
                         mIcon.mInfo.getContents(), mPrevSpec,
                         clampPage(mPreviewPage, mPrevSpec));
+                if (mLastViewLeft != Integer.MIN_VALUE) {
+                    int dx = mLastViewLeft - mIcon.getLeft();
+                    int dy = mLastViewTop - mIcon.getTop();
+                    previousBackgroundBounds.offset(dx, dy);
+                    previousSnapshot = previousSnapshot.offset(dx, dy);
+                }
             }
             if (mPrevSpanX != spanX || mPrevSpanY != spanY) {
                 resetPage();
@@ -320,6 +328,10 @@ public class PreviewItemManager {
             } else {
                 updatePreviewItems(false);
             }
+        }
+        if (mIcon.isLaidOut()) {
+            mLastViewLeft = mIcon.getLeft();
+            mLastViewTop = mIcon.getTop();
         }
     }
 
