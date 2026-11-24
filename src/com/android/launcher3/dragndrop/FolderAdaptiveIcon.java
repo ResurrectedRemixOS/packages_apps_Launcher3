@@ -38,6 +38,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.UiThread;
 
 import com.android.launcher3.folder.FolderIcon;
+import com.android.launcher3.folder.FolderLock;
 import com.android.launcher3.icons.BitmapRenderer;
 import com.android.launcher3.util.Preconditions;
 import com.android.launcher3.views.ActivityContext;
@@ -166,6 +167,13 @@ public class FolderAdaptiveIcon extends AdaptiveIconDrawable {
         icon.getFolderBackground().drawBackground(backgroundCanvas);
         icon.getFolderBackground().setGlassAllowed(true);
         backgroundCanvas.restore();
+
+        if (FolderLock.isSealed(icon.mInfo)) {
+            foregroundCanvas.save();
+            foregroundCanvas.translate(previewShiftX, previewShiftY);
+            icon.drawLock(foregroundCanvas);
+            foregroundCanvas.restore();
+        }
     }
 
     @Override

@@ -218,6 +218,7 @@ final class BigFolderPager {
 
     /** An app is dragged over the folder: shows the page it would land on. */
     void onDropHover() {
+        if (FolderLock.isSealed(mIcon.mInfo)) return;
         cancelPeek();
         mIcon.removeCallbacks(mDropHoverEnd);
         mIcon.removeCallbacks(mReturnToFirstPage);

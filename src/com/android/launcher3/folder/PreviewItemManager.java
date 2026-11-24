@@ -625,7 +625,7 @@ public class PreviewItemManager {
     @Nullable
     FolderPreviewLayout.ItemPlacement findDirectItemAt(float x, float y) {
         if (!mIcon.usesWorkspacePreviewLayout() || mIntrinsicIconSize <= 0
-                || mIcon.hasCustomThumbnail()) {
+                || mIcon.hasCustomThumbnail() || FolderLock.isSealed(mIcon.mInfo)) {
             return null;
         }
 
@@ -701,6 +701,7 @@ public class PreviewItemManager {
      * Draws the preview items on {@param canvas}.
      */
     public void draw(Canvas canvas) {
+        if (FolderLock.isSealed(mIcon.mInfo)) return;
         mDrawItemDotCounts = LauncherPrefs.NOTIFICATION_BADGE_COUNT.get(mContext);
         int saveCount = canvas.save();
         // The items are drawn in coordinates relative to the preview offset

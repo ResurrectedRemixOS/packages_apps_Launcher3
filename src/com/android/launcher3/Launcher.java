@@ -183,6 +183,7 @@ import com.android.launcher3.dragndrop.DragView;
 import com.android.launcher3.dragndrop.LauncherDragController;
 import com.android.launcher3.folder.Folder;
 import com.android.launcher3.folder.FolderIcon;
+import com.android.launcher3.folder.FolderLock;
 import com.android.launcher3.keyboard.ViewGroupFocusHelper;
 import com.android.launcher3.logger.LauncherAtom;
 import com.android.launcher3.logger.LauncherAtom.ContainerInfo;
@@ -1467,7 +1468,10 @@ public class Launcher extends StatefulActivity<LauncherState>
         }
     }
 
-    private final ScreenOnListener mScreenOnListener = this::onScreenOnChanged;
+    private final ScreenOnListener mScreenOnListener = isOn -> {
+        if (!isOn) FolderLock.onScreenOff(this);
+        onScreenOnChanged(isOn);
+    };
 
     @Override
     public void onDetachedFromWindow() {

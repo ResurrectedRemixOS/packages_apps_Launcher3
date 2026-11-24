@@ -67,6 +67,12 @@
     <string name="big_folder_open">Open folder</string>
     <string name="big_folder_rename">Rename</string>
     <string name="big_folder_ungroup">Ungroup</string>
+    <string name="big_folder_lock">Lock folder</string>
+    <string name="big_folder_unlock">Unlock folder</string>
+    <!-- Super folders: a locked folder. The prompt's title, the toast when there is no screen lock, and what TalkBack reads -->
+    <string name="big_folder_unlock_title">Unlock \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"</string>
+    <string name="big_folder_lock_needs_screen_lock">Set a screen lock to lock folders</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, locked folder</string>
     <!-- Super folders: asks before Ungroup moves a folder's apps back to the home screen -->
     <string name="big_folder_ungroup_title">Ungroup apps from \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"?</string>
     <string name="big_folder_ungroup_message">Apps in the folder will be moved to the Home screen.</string>

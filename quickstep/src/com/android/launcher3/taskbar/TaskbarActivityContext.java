@@ -125,6 +125,7 @@ import com.android.launcher3.display.DisplayController;
 import com.android.launcher3.display.LauncherDisplayInfo;
 import com.android.launcher3.folder.Folder;
 import com.android.launcher3.folder.FolderIcon;
+import com.android.launcher3.folder.FolderLock;
 import com.android.launcher3.graphics.ThemeManager;
 import com.android.launcher3.icons.BitmapRenderer;
 import com.android.launcher3.icons.FastBitmapDrawable;
@@ -2325,7 +2326,7 @@ public class TaskbarActivityContext extends BaseTaskbarContext {
     /** Expands a folder icon when it is clicked */
     private void expandFolder(FolderIcon folderIcon) {
         Folder folder = folderIcon.getFolder();
-        if (!folder.isClosed()) {
+        if (!folder.isClosed() || FolderLock.isSealed(folderIcon.mInfo)) {
             return;
         }
 

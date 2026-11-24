@@ -51,6 +51,7 @@ import com.android.launcher3.R;
 import com.android.launcher3.apppairs.AppPairIcon;
 import com.android.launcher3.folder.Folder;
 import com.android.launcher3.folder.FolderIcon;
+import com.android.launcher3.folder.FolderLock;
 import com.android.launcher3.logging.InstanceId;
 import com.android.launcher3.logging.InstanceIdSequence;
 import com.android.launcher3.logging.StatsLogManager;
@@ -136,7 +137,17 @@ public class ItemClickHandler {
      * @param v The view that was clicked. Must be an instance of {@link FolderIcon}.
      */
     private static void onClickFolderIcon(View v) {
-        Folder folder = ((FolderIcon) v).getFolder();
+        FolderIcon icon = (FolderIcon) v;
+        Folder folder = icon.getFolder();
+        if (FolderLock.isSealed(icon.mInfo)) {
+            Launcher launcher = Launcher.getLauncher(v.getContext());
+            int id = icon.mInfo.id;
+            FolderLock.unlock(launcher, icon, () -> {
+                FolderIcon live = launcher.findFolderIcon(id);
+                if (live != null) onClickFolderIcon(live);
+            }, folder::cancelRename);
+            return;
+        }
         if (!folder.isOpen() && !folder.isDestroyed()) {
             // Open the requested folder
             folder.animateOpen();
