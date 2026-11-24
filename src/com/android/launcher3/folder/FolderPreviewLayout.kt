@@ -17,10 +17,92 @@
 package com.android.launcher3.folder
 
 import android.graphics.RectF
+import com.android.launcher3.icons.IconNormalizer.ICON_VISIBLE_AREA_FACTOR
 import com.android.launcher3.model.data.ItemInfo
+import kotlin.math.min
 import kotlin.math.roundToInt
 
 object FolderPreviewLayout {
+
+    const val STACK_SIZE = 4
+
+    // A big folder's padding, as a share of its card's shorter side, and how much of each app's
+    // share of the card the app's icon fills.
+    private const val BIG_PADDING = 0.08f
+    const val BIG_ICON_FILL = 0.875f
+
+    enum class Kind {
+        SMALL_FOUR,
+        SMALL_NINE,
+        GRID,
+        HIERARCHICAL,
+        CIRCLE,
+        LIST,
+    }
+
+    enum class CardShape {
+        ICON_SHAPE,
+        ROUND_RECT,
+        CAPSULE,
+        CIRCLE,
+    }
+
+    data class Spec
+    @JvmOverloads
+    constructor(
+        val kind: Kind,
+        val columns: Int,
+        val rows: Int,
+        val shape: CardShape,
+        val stacks: Boolean,
+        val iconFill: Float = BIG_ICON_FILL,
+        val labels: Boolean = false,
+        val roundIcons: Boolean = false,
+    ) {
+        val cells: Int
+            get() = columns * rows
+
+        val firstPageLoss: Int
+            get() = if (kind == Kind.HIERARCHICAL) 3 else 0
+
+        fun slots(page: Int) = cells - (if (page == 0) firstPageLoss else 0)
+
+        fun start(page: Int) =
+            when {
+                page <= 0 -> 0
+                stacks -> page * (cells - 1) - firstPageLoss
+                else -> page * cells - firstPageLoss
+            }
+
+        fun plan(count: Int, page: Int): PagePlan {
+            val s = start(page)
+            val n = slots(page)
+            val rem = maxOf(0, count - s)
+            if (!stacks || rem <= n) return PagePlan(s, minOf(rem, n), 0)
+            return PagePlan(s, n - 1, minOf(STACK_SIZE, rem - (n - 1)))
+        }
+
+        fun pageCount(count: Int): Int {
+            var p = 0
+            while (p < count) {
+                val pl = plan(count, p)
+                if (pl.stacked == 0 && pl.start + pl.direct >= count) break
+                p++
+            }
+            return p + 1
+        }
+    }
+
+    data class PagePlan(val start: Int, val direct: Int, val stacked: Int)
+
+    data class Metrics(
+        val folderIconSize: Float,
+        val tilePaddingMax: Float,
+        val tileMinGap: Float,
+        val stackPadding: Float,
+        val labelHeight: Float,
+        val labelGap: Float,
+    )
 
     data class ContentSelection(val directItems: List<ItemInfo>, val overviewItems: List<ItemInfo>)
 
@@ -29,7 +111,20 @@ object FolderPreviewLayout {
         OVERVIEW,
     }
 
-    data class ItemPlacement(val item: ItemInfo, val role: ItemRole, val bounds: RectF)
+    data class ItemPlacement
+    @JvmOverloads
+    constructor(
+        val item: ItemInfo,
+        val role: ItemRole,
+        val bounds: RectF,
+        val hitBounds: RectF? = null,
+        val label: RectF? = null,
+        val labelBeside: Boolean = false,
+    ) {
+        fun hitRect() = hitBounds ?: bounds
+    }
+
+    data class Stack(val cell: RectF, val slots: List<RectF>, val items: List<ItemInfo>)
 
     data class Grid(
         val columns: Int,
@@ -44,11 +139,18 @@ object FolderPreviewLayout {
             get() = columns * rows
     }
 
-    data class Snapshot(
+    data class Snapshot
+    @JvmOverloads
+    constructor(
         val backgroundBounds: RectF,
         val overviewBounds: RectF?,
         val items: List<ItemPlacement>,
-    )
+        val regularItemSize: Float = 0f,
+        val stack: Stack? = null,
+        val centerButton: RectF? = null,
+    ) {
+        fun withItems(items: List<ItemPlacement>) = copy(items = items)
+    }
 
     private fun squareBounds(left: Float, top: Float, size: Float) =
         RectF(left, top, left + size, top + size)
@@ -186,6 +288,62 @@ object FolderPreviewLayout {
     @JvmStatic
     fun calculateSnapshot(
         items: List<ItemInfo>,
+        card: RectF,
+        spec: Spec,
+        metrics: Metrics,
+        intrinsicIconSize: Float,
+        isRtl: Boolean,
+        folderColumnCount: Int,
+        page: Int,
+    ): Snapshot =
+        when (spec.kind) {
+            Kind.SMALL_FOUR ->
+                calculateSmallFour(
+                    items,
+                    card,
+                    metrics,
+                    intrinsicIconSize,
+                    isRtl,
+                    folderColumnCount,
+                    page,
+                )
+            else -> calculateGridPage(items, card, spec, metrics, isRtl, page)
+        }
+
+    // Standard legacy 1x1 circular folder preview grid layout
+    private fun calculateSmallFour(
+        items: List<ItemInfo>,
+        card: RectF,
+        metrics: Metrics,
+        intrinsicIconSize: Float,
+        isRtl: Boolean,
+        folderColumnCount: Int,
+        page: Int,
+    ): Snapshot {
+        val padding = min(metrics.tilePaddingMax, min(card.width(), card.height()) / 4f)
+        val availableBounds = RectF(card)
+        availableBounds.inset(padding, padding)
+        val itemSize =
+            min(
+                metrics.folderIconSize - 2 * padding,
+                min(availableBounds.width(), availableBounds.height()),
+            )
+        val grid = calculateGrid(availableBounds, itemSize, metrics.tileMinGap)
+        val snapshot =
+            calculateTileSnapshot(
+                items,
+                card,
+                grid,
+                intrinsicIconSize,
+                isRtl,
+                folderColumnCount,
+                page,
+            )
+        return snapshot.copy(regularItemSize = snapshot.items.firstOrNull()?.bounds?.width() ?: 0f)
+    }
+
+    private fun calculateTileSnapshot(
+        items: List<ItemInfo>,
         backgroundBounds: RectF,
         grid: Grid,
         intrinsicIconSize: Float,
@@ -220,5 +378,43 @@ object FolderPreviewLayout {
             )
 
         return Snapshot(snapshotBounds, overviewBounds, directPlacements + overviewPlacements)
+    }
+
+    // Super folders: laid out like a OnePlus big folder. A 2x2 holds three rows of three, each app
+    // centered in an even share of the card, so a tall card spaces its rows out.
+    private fun calculateGridPage(
+        items: List<ItemInfo>,
+        card: RectF,
+        spec: Spec,
+        metrics: Metrics,
+        isRtl: Boolean,
+        page: Int,
+    ): Snapshot {
+        val padding = min(card.width(), card.height()) * BIG_PADDING
+        val columnWidth = (card.width() - 2 * padding) / spec.columns
+        val rowHeight = (card.height() - 2 * padding) / spec.rows
+        // An icon's shape fills ICON_VISIBLE_AREA_FACTOR of its bounds.
+        val shapeSize = min(spec.iconFill * min(columnWidth, rowHeight), metrics.folderIconSize)
+        val itemSize = shapeSize / ICON_VISIBLE_AREA_FACTOR
+        val columnGap = columnWidth - itemSize
+        val rowGap = rowHeight - itemSize
+        val grid =
+            Grid(
+                spec.columns,
+                spec.rows,
+                card.left + padding + columnGap / 2f,
+                card.top + padding + rowGap / 2f,
+                itemSize,
+                columnGap,
+                rowGap,
+            )
+        val plan = spec.plan(items.size, page)
+        val pageItems = items.drop(plan.start).take(plan.direct)
+        return Snapshot(
+            RectF(card),
+            null,
+            calculateDirectPlacements(pageItems, grid, isRtl),
+            grid.itemSize,
+        )
     }
 }

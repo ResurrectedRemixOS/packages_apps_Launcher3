@@ -165,10 +165,11 @@ public class FolderAnimationManager implements FolderAnimationCreator {
         if (mFolderIcon.usesWorkspacePreviewLayout()) {
             workspacePreviewSnapshot = mFolderIcon.getPreviewItemManager()
                     .calculateWorkspacePreviewSnapshotForPage(mContent.getCurrentPage());
-            if (workspacePreviewSnapshot.getItems().isEmpty()) {
+            if (workspacePreviewSnapshot.getItems().isEmpty()
+                    || workspacePreviewSnapshot.getRegularItemSize() <= 0) {
                 previewSize = mFolderIcon.getPreviewItemManager().mIconSize;
             } else {
-                previewSize = workspacePreviewSnapshot.getItems().get(0).getBounds().width();
+                previewSize = workspacePreviewSnapshot.getRegularItemSize();
             }
         } else {
             workspacePreviewSnapshot = null;

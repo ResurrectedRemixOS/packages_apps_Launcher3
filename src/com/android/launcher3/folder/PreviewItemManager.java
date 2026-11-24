@@ -51,7 +51,6 @@ import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 
 import com.android.launcher3.BubbleTextView;
-import com.android.launcher3.DeviceProfile;
 import com.android.launcher3.Flags;
 import com.android.launcher3.LauncherAppState;
 import com.android.launcher3.LauncherPrefs;
@@ -110,6 +109,7 @@ public class PreviewItemManager {
     private int mTotalHeight = -1;
     private int mPrevSpanX = -1;
     private int mPrevSpanY = -1;
+    private FolderPreviewLayout.Spec mPrevSpec;
     private int mPrevTopPadding = -1;
     private boolean mPrevUsesWorkspacePreviewLayout;
     private Drawable mReferenceDrawable = null;
@@ -205,6 +205,7 @@ public class PreviewItemManager {
             int drawableSize, int totalWidth, int totalHeight) {
         int spanX = mIcon.getCurrentSpanX();
         int spanY = mIcon.getCurrentSpanY();
+        FolderPreviewLayout.Spec spec = resolveSpec(spanX, spanY);
         boolean usesWorkspacePreview = mIcon.usesWorkspacePreviewLayout();
 
         boolean geometryChanged =
@@ -212,6 +213,7 @@ public class PreviewItemManager {
                         || mTotalHeight != totalHeight
                         || mPrevSpanX != spanX
                         || mPrevSpanY != spanY
+                        || !spec.equals(mPrevSpec)
                         || mPrevUsesWorkspacePreviewLayout != usesWorkspacePreview
                         || mPrevTopPadding != mIcon.getPaddingTop();
 
@@ -231,11 +233,13 @@ public class PreviewItemManager {
                 previousBackgroundBounds = new Rect();
                 mIcon.mBackground.getBounds(previousBackgroundBounds);
                 previousSnapshot = calculateWorkspacePreviewSnapshot(
-                        mIcon.mInfo.getContents(), mPrevSpanX, mPrevSpanY,
-                        clampPage(mPreviewPage, mPrevSpanX, mPrevSpanY));
+                        mIcon.mInfo.getContents(), mPrevSpec,
+                        clampPage(mPreviewPage, mPrevSpec));
             }
             if (mPrevSpanX != spanX || mPrevSpanY != spanY) {
                 resetPage();
+            } else if (!spec.equals(mPrevSpec)) {
+                mPreviewPage = clampPage(mPreviewPage, spec);
             }
 
             mIntrinsicIconSize = drawableSize;
@@ -243,6 +247,7 @@ public class PreviewItemManager {
             mTotalHeight = totalHeight;
             mPrevSpanX = spanX;
             mPrevSpanY = spanY;
+            mPrevSpec = spec;
             mPrevTopPadding = mIcon.getPaddingTop();
             mPrevUsesWorkspacePreviewLayout = usesWorkspacePreview;
 
@@ -277,61 +282,30 @@ public class PreviewItemManager {
         }
     }
 
-    private FolderPreviewLayout.Grid calculateWorkspacePreviewGrid(
-            RectF backgroundBounds,
-            int spanX,
-            int spanY) {
-        Resources resources = mContext.getResources();
-        DeviceProfile deviceProfile = mIcon.mActivity.getDeviceProfile();
-
-        float defaultPadding = Math.min(
-                resources.getDimension(R.dimen.folder_workspace_preview_padding),
-                Math.min(backgroundBounds.width(), backgroundBounds.height()) / 4f);
-        float baseContentSize =
-                deviceProfile.getFolderProfile().getFolderIconSizePx() - 2 * defaultPadding;
-
-        if (spanX == 1 && spanY == 1) {
-            // Standard legacy 1x1 circular folder preview grid layout
-            float minGap = resources.getDimension(R.dimen.folder_workspace_preview_min_gap);
-            RectF availableBounds = new RectF(backgroundBounds);
-            availableBounds.inset(defaultPadding, defaultPadding);
-
-            float maxItemSize = Math.min(availableBounds.width(), availableBounds.height());
-            float itemSize = Math.min(baseContentSize, maxItemSize);
-
-            return FolderPreviewLayout.calculateGrid(availableBounds, itemSize, minGap);
-        } else {
-            // Super folders: laid out like a OnePlus big folder. A 2x2 holds three rows of three,
-            // each app centered in an even share of the card, so a tall card spaces its rows out.
-            int columns = getBigFolderLineCount(spanX);
-            int rows = getBigFolderLineCount(spanY);
-            float padding = Math.min(backgroundBounds.width(), backgroundBounds.height())
-                    * BIG_FOLDER_PADDING;
-            float columnWidth = (backgroundBounds.width() - 2 * padding) / columns;
-            float rowHeight = (backgroundBounds.height() - 2 * padding) / rows;
-            // An icon's shape fills ICON_VISIBLE_AREA_FACTOR of its bounds.
-            float shapeSize = Math.min(BIG_FOLDER_ICON_FILL * Math.min(columnWidth, rowHeight),
-                    deviceProfile.getFolderProfile().getFolderIconSizePx());
-            float itemSize = shapeSize / ICON_VISIBLE_AREA_FACTOR;
-            float columnGap = columnWidth - itemSize;
-            float rowGap = rowHeight - itemSize;
-
-            return new FolderPreviewLayout.Grid(
-                    columns,
-                    rows,
-                    backgroundBounds.left + padding + columnGap / 2f,
-                    backgroundBounds.top + padding + rowGap / 2f,
-                    itemSize,
-                    columnGap,
-                    rowGap
-            );
+    private FolderPreviewLayout.Spec resolveSpec(int spanX, int spanY) {
+        if (spanX <= 1 && spanY <= 1) {
+            return new FolderPreviewLayout.Spec(FolderPreviewLayout.Kind.SMALL_FOUR, 1, 1,
+                    FolderPreviewLayout.CardShape.ICON_SHAPE, false);
         }
+        return new FolderPreviewLayout.Spec(FolderPreviewLayout.Kind.GRID,
+                getBigFolderLineCount(spanX), getBigFolderLineCount(spanY),
+                FolderPreviewLayout.CardShape.ROUND_RECT, false);
     }
 
-    // A big folder's padding, as a share of its card's shorter side, and how much of each app's
-    // share of the card the app's icon fills.
-    private static final float BIG_FOLDER_PADDING = 0.08f;
-    private static final float BIG_FOLDER_ICON_FILL = 0.875f;
+    private FolderPreviewLayout.Spec getCurrentSpec() {
+        return resolveSpec(mIcon.getCurrentSpanX(), mIcon.getCurrentSpanY());
+    }
+
+    private FolderPreviewLayout.Metrics buildMetrics() {
+        Resources resources = mContext.getResources();
+        return new FolderPreviewLayout.Metrics(
+                mIcon.mActivity.getDeviceProfile().getFolderProfile().getFolderIconSizePx(),
+                resources.getDimension(R.dimen.folder_workspace_preview_padding),
+                resources.getDimension(R.dimen.folder_workspace_preview_min_gap),
+                dpToPx(2f),
+                0f,
+                dpToPx(2f));
+    }
 
     /** Icons along one side of a big folder: one and a half per cell, so 3 across 2 cells. */
     private static int getBigFolderLineCount(int span) {
@@ -343,8 +317,7 @@ public class PreviewItemManager {
     }
 
     private FolderPreviewLayout.Snapshot calculateWorkspacePreviewSnapshot(int page) {
-        return calculateWorkspacePreviewSnapshot(mIcon.mInfo.getContents(),
-                mIcon.getCurrentSpanX(), mIcon.getCurrentSpanY(), page);
+        return calculateWorkspacePreviewSnapshot(mIcon.mInfo.getContents(), getCurrentSpec(), page);
     }
 
     FolderPreviewLayout.Snapshot calculateWorkspacePreviewSnapshotForPage(int page) {
@@ -356,8 +329,7 @@ public class PreviewItemManager {
         }
 
         if (!mIcon.isMultiSpanFolder()) {
-            return calculateWorkspacePreviewSnapshot(pageItems,
-                    mIcon.getCurrentSpanX(), mIcon.getCurrentSpanY(), 0);
+            return calculateWorkspacePreviewSnapshot(pageItems, getCurrentSpec(), 0);
         }
         // A big folder moves only the apps its shown page has.
         FolderPreviewLayout.Snapshot shown = calculateWorkspacePreviewSnapshot();
@@ -367,18 +339,13 @@ public class PreviewItemManager {
                 placements.add(placement);
             }
         }
-        return new FolderPreviewLayout.Snapshot(
-                shown.getBackgroundBounds(), shown.getOverviewBounds(), placements);
+        return shown.withItems(placements);
     }
 
     private FolderPreviewLayout.Snapshot calculateWorkspacePreviewSnapshot(
-            List<ItemInfo> items, int spanX, int spanY, int page) {
+            List<ItemInfo> items, FolderPreviewLayout.Spec spec, int page) {
         Rect backgroundBounds = new Rect();
         mIcon.mBackground.getTargetBounds(backgroundBounds);
-
-        RectF snapshotBounds = new RectF(backgroundBounds);
-        FolderPreviewLayout.Grid grid =
-                calculateWorkspacePreviewGrid(snapshotBounds, spanX, spanY);
 
         int folderColumnCount = mIcon.mActivity.getDeviceProfile()
                 .getFolderProfile().getNumColumns();
@@ -386,24 +353,21 @@ public class PreviewItemManager {
 
         return FolderPreviewLayout.calculateSnapshot(
                 items,
-                snapshotBounds,
-                grid,
+                new RectF(backgroundBounds),
+                spec,
+                buildMetrics(),
                 mIntrinsicIconSize,
                 isRtl,
                 folderColumnCount,
                 page);
     }
 
-    /** Apps one page of a big folder holds: three rows of three in a 2x2. */
-    private static int getBigFolderCapacity(int spanX, int spanY) {
-        return getBigFolderLineCount(spanX) * getBigFolderLineCount(spanY);
-    }
-
-    private int getPageCount(int spanX, int spanY) {
-        if (spanX <= 1 && spanY <= 1) return 1;
-        int capacity = getBigFolderCapacity(spanX, spanY);
-        int count = mIcon.mInfo.getContents().size() + (mDropPending ? 1 : 0);
-        return Math.max(1, (count + capacity - 1) / capacity);
+    private int getPageCount(FolderPreviewLayout.Spec spec) {
+        if (spec.getKind() == FolderPreviewLayout.Kind.SMALL_FOUR
+                || spec.getKind() == FolderPreviewLayout.Kind.SMALL_NINE) {
+            return 1;
+        }
+        return spec.pageCount(mIcon.mInfo.getContents().size() + (mDropPending ? 1 : 0));
     }
 
     /** Counts the slot an app dragged over the folder would take, or stops counting it. */
@@ -415,20 +379,19 @@ public class PreviewItemManager {
 
     /** The page an app dropped on the folder lands on. */
     int getDropPage() {
-        return mIcon.mInfo.getContents().size()
-                / getBigFolderCapacity(mIcon.getCurrentSpanX(), mIcon.getCurrentSpanY());
+        return getCurrentSpec().pageCount(mIcon.mInfo.getContents().size() + 1) - 1;
     }
 
-    private int clampPage(int page, int spanX, int spanY) {
-        return Math.max(0, Math.min(page, getPageCount(spanX, spanY) - 1));
+    private int clampPage(int page, FolderPreviewLayout.Spec spec) {
+        return Math.max(0, Math.min(page, getPageCount(spec) - 1));
     }
 
     int getPreviewPageCount() {
-        return getPageCount(mIcon.getCurrentSpanX(), mIcon.getCurrentSpanY());
+        return getPageCount(getCurrentSpec());
     }
 
     int getPreviewPage() {
-        return clampPage(mPreviewPage, mIcon.getCurrentSpanX(), mIcon.getCurrentSpanY());
+        return clampPage(mPreviewPage, getCurrentSpec());
     }
 
     /** Width of one page: the folder's card. */
