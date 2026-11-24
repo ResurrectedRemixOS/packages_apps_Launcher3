@@ -90,6 +90,11 @@ public class PreviewBackground extends DelegatedCellDrawing {
     private final Rect mTargetBackgroundBounds = new Rect();
     private final Rect mDropBounds = new Rect();
     private final RectF mScaledBackgroundBounds = new RectF();
+    private final Path mSmoothPath = new Path();
+    private final Path mSmoothDrawPath = new Path();
+    private float mSmoothWidth = -1;
+    private float mSmoothHeight;
+    private float mSmoothRadius;
 
     private final Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
@@ -511,10 +516,32 @@ public class PreviewBackground extends DelegatedCellDrawing {
 
         if (mIsBigCard || shape instanceof ShapeDelegate.RoundedSquare) {
             float radius = getCornerRadius(shape, bounds, scale);
-            canvas.drawRoundRect(bounds, radius, radius, paint);
+            if (usesSmoothCorners(bounds)) {
+                getSmoothPath(bounds, radius).offset(bounds.left, bounds.top, mSmoothDrawPath);
+                canvas.drawPath(mSmoothDrawPath, paint);
+            } else {
+                canvas.drawRoundRect(bounds, radius, radius, paint);
+            }
         } else {
             shape.drawShapeInBounds(canvas, bounds, paint);
         }
+    }
+
+    private boolean usesSmoothCorners(RectF bounds) {
+        return mIsBigCard && mShape == FolderPreviewLayout.CardShape.ROUND_RECT
+                && bounds.width() > 0 && bounds.height() > 0;
+    }
+
+    private Path getSmoothPath(RectF bounds, float radius) {
+        float width = bounds.width();
+        float height = bounds.height();
+        if (width != mSmoothWidth || height != mSmoothHeight || radius != mSmoothRadius) {
+            FolderPreviewLayout.smoothRoundRect(width, height, radius, mSmoothPath);
+            mSmoothWidth = width;
+            mSmoothHeight = height;
+            mSmoothRadius = radius;
+        }
+        return mSmoothPath;
     }
 
     private void addShapeToPathInBounds(
@@ -525,7 +552,11 @@ public class PreviewBackground extends DelegatedCellDrawing {
 
         if (mIsBigCard || shape instanceof ShapeDelegate.RoundedSquare) {
             float radius = getCornerRadius(shape, bounds, scale);
-            path.addRoundRect(bounds, radius, radius, Path.Direction.CW);
+            if (usesSmoothCorners(bounds)) {
+                path.addPath(getSmoothPath(bounds, radius), bounds.left, bounds.top);
+            } else {
+                path.addRoundRect(bounds, radius, radius, Path.Direction.CW);
+            }
         } else {
             shape.addToPathInBounds(path, bounds);
         }
