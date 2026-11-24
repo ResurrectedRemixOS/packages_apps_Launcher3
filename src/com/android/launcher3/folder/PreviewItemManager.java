@@ -48,6 +48,7 @@ import android.text.TextUtils;
 import android.util.FloatProperty;
 import android.util.Log;
 import android.view.View;
+import android.view.animation.PathInterpolator;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -156,6 +157,9 @@ public class PreviewItemManager {
     private final Paint mPageDotPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final float mPageDotRadius;
     private float mPageDotsAlpha;
+    private float mPageDotTailFrom;
+    private float mPageDotTailProgress = 1f;
+    private ValueAnimator mPageDotTailAnim;
     // An app is dragged over the folder and would take the next free slot.
     private boolean mDropPending;
 
@@ -173,14 +177,19 @@ public class PreviewItemManager {
     private static final int SLIDE_IN_FIRST_PAGE_ANIMATION_DURATION_DELAY = 100;
     private static final int SLIDE_IN_FIRST_PAGE_ANIMATION_DURATION = 300;
 
+    private static final int PAGE_DOT_TAIL_DURATION = 200;
+    private static final PathInterpolator PAGE_DOT_TAIL_CURVE =
+            new PathInterpolator(0.33f, 0f, 0.67f, 1f);
+
     public PreviewItemManager(FolderIcon icon) {
         mContext = icon.getContext();
         mIcon = icon;
         mIconSize = ActivityContext.lookupContext(
                 mContext).getDeviceProfile().getFolderProfile().getChildIconSizePx();
         mClipThreshold = dpToPx(1f);
-        mPageDotRadius = dpToPx(5f) / 2f;
+        mPageDotRadius = dpToPx(3f);
         mPageDotPaint.setColor(Themes.getAttrColor(mContext, R.attr.workspaceTextColor));
+        mPageDotPaint.setStrokeWidth(dpToPx(1f));
         mItemDotColor = Themes.getAttrColor(mContext, R.attr.notificationDotColor);
         mItemDotParams.setDotColor(mItemDotColor);
         mItemDotParams.shapeInfo =
@@ -523,6 +532,8 @@ public class PreviewItemManager {
 
     /** Ends a swipe on {@code page}. */
     void setPreviewPage(int page) {
+        int shown = getPreviewPage();
+        float tail = getPageDotTail(shown);
         mPreviewPage = Math.max(0, page);
         mPageOffset = 0;
         mNeighborPage = -1;
@@ -531,7 +542,29 @@ public class PreviewItemManager {
         if (mIcon.usesWorkspacePreviewLayout() && mIntrinsicIconSize > 0) {
             applySnapshot(calculateWorkspacePreviewSnapshot(), mFirstPageParams);
         }
+        if (getPreviewPage() != shown) {
+            animatePageDotTail(tail);
+        }
         onParamsChanged();
+    }
+
+    private float getPageDotTail(int shown) {
+        return mPageDotTailFrom + (shown - mPageDotTailFrom) * mPageDotTailProgress;
+    }
+
+    private void animatePageDotTail(float from) {
+        if (mPageDotTailAnim != null) {
+            mPageDotTailAnim.cancel();
+        }
+        mPageDotTailFrom = from;
+        mPageDotTailAnim = ValueAnimator.ofFloat(0f, 1f);
+        mPageDotTailAnim.setDuration(PAGE_DOT_TAIL_DURATION);
+        mPageDotTailAnim.setInterpolator(PAGE_DOT_TAIL_CURVE);
+        mPageDotTailAnim.addUpdateListener(a -> {
+            mPageDotTailProgress = (float) a.getAnimatedValue();
+            onParamsChanged();
+        });
+        mPageDotTailAnim.start();
     }
 
     private void resetPage() {
@@ -559,31 +592,34 @@ public class PreviewItemManager {
         mIcon.mBackground.getBounds(bounds);
         boolean isRtl = Utilities.isRtl(mIcon.getResources());
         float radius = mPageDotRadius;
-        float step = radius * 4.4f;
+        float step = radius * 4f;
         float startX = bounds.centerX() - (count - 1) * step / 2f;
-        int alpha = Math.round(255 * mPageDotsAlpha);
-
-        mPageDotPaint.setAlpha(Math.round(alpha * 0.4f));
-        for (int i = 0; i < count; i++) {
-            float x = startX + (isRtl ? count - 1 - i : i) * step;
-            canvas.drawCircle(x, centerY, radius, mPageDotPaint);
-        }
 
         int shown = getPreviewPage();
-        float from = startX + (isRtl ? count - 1 - shown : shown) * step;
-        float to = from;
-        float progress = 0f;
+        float head = shown;
         float pageWidth = getPageWidth();
         if (mNeighborPage >= 0 && mNeighborPage < count && pageWidth > 0) {
-            to = startX + (isRtl ? count - 1 - mNeighborPage : mNeighborPage) * step;
-            progress = Math.min(1f, Math.abs(mPageOffset) / pageWidth);
+            head += (mNeighborPage - shown) * Math.min(1f, Math.abs(mPageOffset) / pageWidth);
         }
-        // The leading end gets there in the first half, the trailing end in the second.
-        float lead = from + (to - from) * Math.min(1f, progress * 2f);
-        float trail = from + (to - from) * Math.max(0f, progress * 2f - 1f);
-        mPageDotPaint.setAlpha(alpha);
-        canvas.drawRoundRect(Math.min(lead, trail) - radius, centerY - radius,
-                Math.max(lead, trail) + radius, centerY + radius, radius, radius, mPageDotPaint);
+        float tail = Math.max(0f, Math.min(count - 1, getPageDotTail(shown)));
+        float first = Math.min(head, tail);
+        float last = Math.max(head, tail);
+
+        mPageDotPaint.setStyle(Paint.Style.STROKE);
+        mPageDotPaint.setAlpha(Math.round(0x66 * mPageDotsAlpha));
+        float ring = radius - mPageDotPaint.getStrokeWidth() / 2f;
+        for (int i = 0; i < count; i++) {
+            if (i >= first && i <= last) continue;
+            float x = startX + (isRtl ? count - 1 - i : i) * step;
+            canvas.drawCircle(x, centerY, ring, mPageDotPaint);
+        }
+
+        float from = startX + (isRtl ? count - 1 - first : first) * step;
+        float to = startX + (isRtl ? count - 1 - last : last) * step;
+        mPageDotPaint.setStyle(Paint.Style.FILL);
+        mPageDotPaint.setAlpha(Math.round(0xD9 * mPageDotsAlpha));
+        canvas.drawRoundRect(Math.min(from, to) - radius, centerY - radius,
+                Math.max(from, to) + radius, centerY + radius, radius, radius, mPageDotPaint);
     }
 
     @Nullable
