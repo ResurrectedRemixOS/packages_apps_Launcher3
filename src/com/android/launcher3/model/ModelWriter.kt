@@ -178,6 +178,9 @@ open class ModelWriter(
             outChangeLog.itemsRemoved.add(info)
             model.modelDbController.delete(Favorites.CONTAINER + "=" + info.id, null)
             model.modelDbController.delete(Favorites._ID + "=" + info.id, null)
+            if (info is FolderInfo && info.hasOption(FolderInfo.FLAG_CUSTOM_THUMBNAIL)) {
+                FolderThumbnailManager.delete(context, info.id)
+            }
             val itemsToDelete = info.getContents() + info
             bgDataModel.removeItems(context, itemsToDelete, modificationSource)
         }
