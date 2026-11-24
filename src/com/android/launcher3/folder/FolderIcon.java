@@ -102,6 +102,7 @@ import com.android.launcher3.touch.ItemClickHandler;
 import com.android.launcher3.touch.WorkspaceItemCustomActionsListener;
 import com.android.launcher3.util.MultiPropertyFactory;
 import com.android.launcher3.util.MultiTranslateDelegate;
+import com.android.launcher3.util.SafeCloseable;
 import com.android.launcher3.util.Themes;
 import com.android.launcher3.util.Thunk;
 import com.android.launcher3.views.ActivityContext;
@@ -143,6 +144,7 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
 
     PreviewBackground mBackground = new PreviewBackground(getContext());
     private boolean mBackgroundIsVisible = true;
+    private boolean mDrawingOffscreen;
 
     FolderGridOrganizer mPreviewVerifier;
     final ClippedFolderIconLayoutRule mPreviewLayoutRule;
@@ -1155,6 +1157,8 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
 
         mPreviewItemManager.recomputePreviewDrawingParams();
 
+        mBackground.setCardInputs(mInfo != null ? mInfo.options : 0,
+                !mDrawingOffscreen && mCustomThumbnail == null);
         if (!mBackground.drawingDelegated()) {
             mBackground.drawBackground(canvas);
         }
@@ -1632,12 +1636,22 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
             mPressScaleAnimator.cancel();
         }
         endThumbnailFade();
+        if (mActivity != null) {
+            mActivity.getActivityComponent().getBlurBackgroundHelper().onFolderCardDetached(this);
+        }
         super.onDetachedFromWindow();
     }
 
     @Override
     public int getViewType() {
         return DRAGGABLE_ICON;
+    }
+
+    @NonNull
+    @Override
+    public SafeCloseable prepareDrawDragView() {
+        mDrawingOffscreen = true;
+        return () -> mDrawingOffscreen = false;
     }
 
     @Override
