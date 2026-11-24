@@ -9,19 +9,29 @@ import android.database.ContentObserver
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Rect
+import android.graphics.RectF
 import android.graphics.drawable.GradientDrawable
 import android.os.Handler
 import android.os.Looper
+import android.util.ArrayMap
+import android.util.SparseArray
 import android.view.View
+import android.view.ViewTreeObserver
 import com.android.internal.graphics.drawable.BackgroundBlurDrawable
 import com.android.internal.util.catalyxx.GlassLook
 import com.android.internal.util.catalyxx.GlassSettings
+import com.android.launcher3.AbstractFloatingView
+import com.android.launcher3.Hotseat
 import com.android.launcher3.Launcher
 import com.android.launcher3.R
+import com.android.launcher3.ShortcutAndWidgetContainer
+import com.android.launcher3.Workspace
 import com.android.launcher3.dagger.ActivityContextSingleton
 import com.android.launcher3.folder.Folder
+import com.android.launcher3.folder.FolderIcon
 import com.android.launcher3.graphics.PathWrapper
 import com.android.launcher3.util.BlurBackgroundHelper
+import com.android.launcher3.util.BlurBackgroundHelper.FolderCardPaint
 import com.android.launcher3.util.ListenableRef
 import com.android.launcher3.util.QuickstepBackgroundBlurHelper
 import com.android.launcher3.util.Themes
@@ -62,13 +72,147 @@ constructor(
 
     private val bounds = Rect()
 
+    private val cards = ArrayMap<View, CardPiece>()
+    private val cardStyles = SparseArray<CardStyle>()
+    private var cardsOn = false
+    private var opacity = GlassSettings.DEFAULT_FOLDER_CARD_OPACITY
+    private var colorMode = GlassSettings.COLOR_ANDROID
+    private var cardBlurRadius = 0
+    private val cardBounds = Rect()
+    private val coverCard = Rect()
+    private val coverView = Rect()
+    private val cardsPreDraw =
+        ViewTreeObserver.OnPreDrawListener {
+            updateCards()
+            true
+        }
+
     private val settingsObserver =
         object : ContentObserver(mainHandler) {
             override fun onChange(selfChange: Boolean) {
                 readSettings()
                 redraw()
+                redrawCards()
             }
         }
+
+    private class CardStyle(
+        val glass: Boolean,
+        val look: GlassLook?,
+        val glassFill: Int,
+        val fallback: Int,
+    )
+
+    private inner class CardPiece {
+        var shown = false
+            private set
+        var covered = false
+        var plainColor = 0
+        private var changed = false
+
+        private var look: GlassLook? = null
+        private var drawable: BackgroundBlurDrawable? = null
+        private val bounds = Rect()
+        private var radius = 0f
+        private var scale = 1f
+        private var alpha = 255
+
+        val seen
+            get() = shown && alpha > 0
+
+        fun show(card: View, rect: Rect, radius: Float, look: GlassLook?, alpha: Float): Boolean {
+            val d = drawable ?: create(card) ?: return false
+            if (bounds != rect) {
+                bounds.set(rect)
+                d.bounds = rect
+                changed = true
+            }
+            if (this.radius != radius) {
+                this.radius = radius
+                d.setCornerRadius(radius * scale)
+                changed = true
+            }
+            restyle(look)
+            if (setAlpha(alpha)) {
+                changed = true
+            }
+            if (!shown) {
+                shown = true
+                d.setVisible(true, false)
+                changed = true
+            }
+            return true
+        }
+
+        fun restyle(look: GlassLook?) {
+            if (this.look != look) {
+                this.look = look
+                drawable?.setGlass(look)
+                changed = true
+            }
+            drawable?.setBlurRadius(cardBlurRadius)
+        }
+
+        fun setAlpha(alpha: Float): Boolean {
+            val alpha255 = (alpha.coerceIn(0f, 1f) * 255f).roundToInt()
+            if (this.alpha == alpha255) {
+                return false
+            }
+            this.alpha = alpha255
+            drawable?.alpha = alpha255
+            return true
+        }
+
+        fun setScale(scale: Float) {
+            if (this.scale != scale) {
+                this.scale = scale
+                drawable?.setCornerRadius(radius * scale)
+            }
+        }
+
+        fun hide() {
+            if (shown) {
+                shown = false
+                drawable?.setVisible(false, false)
+                changed = true
+            }
+        }
+
+        fun draw(canvas: Canvas) {
+            if (shown) {
+                drawable?.draw(canvas)
+            }
+        }
+
+        fun takeChanged(): Boolean {
+            val wasChanged = changed
+            changed = false
+            return wasChanged
+        }
+
+        fun release() {
+            hide()
+            drawable = null
+        }
+
+        private fun create(card: View): BackgroundBlurDrawable? {
+            val root = dragLayer?.viewRootImpl ?: return null
+            if (card.viewRootImpl !== root) {
+                return null
+            }
+            val d = root.createBackgroundBlurDrawable()
+            d.setVisible(false, false)
+            d.setXfermode(null)
+            d.setColor(Color.TRANSPARENT)
+            d.setGlassFixedLight(true)
+            d.setBlurRadius(cardBlurRadius)
+            d.setGlass(look)
+            d.setCornerRadius(radius * scale)
+            d.alpha = alpha
+            drawable = d
+            return d
+        }
+    }
 
     /** One of the home screen's pieces of glass: its settings, its drawable and how it shows. */
     private inner class Piece(
@@ -219,16 +363,27 @@ constructor(
             return
         }
         this.dragLayer = dragLayer
-        GlassSettings.observe(context.contentResolver, settingsObserver, *GlassSettings.KEYS)
+        GlassSettings.observe(
+            context.contentResolver,
+            settingsObserver,
+            *GlassSettings.KEYS,
+            *GlassSettings.FOLDER_CARD_KEYS,
+        )
         readSettings()
+        dragLayer.viewTreeObserver.addOnPreDrawListener(cardsPreDraw)
         dragLayer.invalidate()
     }
 
     override fun onHomeDetached() {
-        dragLayer ?: return
+        val dragLayer = dragLayer ?: return
         context.contentResolver.unregisterContentObserver(settingsObserver)
+        dragLayer.viewTreeObserver.removeOnPreDrawListener(cardsPreDraw)
         folder.release()
-        dragLayer = null
+        for (i in 0 until cards.size) {
+            cards.valueAt(i).release()
+        }
+        cards.clear()
+        this.dragLayer = null
     }
 
     override fun onHomeVisibilityChanged(visible: Boolean) {
@@ -286,6 +441,61 @@ constructor(
     override fun getPopupBlurSurfaceColor(fallbackColor: Int) =
         googleBlur.getPopupBlurSurfaceColor(fallbackColor)
 
+    override fun drawFolderCard(
+        canvas: Canvas,
+        card: View,
+        bounds: RectF,
+        radius: Float,
+        options: Int,
+        plainColor: Int,
+        out: FolderCardPaint,
+    ) {
+        if (!isHomeCard(card)) {
+            out.fill = plainColor
+            out.glass = false
+            return
+        }
+        val style = cardStyle(plainColor)
+        if (style.glass && dragLayer != null && blurState.value && canvas.isHardwareAccelerated) {
+            val piece = cards.getOrPut(card) { CardPiece() }
+            piece.plainColor = plainColor
+            piece.covered = covered(card)
+            piece.setScale(seenScale(card))
+            bounds.round(cardBounds)
+            if (
+                !piece.covered &&
+                    piece.show(card, cardBounds, radius, style.look, seenAlpha(card))
+            ) {
+                piece.draw(canvas)
+                if (piece.takeChanged()) {
+                    card.postInvalidateOnAnimation()
+                }
+                out.fill = style.glassFill
+                out.glass = true
+                return
+            }
+        }
+        cards[card]?.let {
+            it.hide()
+            if (it.takeChanged()) {
+                card.postInvalidateOnAnimation()
+            }
+        }
+        out.fill = style.fallback
+        out.glass = false
+    }
+
+    override fun folderCardFill(card: View?, options: Int, plainColor: Int): Int =
+        if (launcher == null || (card != null && !isHomeCard(card))) {
+            plainColor
+        } else {
+            cardStyle(plainColor).fallback
+        }
+
+    override fun onFolderCardDetached(card: View) {
+        cards.remove(card)?.release()
+    }
+
     private fun isActive(piece: Piece): Boolean =
         piece.on && launcher != null && dragLayer != null && blurState.value
 
@@ -296,6 +506,127 @@ constructor(
         if (!folder.on) {
             folder.hide()
         }
+        val resolver = context.contentResolver
+        cardsOn = GlassSettings.isOn(resolver, GlassSettings.PLACE_FOLDER_CARDS)
+        opacity =
+            GlassSettings.getInt(
+                resolver,
+                GlassSettings.FOLDER_CARD_OPACITY,
+                GlassSettings.DEFAULT_FOLDER_CARD_OPACITY,
+            )
+        colorMode = GlassSettings.color(resolver)
+        cardBlurRadius =
+            GlassSettings.scaleBlurRadius(
+                (FOLDER_BLUR_RADIUS_DP * density).roundToInt(),
+                GlassSettings.blurScale(
+                    GlassSettings.getInt(
+                        resolver,
+                        GlassSettings.BLUR_STRENGTH,
+                        GlassSettings.DEFAULT_BLUR_STRENGTH,
+                    )
+                ),
+            )
+        cardStyles.clear()
+        for (i in 0 until cards.size) {
+            val piece = cards.valueAt(i)
+            val style = cardStyle(piece.plainColor)
+            if (style.glass) {
+                piece.restyle(style.look)
+            } else {
+                piece.hide()
+            }
+        }
+    }
+
+    private fun cardStyle(plainColor: Int): CardStyle {
+        cardStyles[plainColor]?.let {
+            return it
+        }
+        val tint = androidTint(plainColor)
+        val look =
+            if (cardsOn) {
+                GlassSettings.look(context, GlassSettings.PLACE_FOLDER_CARDS, tint)
+            } else {
+                null
+            }
+        val style =
+            CardStyle(
+                glass = cardsOn,
+                look = look,
+                glassFill =
+                    if (look != null) {
+                        tint and 0xffffff
+                    } else {
+                        GlassSettings.tintColor(context, colorMode, opacity, tint)
+                    },
+                fallback =
+                    GlassSettings.tintColor(context, GlassSettings.COLOR_ANDROID, opacity, tint),
+            )
+        cardStyles.put(plainColor, style)
+        return style
+    }
+
+    private fun isHomeCard(card: View): Boolean {
+        if (launcher == null || card !is FolderIcon) {
+            return false
+        }
+        val cell = (card.parent as? ShortcutAndWidgetContainer)?.parent
+        return cell is Hotseat || (cell as? View)?.parent is Workspace<*>
+    }
+
+    private fun covered(card: View): Boolean {
+        val launcher = launcher ?: return false
+        var cardKnown = false
+        for (type in COVER_TYPES) {
+            val view =
+                AbstractFloatingView.getAnyView<AbstractFloatingView>(launcher, type) ?: continue
+            if (view.visibility != View.VISIBLE) continue
+            if (!cardKnown) {
+                launcher.dragLayer.getDescendantRectRelativeToSelf(card, coverCard)
+                cardKnown = true
+            }
+            launcher.dragLayer.getDescendantRectRelativeToSelf(view, coverView)
+            if (Rect.intersects(coverCard, coverView)) {
+                return true
+            }
+        }
+        return false
+    }
+
+    private fun updateCards() {
+        for (i in 0 until cards.size) {
+            val card = cards.keyAt(i)
+            val piece = cards.valueAt(i)
+            val covered = covered(card)
+            if (covered != piece.covered) {
+                piece.covered = covered
+                if (covered) {
+                    piece.hide()
+                }
+                invalidateCard(card)
+            } else if (piece.shown) {
+                val seen = piece.seen
+                piece.setAlpha(seenAlpha(card))
+                piece.setScale(seenScale(card))
+                if (!seen && piece.seen) {
+                    invalidateCard(card)
+                }
+            }
+        }
+    }
+
+    private fun redrawCards() {
+        launcher?.workspace?.mapOverItems { _, v ->
+            if (v is FolderIcon) {
+                invalidateCard(v)
+            }
+            false
+        }
+    }
+
+    private fun invalidateCard(card: View) {
+        card.invalidate()
+        (card.parent?.parent as? View)?.invalidate()
     }
 
     private fun androidTint(color: Int) = (ANDROID_TINT_ALPHA shl 24) or (color and 0xffffff)
@@ -327,10 +658,31 @@ constructor(
         return alpha
     }
 
+    private fun seenScale(view: View): Float {
+        val layer = dragLayer
+        var scale = 1f
+        var v: View? = view
+        while (v != null) {
+            scale *= v.scaleX
+            if (v === layer) {
+                break
+            }
+            v = v.parent as? View
+        }
+        return scale
+    }
+
     private companion object {
         // The blur behind a folder, at Blur strength 50
         const val FOLDER_BLUR_RADIUS_DP = 24f
         // How much of a stand-in color makes Android's own tint
         const val ANDROID_TINT_ALPHA = 0x99
+        val COVER_TYPES =
+            intArrayOf(
+                AbstractFloatingView.TYPE_FOLDER,
+                AbstractFloatingView.TYPE_ACTION_POPUP,
+                AbstractFloatingView.TYPE_OPTIONS_POPUP,
+                AbstractFloatingView.TYPE_ICON_PICKER_BOTTOM_SHEET,
+            )
     }
 }
