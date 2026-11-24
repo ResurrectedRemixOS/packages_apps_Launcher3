@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The Resurrected Remix Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<ImageView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="40dp"
+    android:layout_weight="1"
+    android:layout_marginStart="2dp"
+    android:layout_marginEnd="2dp"
+    android:padding="8dp"
+    android:scaleType="center"
+    android:tint="?attr/popupTextColor"
+    android:tintMode="src_in"
+    android:background="@drawable/folder_layout_button_bg"
+    android:foreground="@drawable/folder_layout_button_ripple"
+    android:focusable="true" />
