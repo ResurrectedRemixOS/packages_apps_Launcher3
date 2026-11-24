@@ -26,6 +26,7 @@ import com.android.launcher3.icons.IconNormalizer.ICON_VISIBLE_AREA_FACTOR
 import com.android.launcher3.model.data.ItemInfo
 import kotlin.math.PI
 import kotlin.math.cos
+import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
@@ -586,8 +587,10 @@ object FolderPreviewLayout {
         val sidePadding = if (pill) card.height() * PILL_SIDE_PADDING else padding
         val columnWidth = (card.width() - 2 * sidePadding) / spec.columns
         val rowHeight = (card.height() - 2 * padding) / spec.rows
+        val label = if (spec.labels) metrics.labelHeight + metrics.labelGap else 0f
+        val iconRow = max(0f, rowHeight - label)
         // An icon's shape fills ICON_VISIBLE_AREA_FACTOR of its bounds.
-        val shapeSize = min(spec.iconFill * min(columnWidth, rowHeight), metrics.folderIconSize)
+        val shapeSize = min(spec.iconFill * min(columnWidth, iconRow), metrics.folderIconSize)
         val itemSize = shapeSize / ICON_VISIBLE_AREA_FACTOR
         val columnGap = columnWidth - itemSize
         val rowGap = rowHeight - itemSize
@@ -602,19 +605,26 @@ object FolderPreviewLayout {
                 columns,
                 spec.rows,
                 card.left + sidePadding + spread + columnGap / 2f,
-                card.top + padding + rowGap / 2f,
+                card.top + padding + (rowGap - label) / 2f,
                 itemSize,
                 columnGap + spread,
                 rowGap,
             )
         val hero = spec.kind == Kind.HIERARCHICAL && page == 0
         val shown = items.drop(plan.start).take(plan.direct)
-        val placements =
+        val direct =
             if (hero) {
-                calculateHeroPlacements(shown, grid, shapeSize + min(columnWidth, rowHeight), isRtl)
+                calculateHeroPlacements(shown, grid, shapeSize + min(columnWidth, iconRow), isRtl)
             } else {
                 calculateDirectPlacements(shown, grid, isRtl)
             }
+        val placements =
+            if (!spec.labels) direct
+            else
+                direct.mapIndexed { index, placement ->
+                    val width = if (hero && index == 0) 2 * columnWidth else columnWidth
+                    withLabel(placement, width, metrics)
+                }
         val stackSlot = spec.slots(page) - 1
         val stack =
             if (plan.stacked == 0) null
@@ -671,6 +681,16 @@ object FolderPreviewLayout {
                 }
             ItemPlacement(item = item, role = ItemRole.DIRECT, bounds = bounds)
         }
+
+    private fun withLabel(placement: ItemPlacement, width: Float, metrics: Metrics): ItemPlacement {
+        val bounds = placement.bounds
+        val half = width / 2f - metrics.labelGap
+        val top =
+            bounds.centerY() + bounds.width() * ICON_VISIBLE_AREA_FACTOR / 2f + metrics.labelGap
+        val label =
+            RectF(bounds.centerX() - half, top, bounds.centerX() + half, top + metrics.labelHeight)
+        return placement.copy(label = label, labelTextSize = metrics.labelTextSize)
+    }
 
     private fun heroPageCell(slot: Int, columns: Int): Int {
         val free = slot - 1

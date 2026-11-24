@@ -152,6 +152,8 @@ public class PreviewItemManager {
     private ValueAnimator mCenterButtonAnim;
     private final TextPaint mLabelPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
     private final Paint.FontMetrics mLabelMetrics = new Paint.FontMetrics();
+    private float mLabelHeightTextSize = -1;
+    private int mLabelHeight;
     private final Rect mCardBounds = new Rect();
     private final Path mCardPath = new Path();
     private final Paint mPageDotPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -362,6 +364,8 @@ public class PreviewItemManager {
                     FolderPreviewLayout.CardShape.ICON_SHAPE, false,
                     FolderPreviewLayout.BIG_ICON_FILL, false, roundIcons);
         }
+        int options = mIcon.mInfo.options;
+        float iconFill = FolderPreviewLayout.BIG_ICON_FILL * FolderStyle.iconFactor(options);
         FolderPreviewLayout.Kind kind = FolderPreviewLayout.Kind.GRID;
         int columns = getBigFolderLineCount(spanX);
         int rows = getBigFolderLineCount(spanY);
@@ -375,18 +379,18 @@ public class PreviewItemManager {
             } else if (layout == FolderInfo.LAYOUT_CIRCLE) {
                 return new FolderPreviewLayout.Spec(FolderPreviewLayout.Kind.CIRCLE,
                         FolderPreviewLayout.CIRCLE_SIZE, 1,
-                        FolderPreviewLayout.CardShape.CIRCLE, false);
+                        FolderPreviewLayout.CardShape.CIRCLE, false, iconFill);
             } else if (layout == FolderInfo.LAYOUT_LIST) {
                 return new FolderPreviewLayout.Spec(FolderPreviewLayout.Kind.LIST,
                         Math.max(1, spanX / 2), 2 * spanY,
-                        FolderPreviewLayout.CardShape.ROUND_RECT, false);
+                        FolderPreviewLayout.CardShape.ROUND_RECT, false, iconFill);
             }
         }
         return new FolderPreviewLayout.Spec(kind, columns, rows,
                 spanY == 1 && spanX >= 2
                         ? FolderPreviewLayout.CardShape.CAPSULE
                         : FolderPreviewLayout.CardShape.ROUND_RECT,
-                true);
+                true, iconFill, FolderStyle.appNames(options));
     }
 
     private FolderPreviewLayout.Spec getCurrentSpec() {
@@ -398,14 +402,19 @@ public class PreviewItemManager {
         DeviceProfile dp = mIcon.mActivity.getDeviceProfile();
         float labelSize = dp.getWorkspaceProfile().getIconTextSizePx();
         if (labelSize <= 0) labelSize = dp.getAllAppsProfile().getIconTextSizePx();
+        float textSize = 0.8f * labelSize;
+        if (textSize != mLabelHeightTextSize) {
+            mLabelHeightTextSize = textSize;
+            mLabelHeight = Utilities.calculateTextHeight(textSize);
+        }
         return new FolderPreviewLayout.Metrics(
                 dp.getFolderProfile().getFolderIconSizePx(),
                 resources.getDimension(R.dimen.folder_workspace_preview_padding),
                 resources.getDimension(R.dimen.folder_workspace_preview_min_gap),
                 dpToPx(2f),
-                0f,
+                mLabelHeight,
                 dpToPx(2f),
-                0.8f * labelSize);
+                textSize);
     }
 
     /** Icons along one side of a big folder: one and a half per cell, so 3 across 2 cells. */
@@ -625,7 +634,8 @@ public class PreviewItemManager {
     @Nullable
     FolderPreviewLayout.ItemPlacement findDirectItemAt(float x, float y) {
         if (!mIcon.usesWorkspacePreviewLayout() || mIntrinsicIconSize <= 0
-                || mIcon.hasCustomThumbnail() || FolderLock.isSealed(mIcon.mInfo)) {
+                || mIcon.hasCustomThumbnail() || FolderLock.isSealed(mIcon.mInfo)
+                || FolderStyle.tapOpensFolder(mIcon.mInfo.options)) {
             return null;
         }
 
@@ -702,7 +712,7 @@ public class PreviewItemManager {
      */
     public void draw(Canvas canvas) {
         if (FolderLock.isSealed(mIcon.mInfo)) return;
-        mDrawItemDotCounts = LauncherPrefs.NOTIFICATION_BADGE_COUNT.get(mContext);
+        mDrawItemDotCounts = FolderStyle.counts(mContext, mIcon.getFolderOptions());
         int saveCount = canvas.save();
         // The items are drawn in coordinates relative to the preview offset
         PreviewBackground bg = mIcon.getFolderBackground();
