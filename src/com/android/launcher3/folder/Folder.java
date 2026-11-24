@@ -465,6 +465,7 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
         if (dragObject.dragSource != this) {
             return;
         }
+        if (mFolderIcon != null) mFolderIcon.mOpenedForDrag = dragObject;
         if (isInAppDrawer()) close(true);
         mIsDragInProgress = true;
         mContent.removeItem(mCurrentDragView);

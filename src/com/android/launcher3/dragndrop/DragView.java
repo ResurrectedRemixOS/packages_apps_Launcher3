@@ -128,6 +128,7 @@ public class DragView extends FrameLayout {
     private SpringFloatValue mTranslateX, mTranslateY;
     private Path mScaledMaskPath;
     private Drawable mBadge;
+    @Nullable private Drawable mTopDrawable;
     private int mItemType;
 
     private final Set<Consumer<Float>> mOnAlphaChangeListeners = new HashSet<>();
@@ -402,6 +403,14 @@ public class DragView extends FrameLayout {
             canvas.restoreToCount(cnt);
             mBadge.draw(canvas);
         }
+        if (mTopDrawable != null) {
+            mTopDrawable.draw(canvas);
+        }
+    }
+
+    public void setTopDrawable(@Nullable Drawable drawable) {
+        mTopDrawable = drawable;
+        invalidate();
     }
 
     public void crossFadeContent(Drawable crossFadeDrawable, int duration) {

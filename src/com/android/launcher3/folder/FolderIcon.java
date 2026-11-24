@@ -137,6 +137,7 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
 
     // Delay when drag enters until the folder opens, in miliseconds.
     private static final int ON_OPEN_DELAY = 800;
+    private static final int BIG_FOLDER_OPEN_DELAY = 500;
 
     @Thunk BubbleTextView mFolderName;
 
@@ -171,6 +172,8 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
     @Nullable private ValueAnimator mThumbnailFadeAnimator;
 
     private final Alarm mOpenAlarm = new Alarm(getContext().getMainLooper());
+    @Nullable DragObject mOpenedForDrag;
+    @Nullable private FolderHoldRing mHoldRing;
 
     private boolean mForceHideDot;
     @ViewDebug.ExportedProperty(category = "launcher", deepExport = true)
@@ -491,16 +494,32 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
             mPager.onDropHover();
         }
         mOpenAlarm.setOnAlarmListener(mOnOpenListener);
-        if (SPRING_LOADING_ENABLED &&
+        DragObject d = mActivity.getDragController().mDragObject;
+        if (SPRING_LOADING_ENABLED && d != mOpenedForDrag &&
                 ((dragInfo instanceof WorkspaceItemFactory)
                         || (dragInfo instanceof PendingAddShortcutInfo)
                         || Folder.willAccept(dragInfo))) {
-            mOpenAlarm.setAlarm(ON_OPEN_DELAY);
+            boolean big = isMultiSpanFolder();
+            mOpenAlarm.setAlarm(big ? BIG_FOLDER_OPEN_DELAY : ON_OPEN_DELAY);
+            if (big && d.dragView != null) {
+                removeHoldRing();
+                mHoldRing = new FolderHoldRing(d.dragView);
+                mHoldRing.start(BIG_FOLDER_OPEN_DELAY);
+            }
+        }
+    }
+
+    private void removeHoldRing() {
+        if (mHoldRing != null) {
+            mHoldRing.remove();
+            mHoldRing = null;
         }
     }
 
     OnAlarmListener mOnOpenListener = new OnAlarmListener() {
         public void onAlarm(Alarm alarm) {
+            mOpenedForDrag = mActivity.getDragController().mDragObject;
+            removeHoldRing();
             mFolder.beginExternalDrag();
         }
     };
@@ -534,6 +553,7 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
     public void onDragExit() {
         mBackground.animateToRest();
         mOpenAlarm.cancelAlarm();
+        removeHoldRing();
         mPager.onDropHoverExit();
     }
 
