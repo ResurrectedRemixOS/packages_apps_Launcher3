@@ -19,6 +19,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.FloatArrayEvaluator;
 import android.animation.ObjectAnimator;
+import android.animation.TimeInterpolator;
 import android.util.Property;
 
 import java.util.Arrays;
@@ -109,10 +110,18 @@ class FolderPreviewItemAnim {
     }
 
     private void setParams(float[] values) {
-        mParams.scale = values[0];
+        mParams.scale = Math.max(0f, values[0]);
         mParams.transX = values[1];
         mParams.transY = values[2];
         mItemManager.onParamsChanged();
+    }
+
+    void setDuration(long duration) {
+        mAnimator.setDuration(duration);
+    }
+
+    void setInterpolator(TimeInterpolator interpolator) {
+        mAnimator.setInterpolator(interpolator);
     }
 
     public void start() {

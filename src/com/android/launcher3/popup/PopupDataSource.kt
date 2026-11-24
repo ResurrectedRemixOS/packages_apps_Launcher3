@@ -152,7 +152,9 @@ object PopupDataSource {
     private fun resizeFolder(activityContext: ActivityContext, view: View, span: Int) {
         AbstractFloatingView.closeAllOpenViews(activityContext)
         if (activityContext !is Launcher || view !is FolderIcon) return
+        view.springNextResize()
         if (!activityContext.workspace.resizeFolderToSize(view, span, span)) {
+            view.consumeSpringResize()
             Toast.makeText(activityContext, R.string.out_of_space, Toast.LENGTH_SHORT).show()
         } else if (span > 1) {
             view.requestPageSwipeTip()
