@@ -187,6 +187,7 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
 
     @Nullable
     private FolderPreviewLayout.ItemPlacement mPressedPreviewItem;
+    private boolean mPressSlidOff;
 
     private ValueAnimator mPressScaleAnimator;
 
@@ -300,7 +301,10 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
             super.onTouchEvent(event);
             mLongPressHelper.onTouchEvent(event);
             if (event.getActionMasked() == MotionEvent.ACTION_UP) {
-                post(() -> mPressedPreviewItem = null);
+                post(() -> {
+                    mPressedPreviewItem = null;
+                    mPressSlidOff = false;
+                });
             }
             // Keep receiving the rest of the events
             return true;
@@ -450,6 +454,13 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
 
     public boolean isPointInBackground(float x, float y) {
         mBackground.getBounds(mTouchArea);
+        return mTouchArea.contains((int) x, (int) y);
+    }
+
+    private boolean isPointInFolderName(float x, float y) {
+        if (!shouldShowFolderName()) return false;
+        mTouchArea.set(mFolderName.getLeft(), mFolderName.getTop(), mFolderName.getRight(),
+                mFolderName.getBottom());
         return mTouchArea.contains((int) x, (int) y);
     }
 
@@ -880,6 +891,10 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
     }
 
     private void handleClick(View view) {
+        if (mPressSlidOff) {
+            mPressSlidOff = false;
+            return;
+        }
         if (mPressedPreviewItem != null
                 && mPressedPreviewItem.getItem() instanceof WorkspaceItemInfo item
                 && mActivity instanceof Launcher launcher
@@ -1379,13 +1394,14 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
     protected boolean shouldIgnoreTouchDown(MotionEvent event) {
         if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
             mPressedPreviewItem = null;
+            mPressSlidOff = false;
         }
         return shouldIgnoreTouchDownAt(event.getX(), event.getY());
     }
 
     private boolean shouldIgnoreTouchDownAt(float x, float y) {
         if (isMultiSpanFolder()) {
-            return !isPointInBackground(x, y);
+            return !isPointInBackground(x, y) && !isPointInFolderName(x, y);
         }
 
         mTouchArea.set(
@@ -1421,6 +1437,7 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
     /** A page swipe took this touch: it is no tap and no long press. */
     void onPageSwipeStarted(MotionEvent event) {
         mPressedPreviewItem = null;
+        mPressSlidOff = false;
         MotionEvent cancel = MotionEvent.obtain(event);
         cancel.setAction(MotionEvent.ACTION_CANCEL);
         super.onTouchEvent(cancel);
@@ -1469,14 +1486,16 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
             case MotionEvent.ACTION_MOVE:
             case MotionEvent.ACTION_UP:
                 if (mPressedPreviewItem != null
-                        && !mPressedPreviewItem.getBounds().contains(
+                        && !mPressedPreviewItem.hitRect().contains(
                                 event.getX(), event.getY())) {
                     mPressedPreviewItem = null;
+                    mPressSlidOff = true;
                 }
                 break;
 
             case MotionEvent.ACTION_CANCEL:
                 mPressedPreviewItem = null;
+                mPressSlidOff = false;
                 break;
         }
     }
