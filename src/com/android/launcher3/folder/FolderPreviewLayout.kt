@@ -287,8 +287,8 @@ object FolderPreviewLayout {
     }
 
     /**
-     * Places the apps a folder shows. A big folder shows one [page] of apps, each ready to tap; a
-     * 1x1 folder shows its first apps in one tile.
+     * Places the apps a folder shows. A big folder shows one [page] of apps; a 1x1 folder shows its
+     * first apps in one tile.
      */
     @JvmStatic
     fun calculateSnapshot(
@@ -300,6 +300,7 @@ object FolderPreviewLayout {
         isRtl: Boolean,
         folderColumnCount: Int,
         page: Int,
+        count: Int,
     ): Snapshot =
         when (spec.kind) {
             Kind.SMALL_FOUR ->
@@ -313,7 +314,7 @@ object FolderPreviewLayout {
                     page,
                 )
             Kind.SMALL_NINE -> calculateSmallNine(items, card, spec, isRtl)
-            else -> calculateGridPage(items, card, spec, metrics, isRtl, page)
+            else -> calculateGridPage(items, card, spec, metrics, isRtl, page, count)
         }
 
     // Standard legacy 1x1 circular folder preview grid layout
@@ -423,6 +424,7 @@ object FolderPreviewLayout {
         metrics: Metrics,
         isRtl: Boolean,
         page: Int,
+        count: Int,
     ): Snapshot {
         val padding = min(card.width(), card.height()) * BIG_PADDING
         val columnWidth = (card.width() - 2 * padding) / spec.columns
@@ -442,13 +444,55 @@ object FolderPreviewLayout {
                 columnGap,
                 rowGap,
             )
-        val plan = spec.plan(items.size, page)
-        val pageItems = items.drop(plan.start).take(plan.direct)
-        return Snapshot(
-            RectF(card),
-            null,
-            calculateDirectPlacements(pageItems, grid, isRtl),
-            grid.itemSize,
-        )
+        val plan = spec.plan(count, page)
+        val placements =
+            calculateDirectPlacements(items.drop(plan.start).take(plan.direct), grid, isRtl)
+        val stack =
+            if (plan.stacked == 0) null
+            else
+                calculateStack(
+                    items.drop(plan.start + plan.direct).take(plan.stacked),
+                    calculateGridItemBounds(spec.slots(page) - 1, grid, isRtl),
+                    shapeSize,
+                    metrics.stackPadding,
+                    isRtl,
+                )
+        if (stack == null) return Snapshot(RectF(card), null, placements, grid.itemSize)
+        val stackedSize = stack.slots[0].width() / ICON_VISIBLE_AREA_FACTOR
+        val stacked =
+            stack.items.mapIndexed { index, item ->
+                val slot = stack.slots[index]
+                ItemPlacement(
+                    item = item,
+                    role = ItemRole.OVERVIEW,
+                    bounds =
+                        squareBounds(
+                            slot.centerX() - stackedSize / 2f,
+                            slot.centerY() - stackedSize / 2f,
+                            stackedSize,
+                        ),
+                )
+            }
+        return Snapshot(RectF(card), stack.cell, placements + stacked, grid.itemSize, stack)
+    }
+
+    private fun calculateStack(
+        items: List<ItemInfo>,
+        cell: RectF,
+        shapeSize: Float,
+        padding: Float,
+        isRtl: Boolean,
+    ): Stack? {
+        val size = shapeSize / 2f - 2 * padding
+        if (size < 1f) return null
+        val left = cell.centerX() - shapeSize / 2f + padding
+        val top = cell.centerY() - shapeSize / 2f + padding
+        val step = size + 2 * padding
+        val slots =
+            (0 until STACK_SIZE).map { index ->
+                val column = if (isRtl) 1 - index % 2 else index % 2
+                squareBounds(left + column * step, top + index / 2 * step, size)
+            }
+        return Stack(cell, slots, items)
     }
 }

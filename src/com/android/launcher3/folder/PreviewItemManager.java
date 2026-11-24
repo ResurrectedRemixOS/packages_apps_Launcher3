@@ -36,6 +36,7 @@ import android.animation.ValueAnimator;
 import android.content.Context;
 import android.content.res.Resources;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PointF;
@@ -49,6 +50,7 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
+import androidx.core.graphics.ColorUtils;
 
 import com.android.launcher3.BubbleTextView;
 import com.android.launcher3.DeviceProfile;
@@ -136,6 +138,9 @@ public class PreviewItemManager {
     private float mPageOffset;
     private int mNeighborPage = -1;
     private final ArrayList<PreviewItemDrawingParams> mNeighborPageParams = new ArrayList<>();
+    private FolderPreviewLayout.Snapshot mFirstPageSnapshot;
+    private FolderPreviewLayout.Snapshot mNeighborSnapshot;
+    private final Paint mHolderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path mCardPath = new Path();
     private final Paint mPageDotPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final float mPageDotRadius;
@@ -323,7 +328,7 @@ public class PreviewItemManager {
         }
         return new FolderPreviewLayout.Spec(FolderPreviewLayout.Kind.GRID,
                 getBigFolderLineCount(spanX), getBigFolderLineCount(spanY),
-                FolderPreviewLayout.CardShape.ROUND_RECT, false);
+                FolderPreviewLayout.CardShape.ROUND_RECT, true);
     }
 
     private FolderPreviewLayout.Spec getCurrentSpec() {
@@ -393,7 +398,8 @@ public class PreviewItemManager {
                 mIntrinsicIconSize,
                 isRtl,
                 folderColumnCount,
-                page);
+                page,
+                items.size() + (mDropPending ? 1 : 0));
     }
 
     private int getPageCount(FolderPreviewLayout.Spec spec) {
@@ -408,7 +414,12 @@ public class PreviewItemManager {
     void setDropPending(boolean pending) {
         if (mDropPending == pending) return;
         mDropPending = pending;
-        onParamsChanged();
+        if (mIcon.isMultiSpanFolder() && mIntrinsicIconSize > 0) {
+            animateWorkspacePreviewParams(new ArrayList<>(mFirstPageParams),
+                    calculateWorkspacePreviewSnapshot(), null, false, null);
+        } else {
+            onParamsChanged();
+        }
     }
 
     /** The page an app dropped on the folder lands on. */
@@ -450,6 +461,7 @@ public class PreviewItemManager {
                 applySnapshot(calculateWorkspacePreviewSnapshot(neighborPage), mNeighborPageParams);
             } else {
                 mNeighborPageParams.clear();
+                mNeighborSnapshot = null;
             }
         }
         mPageOffset = offset;
@@ -462,6 +474,7 @@ public class PreviewItemManager {
         mPageOffset = 0;
         mNeighborPage = -1;
         mNeighborPageParams.clear();
+        mNeighborSnapshot = null;
         if (mIcon.usesWorkspacePreviewLayout() && mIntrinsicIconSize > 0) {
             applySnapshot(calculateWorkspacePreviewSnapshot(), mFirstPageParams);
         }
@@ -473,6 +486,7 @@ public class PreviewItemManager {
         mPageOffset = 0;
         mNeighborPage = -1;
         mNeighborPageParams.clear();
+        mNeighborSnapshot = null;
     }
 
     void setPageDotsAlpha(float alpha) {
@@ -636,15 +650,23 @@ public class PreviewItemManager {
             // A page swipe: both pages slide inside the card.
             bg.getDrawnShapePath(mCardPath);
             canvas.clipPath(mCardPath);
+            drawStackHolders(canvas, mFirstPageSnapshot, bg,
+                    firstPageOffset.x + mPageOffset, firstPageOffset.y);
             drawParams(canvas, mFirstPageParams,
                     new PointF(firstPageOffset.x + mPageOffset, firstPageOffset.y), false, null);
+            drawPageDecor(canvas, mFirstPageSnapshot, bg,
+                    firstPageOffset.x + mPageOffset, firstPageOffset.y);
             if (mNeighborPage >= 0) {
                 float pageWidth = getPageWidth();
                 float neighborOffset = mPageOffset > 0
                         ? mPageOffset - pageWidth : mPageOffset + pageWidth;
+                drawStackHolders(canvas, mNeighborSnapshot, bg,
+                        firstPageOffset.x + neighborOffset, firstPageOffset.y);
                 drawParams(canvas, mNeighborPageParams,
                         new PointF(firstPageOffset.x + neighborOffset, firstPageOffset.y),
                         false, null);
+                drawPageDecor(canvas, mNeighborSnapshot, bg,
+                        firstPageOffset.x + neighborOffset, firstPageOffset.y);
             }
             canvas.restoreToCount(saveCount);
             return;
@@ -654,13 +676,63 @@ public class PreviewItemManager {
                         || Math.abs(firstPageItemsTransX) > mClipThreshold
                         || mIcon.usesWorkspacePreviewLayout())
                 && !mIcon.isMultiSpanFolder();
+        drawStackHolders(canvas, mFirstPageSnapshot, bg, firstPageOffset.x, firstPageOffset.y);
         drawParams(
                 canvas,
                 mFirstPageParams,
                 firstPageOffset,
                 shouldClipFirstPage,
                 clipPath);
+        drawPageDecor(canvas, mFirstPageSnapshot, bg, firstPageOffset.x, firstPageOffset.y);
         canvas.restoreToCount(saveCount);
+    }
+
+    private void drawStackHolders(Canvas canvas, @Nullable FolderPreviewLayout.Snapshot snapshot,
+            PreviewBackground bg, float originX, float originY) {
+        FolderPreviewLayout.Stack stack = snapshot == null ? null : snapshot.getStack();
+        if (stack == null || !mIcon.isMultiSpanFolder()) return;
+        List<RectF> slots = stack.getSlots();
+        if (stack.getItems().size() >= slots.size()) return;
+        float dx = originX - bg.getTargetPreviewLeft();
+        float dy = originY - bg.getTargetPreviewTop();
+        int content = bg.getContentColor();
+        mHolderPaint.setColor(ColorUtils.setAlphaComponent(content,
+                content == Color.WHITE ? 0x33 : 0x1F));
+        ShapeDelegate shape = ThemeManager.INSTANCE.get(mContext).getIconShape();
+        for (int i = stack.getItems().size(); i < slots.size(); i++) {
+            RectF slot = slots.get(i);
+            shape.drawShape(canvas, slot.left + dx, slot.top + dy, slot.width() / 2f,
+                    mHolderPaint);
+        }
+    }
+
+    private void drawPageDecor(Canvas canvas, @Nullable FolderPreviewLayout.Snapshot snapshot,
+            PreviewBackground bg, float originX, float originY) {
+        FolderPreviewLayout.Stack stack = snapshot == null ? null : snapshot.getStack();
+        if (stack == null || !mIcon.isMultiSpanFolder()) return;
+        drawStackDot(canvas, stack, originX - bg.getTargetPreviewLeft(),
+                originY - bg.getTargetPreviewTop());
+    }
+
+    private void drawStackDot(Canvas canvas, FolderPreviewLayout.Stack stack, float dx, float dy) {
+        if (!mIcon.shouldDrawItemDots() || mIntrinsicIconSize <= 0) return;
+        boolean dotted = false;
+        int count = 0;
+        for (ItemInfo item : stack.getItems()) {
+            DotInfo dotInfo = mIcon.getItemDotInfo(item);
+            if (dotInfo != null) {
+                dotted = true;
+                count += dotInfo.getNotificationCount();
+            }
+        }
+        if (!dotted) return;
+        RectF cell = stack.getCell();
+        float scale = cell.width() / mIntrinsicIconSize;
+        canvas.save();
+        canvas.translate(cell.left + dx, cell.top + dy);
+        canvas.scale(scale, scale);
+        drawDot(canvas, count);
+        canvas.restore();
     }
 
     public void onParamsChanged() {
@@ -698,10 +770,13 @@ public class PreviewItemManager {
 
     /** Draws an app's own dot, or its count, on its icon in a big folder. */
     private void drawItemDot(Canvas canvas, PreviewItemDrawingParams params) {
-        if (params.item == null || !mIcon.shouldDrawItemDots()) return;
+        if (params.item == null || params.overview || !mIcon.shouldDrawItemDots()) return;
         DotInfo dotInfo = mIcon.getItemDotInfo(params.item);
         if (dotInfo == null) return;
+        drawDot(canvas, dotInfo.getNotificationCount());
+    }
 
+    private void drawDot(Canvas canvas, int count) {
         int size = Math.round(mIntrinsicIconSize);
         if (mItemDotRenderer == null || mItemDotRendererSize != size) {
             mItemDotRenderer = new DotRenderer(size);
@@ -711,8 +786,7 @@ public class PreviewItemManager {
         Utilities.scaleRectAboutCenter(mItemDotParams.iconBounds, ICON_VISIBLE_AREA_FACTOR);
         mItemDotParams.scale = 1f;
         if (mDrawItemDotCounts) {
-            mItemBadgeCounter.draw(canvas, mItemDotParams, mItemDotColor,
-                    dotInfo.getNotificationCount());
+            mItemBadgeCounter.draw(canvas, mItemDotParams, mItemDotColor, count);
         } else {
             mItemDotRenderer.draw(canvas, mItemDotParams);
         }
@@ -758,6 +832,13 @@ public class PreviewItemManager {
         float transY = bounds.top - mIcon.mBackground.getTargetPreviewTop();
 
         params.update(transX, transY, scale);
+        applyPlacementMeta(placement, params);
+    }
+
+    private static void applyPlacementMeta(
+            FolderPreviewLayout.ItemPlacement placement,
+            PreviewItemDrawingParams params) {
+        params.overview = placement.getRole() == FolderPreviewLayout.ItemRole.OVERVIEW;
     }
 
     private PreviewItemDrawingParams createPlacementParams(
@@ -871,6 +952,7 @@ public class PreviewItemManager {
             if (updateHiddenState) {
                 params.hidden = placement.getItem() == hiddenItem;
             }
+            applyPlacementMeta(placement, params);
             nextParams.add(params);
             animateToPlacement(params, placement, null);
         }
@@ -905,6 +987,7 @@ public class PreviewItemManager {
 
         mFirstPageParams.clear();
         mFirstPageParams.addAll(nextParams);
+        mFirstPageSnapshot = newSnapshot;
         onParamsChanged();
     }
 
@@ -938,6 +1021,11 @@ public class PreviewItemManager {
 
             setDrawable(drawingParams, placement.getItem());
             applyPlacement(placement, drawingParams);
+        }
+        if (params == mFirstPageParams) {
+            mFirstPageSnapshot = snapshot;
+        } else if (params == mNeighborPageParams) {
+            mNeighborSnapshot = snapshot;
         }
     }
 
@@ -1031,6 +1119,13 @@ public class PreviewItemManager {
             }
         }
         for (PreviewItemDrawingParams param : mCurrentPageParams) {
+            if (itemCheck.test(param.item)
+                    || (param.item instanceof AppPairInfo api && api.anyMatch(itemCheck))) {
+                setDrawable(param, param.item);
+                modified = true;
+            }
+        }
+        for (PreviewItemDrawingParams param : mNeighborPageParams) {
             if (itemCheck.test(param.item)
                     || (param.item instanceof AppPairInfo api && api.anyMatch(itemCheck))) {
                 setDrawable(param, param.item);

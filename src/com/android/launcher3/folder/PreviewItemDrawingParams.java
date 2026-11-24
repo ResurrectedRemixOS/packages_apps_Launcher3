@@ -29,6 +29,7 @@ class PreviewItemDrawingParams {
     float scale;
     public FolderPreviewItemAnim anim;
     public boolean hidden;
+    boolean overview;
     public Drawable drawable;
     public ItemInfo item;
 

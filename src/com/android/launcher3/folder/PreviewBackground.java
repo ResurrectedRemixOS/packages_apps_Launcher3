@@ -46,6 +46,7 @@ import android.view.View;
 import android.view.animation.Interpolator;
 
 import androidx.annotation.VisibleForTesting;
+import androidx.core.graphics.ColorUtils;
 
 import com.android.launcher3.CellLayout;
 import com.android.launcher3.DeviceProfile;
@@ -389,6 +390,10 @@ public class PreviewBackground extends DelegatedCellDrawing {
 
     public int getBgColor() {
         return mBgColor;
+    }
+
+    public int getContentColor() {
+        return ColorUtils.calculateLuminance(mBgColor) > 0.5 ? 0xDE000000 : Color.WHITE;
     }
 
     boolean isBoundsAnimating() {
