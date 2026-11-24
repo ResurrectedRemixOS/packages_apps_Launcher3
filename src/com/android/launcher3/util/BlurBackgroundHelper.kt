@@ -17,6 +17,7 @@
 package com.android.launcher3.util
 
 import android.graphics.Canvas
+import android.graphics.RectF
 import android.view.View
 import com.android.launcher3.dagger.ActivityContextSingleton
 import com.android.launcher3.folder.Folder
@@ -60,4 +61,26 @@ constructor() {
 
     /** Whether the glass [drawFolderBlur] draws replaces an open folder's own background. */
     open fun replacesFolderBackground(): Boolean = false
+
+    class FolderCardPaint {
+        @JvmField var fill = 0
+        @JvmField var glass = false
+    }
+
+    open fun drawFolderCard(
+        canvas: Canvas,
+        card: View,
+        bounds: RectF,
+        radius: Float,
+        options: Int,
+        plainColor: Int,
+        out: FolderCardPaint,
+    ) {
+        out.fill = plainColor
+        out.glass = false
+    }
+
+    open fun folderCardFill(card: View?, options: Int, plainColor: Int): Int = plainColor
+
+    open fun onFolderCardDetached(card: View) {}
 }

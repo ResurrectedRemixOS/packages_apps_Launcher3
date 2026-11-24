@@ -57,6 +57,7 @@ import com.android.launcher3.celllayout.DelegatedCellDrawing;
 import com.android.launcher3.graphics.PathWrapper;
 import com.android.launcher3.graphics.ShapeDelegate;
 import com.android.launcher3.graphics.ThemeManager;
+import com.android.launcher3.util.BlurBackgroundHelper;
 import com.android.launcher3.views.ActivityContext;
 
 /**
@@ -100,6 +101,14 @@ public class PreviewBackground extends DelegatedCellDrawing {
 
     float mScale = 1f;
     private int mBgColor;
+    private int mPlainColor;
+    private int mLastFill;
+    private int mOptions;
+    private boolean mGlassAllowed = true;
+    private boolean mGlassDrawn;
+    private BlurBackgroundHelper mBlurHelper;
+    private final BlurBackgroundHelper.FolderCardPaint mCardPaint =
+            new BlurBackgroundHelper.FolderCardPaint();
     private int mStrokeColor;
     private float mStrokeWidth;
     private int mStrokeAlpha = MAX_BG_OPACITY;
@@ -267,6 +276,9 @@ public class PreviewBackground extends DelegatedCellDrawing {
         mStrokeColor = ta.getColor(R.styleable.FolderIconPreview_folderIconBorderColor, 0);
         mBgColor = ta.getColor(R.styleable.FolderIconPreview_folderPreviewColor, 0);
         ta.recycle();
+        mPlainColor = mBgColor;
+        mLastFill = mPlainColor;
+        mBlurHelper = activity.getActivityComponent().getBlurBackgroundHelper();
 
         DeviceProfile grid = activity.getDeviceProfile();
         previewSize = grid.getFolderProfile().getFolderIconSizePx();
@@ -440,11 +452,21 @@ public class PreviewBackground extends DelegatedCellDrawing {
     }
 
     public int getBgColor() {
-        return mBgColor;
+        return mLastFill;
     }
 
     public int getContentColor() {
-        return ColorUtils.calculateLuminance(mBgColor) > 0.5 ? 0xDE000000 : Color.WHITE;
+        return ColorUtils.calculateLuminance(ColorUtils.compositeColors(mLastFill, mPlainColor))
+                > 0.5 ? 0xDE000000 : Color.WHITE;
+    }
+
+    void setCardInputs(int options, boolean allowGlass) {
+        mOptions = options;
+        mGlassAllowed = allowGlass;
+    }
+
+    public void setGlassAllowed(boolean allowed) {
+        mGlassAllowed = allowed;
     }
 
     boolean isBoundsAnimating() {
@@ -460,11 +482,27 @@ public class PreviewBackground extends DelegatedCellDrawing {
                     getOffsetX() + radius, getOffsetY() + radius, radius, 255);
             return;
         }
-        mPaint.setStyle(Paint.Style.FILL);
-        mPaint.setColor(getBgColor());
-
         RectF bounds = getBoundsAtScale(mScale);
-        drawShapeInBounds(canvas, bounds, mScale, mPaint);
+        ShapeDelegate shape = getShape();
+        View host = mInvalidateDelegate instanceof FolderIcon ? mInvalidateDelegate : null;
+        if (mBlurHelper != null && host != null && mGlassAllowed && canvas.isHardwareAccelerated()
+                && (mIsBigCard || shape instanceof ShapeDelegate.RoundedSquare)) {
+            mBlurHelper.drawFolderCard(canvas, host, bounds, getCornerRadius(shape, bounds, mScale),
+                    mOptions, mPlainColor, mCardPaint);
+        } else {
+            mCardPaint.fill = mBlurHelper != null
+                    ? mBlurHelper.folderCardFill(host, mOptions, mPlainColor) : mPlainColor;
+            mCardPaint.glass = false;
+        }
+        if (canvas.isHardwareAccelerated()) {
+            mLastFill = mCardPaint.fill;
+            mGlassDrawn = mCardPaint.glass;
+        }
+        if (Color.alpha(mCardPaint.fill) > 0) {
+            mPaint.setStyle(Paint.Style.FILL);
+            mPaint.setColor(mCardPaint.fill);
+            drawShapeInBounds(canvas, bounds, mScale, mPaint);
+        }
         drawShadow(canvas);
     }
 
@@ -528,7 +566,7 @@ public class PreviewBackground extends DelegatedCellDrawing {
     }
 
     private boolean usesSmoothCorners(RectF bounds) {
-        return mIsBigCard && mShape == FolderPreviewLayout.CardShape.ROUND_RECT
+        return mIsBigCard && mShape == FolderPreviewLayout.CardShape.ROUND_RECT && !mGlassDrawn
                 && bounds.width() > 0 && bounds.height() > 0;
     }
 

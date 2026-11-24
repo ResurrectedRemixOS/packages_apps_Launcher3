@@ -25,6 +25,7 @@ import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.util.FloatProperty
 import android.view.View
+import androidx.core.graphics.ColorUtils
 import androidx.dynamicanimation.animation.DynamicAnimation.MIN_VISIBLE_CHANGE_ALPHA
 import androidx.dynamicanimation.animation.DynamicAnimation.MIN_VISIBLE_CHANGE_PIXELS
 import androidx.dynamicanimation.animation.DynamicAnimation.MIN_VISIBLE_CHANGE_SCALE
@@ -261,7 +262,13 @@ class FolderSpringAnimatorSet(val animatorSet: AnimatorSet) {
                 val folderBackground = folder.background as GradientDrawable
                 // Set up the Folder background.
                 val isOpening = animationData.isOpening
-                val initialColor = Themes.getAttrColor(context, R.attr.folderPreviewColor)
+                val previewColor = folderIcon.folderBackground.bgColor
+                val initialColor =
+                    if (folderIcon.hasCustomThumbnail()) {
+                        ColorUtils.setAlphaComponent(previewColor, 0)
+                    } else {
+                        previewColor
+                    }
                 val finalColor = Themes.getAttrColor(context, R.attr.folderBackgroundColor)
                 folderBackground.mutate()
                 folderBackground.setColor(if (isOpening) initialColor else finalColor)

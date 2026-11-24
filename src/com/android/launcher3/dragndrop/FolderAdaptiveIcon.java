@@ -162,7 +162,9 @@ public class FolderAdaptiveIcon extends AdaptiveIconDrawable {
         // Draw background
         backgroundCanvas.save();
         backgroundCanvas.translate(previewShiftX, previewShiftY);
+        icon.getFolderBackground().setGlassAllowed(false);
         icon.getFolderBackground().drawBackground(backgroundCanvas);
+        icon.getFolderBackground().setGlassAllowed(true);
         backgroundCanvas.restore();
     }
 
