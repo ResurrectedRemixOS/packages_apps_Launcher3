@@ -23,19 +23,26 @@ import static com.android.launcher3.views.FloatingIconView.SHAPE_PROGRESS_DURATI
 import static com.android.quickstep.util.FloatingIconViewHelper.getFloatingIconView;
 
 import android.animation.AnimatorSet;
+import android.app.TaskInfo;
+import android.content.ContentResolver;
 import android.content.Context;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.os.IBinder;
 import android.os.UserHandle;
+import android.provider.Settings;
+import android.text.TextUtils;
+import android.util.Log;
 import android.util.Size;
 import android.view.RemoteAnimationTarget;
 import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.dynamicanimation.animation.SpringForce;
 
 import com.android.app.animation.Interpolators;
+import com.android.launcher3.DeviceProfile;
 import com.android.launcher3.Flags;
 import com.android.launcher3.LauncherAnimUtils;
 import com.android.launcher3.LauncherState;
@@ -46,13 +53,16 @@ import com.android.launcher3.statehandlers.DesktopVisibilityController;
 import com.android.launcher3.states.StateAnimationConfig;
 import com.android.launcher3.uioverrides.QuickstepLauncher;
 import com.android.launcher3.util.MSDLPlayerWrapper;
+import com.android.launcher3.util.RrSettings;
 import com.android.launcher3.util.StableViewInfo;
 import com.android.launcher3.views.ClipIconView;
 import com.android.launcher3.views.FloatingIconView;
 import com.android.launcher3.views.FloatingView;
 import com.android.launcher3.widget.LauncherAppWidgetHostView;
+import com.android.quickstep.orientation.RecentsPagedOrientationHandler;
 import com.android.quickstep.util.ActiveGestureLog;
 import com.android.quickstep.util.RectFSpringAnim;
+import com.android.quickstep.util.RectFSpringAnim.DefaultSpringConfig;
 import com.android.quickstep.util.ScalingWorkspaceRevealAnim;
 import com.android.quickstep.util.TaskViewSimulator;
 import com.android.quickstep.views.FloatingWidgetView;
@@ -71,6 +81,16 @@ import java.util.function.Function;
  */
 public class LauncherSwipeHandlerV2 extends AbsSwipeUpHandler<
         QuickstepLauncher, RecentsView<QuickstepLauncher, LauncherState>, LauncherState> {
+
+    private static final String TAG = "LauncherSwipeHandlerV2";
+
+    // rr_island_motion; 3 is off
+    private static final int ISLAND_FLY_IN = 0;
+    private static final int ISLAND_LIFT = 1;
+    private static final int ISLAND_ABSORB = 2;
+    private static final float ISLAND_DOT_DP = 12f;
+    // Scale progress at which the window starts dissolving into the pill
+    private static final float ISLAND_FADE_START = 0.8f;
 
     public LauncherSwipeHandlerV2(Context context,
             TaskAnimationManager taskAnimationManager,
@@ -132,6 +152,15 @@ public class LauncherSwipeHandlerV2 extends AbsSwipeUpHandler<
                         .isInDesktopModeAndNotInOverview(mContainer.getDisplayId());
 
         mContainer.getRootView().setForceHideBackArrow(true);
+
+        if (!mHandOffAnimationToHome && !appCanEnterPip && !mIsSwipeForSplit
+                && targetTaskView == null) {
+            HomeAnimationFactory islandFactory =
+                    createIslandHomeAnimationFactory(runningTaskTarget);
+            if (islandFactory != null) {
+                return islandFactory;
+            }
+        }
 
         if (mHandOffAnimationToHome || !canUseWorkspaceView || appCanEnterPip || mIsSwipeForSplit) {
             return new LauncherHomeAnimationFactory() {
@@ -365,6 +394,75 @@ public class LauncherSwipeHandlerV2 extends AbsSwipeUpHandler<
     }
 
     /**
+     * Flies the closing app into RR Island when its item has the pill. Returns null, so the stock
+     * animation runs, when it doesn't or anything goes wrong.
+     */
+    @Nullable
+    private HomeAnimationFactory createIslandHomeAnimationFactory(
+            @Nullable RemoteAnimationTarget runningTaskTarget) {
+        try {
+            // The bounds are portrait screen pixels
+            if (runningTaskTarget == null || runningTaskTarget.taskInfo == null
+                    || mDp.getDeviceProperties().isLandscape()
+                    || getOrientationHandler() != RecentsPagedOrientationHandler.PORTRAIT
+                    || DesktopVisibilityController.INSTANCE.get(mContainer)
+                            .isInDesktopModeAndNotInOverview(mContainer.getDisplayId())) {
+                return null;
+            }
+            ContentResolver cr = mContext.getContentResolver();
+            if (Settings.System.getIntForUser(cr, RrSettings.ISLAND, 1,
+                    UserHandle.USER_CURRENT) == 0) {
+                return null;
+            }
+            int motion = Settings.System.getIntForUser(cr, RrSettings.ISLAND_MOTION,
+                    ISLAND_FLY_IN, UserHandle.USER_CURRENT);
+            if (motion != ISLAND_FLY_IN && motion != ISLAND_LIFT && motion != ISLAND_ABSORB) {
+                return null;
+            }
+            String owner = Settings.System.getStringForUser(cr, RrSettings.ISLAND_OWNER,
+                    UserHandle.USER_CURRENT);
+            if (TextUtils.isEmpty(owner) || !isTaskOf(runningTaskTarget.taskInfo, owner)) {
+                return null;
+            }
+            RectF target = parseIslandBounds(Settings.System.getStringForUser(cr,
+                    RrSettings.ISLAND_BOUNDS, UserHandle.USER_CURRENT));
+            if (target == null) {
+                return null;
+            }
+            if (motion == ISLAND_ABSORB) {
+                float r = ISLAND_DOT_DP / 2f * mContext.getResources().getDisplayMetrics().density;
+                float x = target.centerX();
+                float y = target.centerY();
+                target.set(x - r, y - r, x + r, y + r);
+            }
+            return new IslandHomeAnimationFactory(target, motion == ISLAND_LIFT);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "RR Island fly-in skipped", e);
+            return null;
+        }
+    }
+
+    private static boolean isTaskOf(TaskInfo task, String pkg) {
+        return (task.baseActivity != null && pkg.equals(task.baseActivity.getPackageName()))
+                || (task.topActivity != null && pkg.equals(task.topActivity.getPackageName()));
+    }
+
+    /** Parses "left,top,right,bottom", or returns null if it can't be this screen's pill. */
+    @Nullable
+    private RectF parseIslandBounds(@Nullable String bounds) {
+        String[] parts = bounds == null ? new String[0] : bounds.split(",");
+        if (parts.length != 4) {
+            return null;
+        }
+        RectF rect = new RectF(Float.parseFloat(parts[0]), Float.parseFloat(parts[1]),
+                Float.parseFloat(parts[2]), Float.parseFloat(parts[3]));
+        int width = mDp.getDeviceProperties().getWidthPx();
+        int height = mDp.getDeviceProperties().getHeightPx();
+        return rect.width() > 0 && rect.height() > 0 && rect.left >= 0 && rect.right <= width
+                && rect.centerY() >= 0 && rect.bottom <= height / 2f ? rect : null;
+    }
+
+    /**
      * Returns the associated view on the workspace matching one of the launch cookies, or the app
      * associated with the running task.
      */
@@ -467,6 +565,61 @@ public class LauncherSwipeHandlerV2 extends AbsSwipeUpHandler<
                         true /* playAlphaReveal */,
                         Utilities.blurBackgroundAtAppLaunch(mContainer.getApplicationContext())).start();
             }
+        }
+    }
+
+    /** Flies the window into RR Island's pill, or a dot at its centre, and fades it as it lands. */
+    private class IslandHomeAnimationFactory extends LauncherHomeAnimationFactory {
+        private final RectF mTarget;
+        private final boolean mLift;
+
+        IslandHomeAnimationFactory(RectF target, boolean lift) {
+            mTarget = target;
+            mLift = lift;
+        }
+
+        @NonNull
+        @Override
+        public RectF getWindowTargetRect() {
+            return mTarget;
+        }
+
+        // The widget path crops the window to the pill and scales it evenly, where the stock
+        // path would squash it
+        @Override
+        public boolean isWidget() {
+            return true;
+        }
+
+        @Nullable
+        @Override
+        public DefaultSpringConfig getSpringConfig(RectF startRect, RectF targetRect) {
+            return mLift
+                    ? new LiftSpringConfig(mContext, mDp, startRect, targetRect)
+                    : new DefaultSpringConfig(mContext, mDp, startRect, targetRect);
+        }
+
+        @Override
+        public float getEndRadius(RectF cropRectF) {
+            // In window space, where the widget path ends with the short side at the pill's width
+            float shortSide = Math.min(cropRectF.width(), cropRectF.height());
+            float scale = shortSide > 0 ? Math.min(mTarget.width() / shortSide, 1f) : 1f;
+            return mTarget.height() / 2f / scale;
+        }
+
+        @Override
+        protected float getWindowAlpha(float progress) {
+            return 1f - mapBoundToRange(progress, ISLAND_FADE_START, 1f, 0f, 1f, LINEAR);
+        }
+    }
+
+    /** Lift: lock onto the pill's x right away, then rise without overshooting. */
+    private static class LiftSpringConfig extends DefaultSpringConfig {
+        LiftSpringConfig(Context context, DeviceProfile dp, RectF start, RectF target) {
+            super(context, dp, start, target);
+            stiffnessX = SpringForce.STIFFNESS_MEDIUM;
+            dampingX = SpringForce.DAMPING_RATIO_NO_BOUNCY;
+            dampingY = SpringForce.DAMPING_RATIO_NO_BOUNCY;
         }
     }
 }

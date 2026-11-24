@@ -12,6 +12,11 @@ public final class RrSettings {
     public static final String GESTURE_NAVBAR_HEIGHT_MODE = "gesture_navbar_height_mode";
     public static final String GESTURE_NAVBAR_AUTO_HIDE = "gesture_navbar_auto_hide";
     public static final String RECENTS_LOCKED_TASKS = "recents_locked_tasks";
+    public static final String ISLAND = "rr_island";
+    public static final String ISLAND_MOTION = "rr_island_motion";
+    // Written by SystemUI: the app behind the pill's item, and the pill's portrait screen bounds
+    public static final String ISLAND_OWNER = "rr_island_owner";
+    public static final String ISLAND_BOUNDS = "rr_island_bounds";
 
     // Settings.Secure
     public static final String NAVBAR_LAYOUT_MODE = "navbar_layout_mode";
