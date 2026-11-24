@@ -49,6 +49,7 @@ import com.android.launcher3.homescreenfiles.homeScreenFile
 import com.android.launcher3.logging.StatsLogManager.LauncherEvent
 import com.android.launcher3.folder.FolderIcon
 import com.android.launcher3.folder.FolderThumbnailManager
+import com.android.launcher3.folder.FolderUngroup
 import com.android.launcher3.model.data.FolderInfo
 import com.android.launcher3.model.data.ItemInfo
 import com.android.launcher3.model.data.LauncherAppWidgetInfo
@@ -136,6 +137,18 @@ object PopupDataSource {
             }
         }
 
+    val ungroupFolderPopupData =
+        PopupData(
+            iconResId = R.drawable.ic_folder_ungroup,
+            labelResId = R.string.big_folder_ungroup,
+            category = PopupCategory.SYSTEM_SHORTCUT_FIXED,
+        ) { activityContext: ActivityContext, _: ItemInfo, view: View ->
+            AbstractFloatingView.closeAllOpenViews(activityContext)
+            if (activityContext is Launcher && view is FolderIcon) {
+                FolderUngroup.confirm(activityContext, view)
+            }
+        }
+
     private fun resizeFolder(activityContext: ActivityContext, view: View, span: Int) {
         AbstractFloatingView.closeAllOpenViews(activityContext)
         if (activityContext !is Launcher || view !is FolderIcon) return
@@ -178,6 +191,9 @@ object FolderSystemShortcuts : PopupDataMapper {
                 itemInfo.container == CONTAINER_DESKTOP || itemInfo.container == CONTAINER_HOTSEAT
             ) {
                 add(PopupDataSource.renameFolderPopupData)
+            }
+            if (itemInfo.container == CONTAINER_DESKTOP) {
+                add(PopupDataSource.ungroupFolderPopupData)
             }
             add(PopupDataSource.setFolderThumbnailPopupData)
             if (itemInfo is FolderInfo && itemInfo.hasOption(FolderInfo.FLAG_CUSTOM_THUMBNAIL)) {
