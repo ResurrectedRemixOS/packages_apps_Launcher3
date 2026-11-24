@@ -60,6 +60,14 @@ public class FolderInfo extends CollectionInfo {
 
     public static final int FLAG_CUSTOM_THUMBNAIL = 0x00000010;
 
+    public static final int LAYOUT_SHIFT = 5;
+    public static final int LAYOUT_MASK = 0x000000E0;
+    public static final int LAYOUT_GRID = 0;
+    public static final int LAYOUT_LARGE = 1;
+    public static final int LAYOUT_HIERARCHICAL = 2;
+    public static final int LAYOUT_CIRCLE = 3;
+    public static final int LAYOUT_LIST = 4;
+
     /**
      * Different states of folder label.
      */
@@ -169,6 +177,15 @@ public class FolderInfo extends CollectionInfo {
         if (next == options) return;
         options = next;
         if (writer != null) writer.updateItemInDatabase(this);
+    }
+
+    public int getFolderLayout() {
+        int layout = getOptionField(LAYOUT_MASK, LAYOUT_SHIFT);
+        return layout > LAYOUT_LIST ? LAYOUT_GRID : layout;
+    }
+
+    public void setFolderLayout(int layout, @Nullable IModelWriter writer) {
+        setOptionField(LAYOUT_MASK, LAYOUT_SHIFT, layout, writer);
     }
 
     @Override

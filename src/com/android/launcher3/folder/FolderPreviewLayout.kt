@@ -445,14 +445,25 @@ object FolderPreviewLayout {
                 rowGap,
             )
         val plan = spec.plan(count, page)
+        val hero = spec.kind == Kind.HIERARCHICAL && page == 0
+        val shown = items.drop(plan.start).take(plan.direct)
         val placements =
-            calculateDirectPlacements(items.drop(plan.start).take(plan.direct), grid, isRtl)
+            if (hero) {
+                calculateHeroPlacements(shown, grid, shapeSize + min(columnWidth, rowHeight), isRtl)
+            } else {
+                calculateDirectPlacements(shown, grid, isRtl)
+            }
+        val stackSlot = spec.slots(page) - 1
         val stack =
             if (plan.stacked == 0) null
             else
                 calculateStack(
                     items.drop(plan.start + plan.direct).take(plan.stacked),
-                    calculateGridItemBounds(spec.slots(page) - 1, grid, isRtl),
+                    calculateGridItemBounds(
+                        if (hero) heroPageCell(stackSlot, spec.columns) else stackSlot,
+                        grid,
+                        isRtl,
+                    ),
                     shapeSize,
                     metrics.stackPadding,
                     isRtl,
@@ -474,6 +485,36 @@ object FolderPreviewLayout {
                 )
             }
         return Snapshot(RectF(card), stack.cell, placements + stacked, grid.itemSize, stack)
+    }
+
+    private fun calculateHeroPlacements(
+        items: List<ItemInfo>,
+        grid: Grid,
+        heroShape: Float,
+        isRtl: Boolean,
+    ): List<ItemPlacement> =
+        items.mapIndexed { index, item ->
+            val bounds =
+                if (index == 0) {
+                    val first = calculateGridItemBounds(0, grid, isRtl)
+                    val last = calculateGridItemBounds(grid.columns + 1, grid, isRtl)
+                    val size = heroShape / ICON_VISIBLE_AREA_FACTOR
+                    squareBounds(
+                        (first.centerX() + last.centerX() - size) / 2f,
+                        (first.centerY() + last.centerY() - size) / 2f,
+                        size,
+                    )
+                } else {
+                    calculateGridItemBounds(heroPageCell(index, grid.columns), grid, isRtl)
+                }
+            ItemPlacement(item = item, role = ItemRole.DIRECT, bounds = bounds)
+        }
+
+    private fun heroPageCell(slot: Int, columns: Int): Int {
+        val free = slot - 1
+        val beside = columns - 2
+        return if (free < 2 * beside) free / beside * columns + 2 + free % beside
+        else 2 * columns + free - 2 * beside
     }
 
     private fun calculateStack(

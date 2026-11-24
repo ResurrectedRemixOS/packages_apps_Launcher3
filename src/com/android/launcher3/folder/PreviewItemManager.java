@@ -69,6 +69,7 @@ import com.android.launcher3.graphics.ShapeDelegate;
 import com.android.launcher3.icons.DotRenderer;
 import com.android.launcher3.icons.FastBitmapDrawable;
 import com.android.launcher3.model.data.AppPairInfo;
+import com.android.launcher3.model.data.FolderInfo;
 import com.android.launcher3.model.data.ItemInfo;
 import com.android.launcher3.model.data.ItemInfoWithIcon;
 import com.android.launcher3.model.data.WorkspaceItemInfo;
@@ -326,8 +327,19 @@ public class PreviewItemManager {
                     FolderPreviewLayout.CardShape.ICON_SHAPE, false,
                     FolderPreviewLayout.BIG_ICON_FILL, false, roundIcons);
         }
-        return new FolderPreviewLayout.Spec(FolderPreviewLayout.Kind.GRID,
-                getBigFolderLineCount(spanX), getBigFolderLineCount(spanY),
+        FolderPreviewLayout.Kind kind = FolderPreviewLayout.Kind.GRID;
+        int columns = getBigFolderLineCount(spanX);
+        int rows = getBigFolderLineCount(spanY);
+        if (spanX >= 2 && spanY >= 2) {
+            int layout = mIcon.mInfo.getFolderLayout();
+            if (layout == FolderInfo.LAYOUT_LARGE) {
+                columns = spanX;
+                rows = spanY;
+            } else if (layout == FolderInfo.LAYOUT_HIERARCHICAL) {
+                kind = FolderPreviewLayout.Kind.HIERARCHICAL;
+            }
+        }
+        return new FolderPreviewLayout.Spec(kind, columns, rows,
                 FolderPreviewLayout.CardShape.ROUND_RECT, true);
     }
 
