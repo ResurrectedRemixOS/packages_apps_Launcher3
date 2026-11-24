@@ -31,6 +31,7 @@ import com.android.launcher3.Flags.enableHomeScreenFilesRenaming
 import com.android.launcher3.Launcher
 import com.android.launcher3.LauncherConstants
 import com.android.launcher3.LauncherSettings.Favorites.CONTAINER_DESKTOP
+import com.android.launcher3.LauncherSettings.Favorites.CONTAINER_HOTSEAT
 import com.android.launcher3.LauncherSettings.Favorites.ITEM_TYPE_APPWIDGET
 import com.android.launcher3.LauncherSettings.Favorites.ITEM_TYPE_APP_GROUP
 import com.android.launcher3.LauncherSettings.Favorites.ITEM_TYPE_CUSTOM_APPWIDGET
@@ -122,6 +123,19 @@ object PopupDataSource {
             }
         }
 
+    val renameFolderPopupData =
+        PopupData(
+            iconResId = R.drawable.ic_home_screen_files_context_menu_rename,
+            labelResId = R.string.big_folder_rename,
+            category = PopupCategory.SYSTEM_SHORTCUT_FIXED,
+        ) { activityContext: ActivityContext, _: ItemInfo, view: View ->
+            AbstractFloatingView.closeAllOpenViews(activityContext)
+            if (view is FolderIcon) {
+                view.folder.prepareRename()
+                activityContext.itemOnClickListener.onClick(view)
+            }
+        }
+
     private fun resizeFolder(activityContext: ActivityContext, view: View, span: Int) {
         AbstractFloatingView.closeAllOpenViews(activityContext)
         if (activityContext !is Launcher || view !is FolderIcon) return
@@ -159,6 +173,11 @@ object FolderSystemShortcuts : PopupDataMapper {
                     }
                 )
                 add(PopupDataSource.openFolderPopupData)
+            }
+            if (
+                itemInfo.container == CONTAINER_DESKTOP || itemInfo.container == CONTAINER_HOTSEAT
+            ) {
+                add(PopupDataSource.renameFolderPopupData)
             }
             add(PopupDataSource.setFolderThumbnailPopupData)
             if (itemInfo is FolderInfo && itemInfo.hasOption(FolderInfo.FLAG_CUSTOM_THUMBNAIL)) {

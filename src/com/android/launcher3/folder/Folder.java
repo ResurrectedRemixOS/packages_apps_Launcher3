@@ -62,6 +62,8 @@ import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewDebug;
+import android.view.ViewTreeObserver;
+import android.view.ViewTreeObserver.OnWindowFocusChangeListener;
 import android.view.WindowInsets;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.animation.AnimationUtils;
@@ -255,6 +257,7 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
 
     private boolean mItemAddedBackToSelfViaIcon = false;
     private boolean mIsEditingName = false;
+    private boolean mRenameOnOpen = false;
 
     @ViewDebug.ExportedProperty(category = "launcher")
     private boolean mDestroyed;
@@ -486,6 +489,37 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
         showLabelSuggestions();
         mFolderName.setHint("");
         mIsEditingName = true;
+    }
+
+    public void prepareRename() {
+        mRenameOnOpen = true;
+    }
+
+    public void cancelRename() {
+        mRenameOnOpen = false;
+    }
+
+    private void showRenameKeyboard() {
+        if (!mIsOpen || mFolderName.getVisibility() != View.VISIBLE) {
+            return;
+        }
+        mFolderName.showKeyboard();
+        if (hasWindowFocus()) {
+            return;
+        }
+        ViewTreeObserver observer = getViewTreeObserver();
+        observer.addOnWindowFocusChangeListener(new OnWindowFocusChangeListener() {
+            @Override
+            public void onWindowFocusChanged(boolean hasFocus) {
+                if (!hasFocus) {
+                    return;
+                }
+                observer.removeOnWindowFocusChangeListener(this);
+                if (mIsOpen && mFolderName.getVisibility() == View.VISIBLE) {
+                    mFolderName.showKeyboard();
+                }
+            }
+        });
     }
 
     @Override
@@ -752,6 +786,7 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
      */
     private void animateOpen(List<ItemInfo> items, int pageNo) {
         if (!shouldAnimateOpen(items)) {
+            cancelRename();
             return;
         }
         Folder openFolder = getOpen(mActivityContext);
@@ -828,6 +863,10 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
                         FOLDER_OPENED_MESSAGE);
 
                 mContent.setFocusOnFirstChild();
+                if (mRenameOnOpen) {
+                    cancelRename();
+                    post(Folder.this::showRenameKeyboard);
+                }
             }
         });
 
@@ -1025,6 +1064,7 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
 
     private void closeComplete(boolean wasAnimated) {
         mIsOpen = false;
+        cancelRename();
         mBlurBackgroundHelper.folderCloseComplete();
 
         // TODO: Clear all active animations.
