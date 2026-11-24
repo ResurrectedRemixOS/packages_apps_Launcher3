@@ -26,6 +26,7 @@ import android.animation.AnimatorSet;
 import android.app.TaskInfo;
 import android.content.ContentResolver;
 import android.content.Context;
+import android.graphics.PointF;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.os.IBinder;
@@ -34,8 +35,10 @@ import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.Log;
 import android.util.Size;
+import android.view.DisplayCutout;
 import android.view.RemoteAnimationTarget;
 import android.view.View;
+import android.view.WindowInsets;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -430,16 +433,27 @@ public class LauncherSwipeHandlerV2 extends AbsSwipeUpHandler<
                 return null;
             }
             if (motion == ISLAND_ABSORB) {
+                // Into the lens as a dot, where the pill then grows out
                 float r = ISLAND_DOT_DP / 2f * mContext.getResources().getDisplayMetrics().density;
-                float x = target.centerX();
-                float y = target.centerY();
-                target.set(x - r, y - r, x + r, y + r);
+                PointF lens = islandLens(target);
+                target.set(lens.x - r, lens.y - r, lens.x + r, lens.y + r);
             }
             return new IslandHomeAnimationFactory(target, motion == ISLAND_LIFT);
         } catch (RuntimeException e) {
             Log.w(TAG, "RR Island fly-in skipped", e);
             return null;
         }
+    }
+
+    /** The camera hole the pill sits around, else the pill's centre. In a corner they differ. */
+    private PointF islandLens(RectF pill) {
+        WindowInsets insets = mContainer.getRootView().getRootWindowInsets();
+        DisplayCutout cutout = insets != null ? insets.getDisplayCutout() : null;
+        Rect hole = cutout != null ? cutout.getBoundingRectTop() : null;
+        if (hole != null && !hole.isEmpty() && RectF.intersects(pill, new RectF(hole))) {
+            return new PointF(hole.exactCenterX(), hole.exactCenterY());
+        }
+        return new PointF(pill.centerX(), pill.centerY());
     }
 
     private static boolean isTaskOf(TaskInfo task, String pkg) {
