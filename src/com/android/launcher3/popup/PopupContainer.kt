@@ -39,6 +39,7 @@ import com.android.launcher3.accessibility.LauncherAccessibilityDelegate
 import com.android.launcher3.dragndrop.DragController
 import com.android.launcher3.dragndrop.DragOptions
 import com.android.launcher3.folder.Folder
+import com.android.launcher3.folder.FolderIcon
 import com.android.launcher3.logging.StatsLogManager.LauncherEvent
 import com.android.launcher3.logging.StatsLogManager.LauncherEvent.IGNORE
 import com.android.launcher3.model.data.ItemInfo
@@ -122,7 +123,7 @@ open class PopupContainer<T : ActivityContext>(
         activityContext: ActivityContext,
         itemView: View,
     ) {
-        if (Flags.expandableLongPressMenu()) {
+        if (Flags.expandableLongPressMenu() && originalView !is FolderIcon) {
             showComposePopup(
                 systemShortcuts =
                     systemShortcuts.map { popupData ->
@@ -137,6 +138,7 @@ open class PopupContainer<T : ActivityContext>(
                     }
             )
         } else {
+            (originalView as? FolderIcon)?.let { FolderLayoutRow.addTo(this, it) }
             systemShortcutContainer = inflateAndAdd(R.layout.system_shortcut_rows_container, this)
             systemShortcuts.forEach { systemShortcut ->
                 val view: DeepShortcutView =
