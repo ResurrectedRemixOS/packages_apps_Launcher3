@@ -87,6 +87,7 @@ public class PreviewBackground extends DelegatedCellDrawing {
     private final PathWrapper mPath = new PathWrapper();
     private final Rect mBackgroundBounds = new Rect();
     private final Rect mTargetBackgroundBounds = new Rect();
+    private final Rect mDropBounds = new Rect();
     private final RectF mScaledBackgroundBounds = new RectF();
 
     private final Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -202,6 +203,13 @@ public class PreviewBackground extends DelegatedCellDrawing {
                             Math.min(iconMargin, (availableSpaceX - backgroundHeight) / 2f));
             backgroundLeft = Math.round(margin);
             backgroundWidth = availableSpaceX - 2 * backgroundLeft;
+            if (shape == FolderPreviewLayout.CardShape.CIRCLE) {
+                int side = Math.min(backgroundWidth, backgroundHeight);
+                backgroundLeft += (backgroundWidth - side) / 2;
+                backgroundTop += (backgroundHeight - side) / 2;
+                backgroundWidth = side;
+                backgroundHeight = side;
+            }
         }
 
         outBounds.set(
@@ -267,6 +275,8 @@ public class PreviewBackground extends DelegatedCellDrawing {
             shape,
             mBackgroundBounds);
         mTargetBackgroundBounds.set(mBackgroundBounds);
+        calculateBackgroundBounds(grid, availableSpaceX, availableSpaceY, topPadding, spanX, spanY,
+                FolderPreviewLayout.CardShape.ROUND_RECT, mDropBounds);
 
         // Stroke width is 1dp
         mStrokeWidth = context.getResources().getDisplayMetrics().density;
@@ -290,6 +300,10 @@ public class PreviewBackground extends DelegatedCellDrawing {
 
     void getTargetBounds(Rect outBounds) {
         outBounds.set(mTargetBackgroundBounds);
+    }
+
+    void getDropBounds(Rect outBounds) {
+        outBounds.set(mDropBounds);
     }
 
     int getTargetPreviewLeft() {
@@ -438,6 +452,9 @@ public class PreviewBackground extends DelegatedCellDrawing {
             float scale) {
         if (mShape == FolderPreviewLayout.CardShape.CAPSULE) {
             return Math.min(previewSize * scale, Math.min(bounds.width(), bounds.height())) / 2f;
+        }
+        if (mShape == FolderPreviewLayout.CardShape.CIRCLE) {
+            return Math.min(bounds.width(), bounds.height()) / 2f;
         }
         if (mIsBigCard) {
             // A big card keeps round corners of one size, never a stretched shape.

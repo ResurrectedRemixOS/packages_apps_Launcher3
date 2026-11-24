@@ -2259,7 +2259,7 @@ public class Workspace<T extends View & PageIndicator> extends PagedView<T>
         mTempFXY[1] = mDragViewVisualCenter[1];
         Utilities.mapCoordInSelfToDescendant(folderIcon, target, mTempFXY);
 
-        return folderIcon.isPointInBackground(mTempFXY[0], mTempFXY[1]);
+        return folderIcon.isPointInDropArea(mTempFXY[0], mTempFXY[1]);
     }
 
     boolean willAddToExistingUserFolder(
