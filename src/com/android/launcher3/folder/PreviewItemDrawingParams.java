@@ -15,6 +15,7 @@
  */
 package com.android.launcher3.folder;
 
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 
 import com.android.launcher3.model.data.ItemInfo;
@@ -30,6 +31,12 @@ class PreviewItemDrawingParams {
     public FolderPreviewItemAnim anim;
     public boolean hidden;
     boolean overview;
+    RectF labelRel;
+    float labelTextRel;
+    boolean labelBeside;
+    String labelCache;
+    float labelCacheWidth;
+    float labelCacheSize;
     public Drawable drawable;
     public ItemInfo item;
 

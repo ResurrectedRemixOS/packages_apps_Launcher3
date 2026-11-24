@@ -43,6 +43,8 @@ import android.graphics.PointF;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.TextUtils;
 import android.util.FloatProperty;
 import android.util.Log;
 import android.view.View;
@@ -145,6 +147,8 @@ public class PreviewItemManager {
     private Drawable mCenterButtonIcon;
     private float mCenterButtonAlpha;
     private ValueAnimator mCenterButtonAnim;
+    private final TextPaint mLabelPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint.FontMetrics mLabelMetrics = new Paint.FontMetrics();
     private final Rect mCardBounds = new Rect();
     private final Path mCardPath = new Path();
     private final Paint mPageDotPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -204,6 +208,7 @@ public class PreviewItemManager {
                 to.transX += cell.exactCenterX() - card.exactCenterX();
                 to.transY += cell.exactCenterY() - card.exactCenterY();
             }
+            mFirstPageParams.get(0).labelRel = null;
             return new FolderPreviewItemAnim(this, mFirstPageParams.get(0), to.scale, to.transX,
                     to.transY, FINAL_ITEM_ANIMATION_DURATION, onCompleteRunnable);
         }
@@ -347,6 +352,10 @@ public class PreviewItemManager {
                 return new FolderPreviewLayout.Spec(FolderPreviewLayout.Kind.CIRCLE,
                         FolderPreviewLayout.CIRCLE_SIZE, 1,
                         FolderPreviewLayout.CardShape.CIRCLE, false);
+            } else if (layout == FolderInfo.LAYOUT_LIST) {
+                return new FolderPreviewLayout.Spec(FolderPreviewLayout.Kind.LIST,
+                        Math.max(1, spanX / 2), 2 * spanY,
+                        FolderPreviewLayout.CardShape.ROUND_RECT, false);
             }
         }
         return new FolderPreviewLayout.Spec(kind, columns, rows,
@@ -362,13 +371,17 @@ public class PreviewItemManager {
 
     private FolderPreviewLayout.Metrics buildMetrics() {
         Resources resources = mContext.getResources();
+        DeviceProfile dp = mIcon.mActivity.getDeviceProfile();
+        float labelSize = dp.getWorkspaceProfile().getIconTextSizePx();
+        if (labelSize <= 0) labelSize = dp.getAllAppsProfile().getIconTextSizePx();
         return new FolderPreviewLayout.Metrics(
-                mIcon.mActivity.getDeviceProfile().getFolderProfile().getFolderIconSizePx(),
+                dp.getFolderProfile().getFolderIconSizePx(),
                 resources.getDimension(R.dimen.folder_workspace_preview_padding),
                 resources.getDimension(R.dimen.folder_workspace_preview_min_gap),
                 dpToPx(2f),
                 0f,
-                dpToPx(2f));
+                dpToPx(2f),
+                0.8f * labelSize);
     }
 
     /** Icons along one side of a big folder: one and a half per cell, so 3 across 2 cells. */
@@ -560,14 +573,15 @@ public class PreviewItemManager {
 
     @Nullable
     FolderPreviewLayout.ItemPlacement findDirectItemAt(float x, float y) {
-        if (!mIcon.usesWorkspacePreviewLayout() || mIntrinsicIconSize <= 0) {
+        if (!mIcon.usesWorkspacePreviewLayout() || mIntrinsicIconSize <= 0
+                || mIcon.hasCustomThumbnail()) {
             return null;
         }
 
         for (FolderPreviewLayout.ItemPlacement placement
                 : calculateWorkspacePreviewSnapshot().getItems()) {
             if (placement.getRole() == FolderPreviewLayout.ItemRole.DIRECT
-                    && placement.getBounds().contains(x, y)) {
+                    && placement.hitRect().contains(x, y)) {
                 return placement;
             }
         }
@@ -680,6 +694,8 @@ public class PreviewItemManager {
                     firstPageOffset.x + mPageOffset, firstPageOffset.y);
             drawParams(canvas, mFirstPageParams,
                     new PointF(firstPageOffset.x + mPageOffset, firstPageOffset.y), false, null);
+            drawLabels(canvas, mFirstPageParams, bg, firstPageOffset.x + mPageOffset,
+                    firstPageOffset.y);
             drawPageDecor(canvas, mFirstPageSnapshot, bg,
                     firstPageOffset.x + mPageOffset, firstPageOffset.y);
             if (mNeighborPage >= 0) {
@@ -693,6 +709,8 @@ public class PreviewItemManager {
                 drawParams(canvas, mNeighborPageParams,
                         new PointF(firstPageOffset.x + neighborOffset, firstPageOffset.y),
                         false, null);
+                drawLabels(canvas, mNeighborPageParams, bg, firstPageOffset.x + neighborOffset,
+                        firstPageOffset.y);
                 drawPageDecor(canvas, mNeighborSnapshot, bg,
                         firstPageOffset.x + neighborOffset, firstPageOffset.y);
             }
@@ -712,8 +730,56 @@ public class PreviewItemManager {
                 firstPageOffset,
                 shouldClipFirstPage,
                 clipPath);
+        drawLabels(canvas, mFirstPageParams, bg, firstPageOffset.x, firstPageOffset.y);
         drawPageDecor(canvas, mFirstPageSnapshot, bg, firstPageOffset.x, firstPageOffset.y);
         canvas.restoreToCount(saveCount);
+    }
+
+    private void drawLabels(Canvas canvas, ArrayList<PreviewItemDrawingParams> params,
+            PreviewBackground bg, float originX, float originY) {
+        if (!mIcon.isMultiSpanFolder()) return;
+        int content = bg.getContentColor();
+        mLabelPaint.setColor(content);
+        if (mIcon.getFolderName() != null) {
+            mLabelPaint.setTypeface(mIcon.getFolderName().getTypeface());
+        }
+        if (content == Color.WHITE && Color.alpha(bg.getBgColor()) < 255) {
+            mLabelPaint.setShadowLayer(dpToPx(1.5f), 0, 0, 0x66000000);
+        } else {
+            mLabelPaint.clearShadowLayer();
+        }
+        boolean isRtl = Utilities.isRtl(mIcon.getResources());
+        for (PreviewItemDrawingParams p : params) {
+            if (p.hidden || p.labelRel == null || p.item == null) continue;
+            float size = mIntrinsicIconSize * p.scale;
+            float width = p.labelRel.width() * size;
+            float textSize = p.labelTextRel * size;
+            if (width < 1f || textSize < 1f) continue;
+            mLabelPaint.setTextSize(textSize);
+            if (p.labelCache == null || p.labelCacheWidth != width
+                    || p.labelCacheSize != textSize) {
+                p.labelCache = TextUtils.ellipsize(p.item.title == null ? "" : p.item.title,
+                        mLabelPaint, width, TextUtils.TruncateAt.END).toString();
+                p.labelCacheWidth = width;
+                p.labelCacheSize = textSize;
+            }
+            float left = originX + p.transX + p.labelRel.left * size;
+            float top = originY + p.transY + p.labelRel.top * size;
+            mLabelPaint.getFontMetrics(mLabelMetrics);
+            float x;
+            float y;
+            if (p.labelBeside) {
+                mLabelPaint.setTextAlign(isRtl ? Paint.Align.RIGHT : Paint.Align.LEFT);
+                x = isRtl ? left + width : left;
+                y = top + p.labelRel.height() * size / 2f
+                        - (mLabelMetrics.ascent + mLabelMetrics.descent) / 2f;
+            } else {
+                mLabelPaint.setTextAlign(Paint.Align.CENTER);
+                x = left + width / 2f;
+                y = top - mLabelMetrics.ascent;
+            }
+            canvas.drawText(p.labelCache, x, y, mLabelPaint);
+        }
     }
 
     private void drawStackHolders(Canvas canvas, @Nullable FolderPreviewLayout.Snapshot snapshot,
@@ -912,6 +978,15 @@ public class PreviewItemManager {
             FolderPreviewLayout.ItemPlacement placement,
             PreviewItemDrawingParams params) {
         params.overview = placement.getRole() == FolderPreviewLayout.ItemRole.OVERVIEW;
+        RectF bounds = placement.getBounds();
+        RectF label = placement.getLabel();
+        float width = bounds.width();
+        params.labelRel = label == null || width <= 0 ? null
+                : new RectF((label.left - bounds.left) / width, (label.top - bounds.top) / width,
+                        (label.right - bounds.left) / width, (label.bottom - bounds.top) / width);
+        params.labelTextRel = width > 0 ? placement.getLabelTextSize() / width : 0;
+        params.labelBeside = placement.getLabelBeside();
+        params.labelCache = null;
     }
 
     private PreviewItemDrawingParams createPlacementParams(
@@ -1131,6 +1206,8 @@ public class PreviewItemManager {
         for (int i = 0; i < params.size(); i++) {
             PreviewItemDrawingParams p = params.get(i);
             setDrawable(p, items.get(i));
+            p.labelRel = null;
+            p.overview = false;
 
             if (!animate) {
                 if (p.anim != null) {
@@ -1343,6 +1420,7 @@ public class PreviewItemManager {
         }
 
         p.item = item;
+        p.labelCache = null;
         // Set the callback to FolderIcon as it is responsible to drawing the icon. The
         // callback will be released when the folder is opened.
         p.drawable.setCallback(mIcon);

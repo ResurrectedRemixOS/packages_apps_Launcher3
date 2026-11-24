@@ -45,6 +45,13 @@ object FolderPreviewLayout {
     private const val CIRCLE_MARGIN = 0.06f
     const val CIRCLE_BUTTON_SHARE = 0.24f
 
+    private const val LIST_PADDING = 0.06f
+    private const val LIST_ICON_SHARE = 0.7f
+    private const val LIST_ICON_MAX = 0.75f
+    private const val LIST_ROW_INSET = 0.12f
+    private const val LIST_LABEL_GAP = 0.25f
+    private const val LIST_TEXT_SHARE = 0.42f
+
     enum class Kind {
         SMALL_FOUR,
         SMALL_NINE,
@@ -117,6 +124,7 @@ object FolderPreviewLayout {
         val stackPadding: Float,
         val labelHeight: Float,
         val labelGap: Float,
+        val labelTextSize: Float,
     )
 
     data class ContentSelection(val directItems: List<ItemInfo>, val overviewItems: List<ItemInfo>)
@@ -135,6 +143,7 @@ object FolderPreviewLayout {
         val hitBounds: RectF? = null,
         val label: RectF? = null,
         val labelBeside: Boolean = false,
+        val labelTextSize: Float = 0f,
     ) {
         fun hitRect() = hitBounds ?: bounds
     }
@@ -325,6 +334,7 @@ object FolderPreviewLayout {
                 )
             Kind.SMALL_NINE -> calculateSmallNine(items, card, spec, isRtl)
             Kind.CIRCLE -> calculateCirclePage(items, card, spec, metrics, isRtl, page, count)
+            Kind.LIST -> calculateListPage(items, card, spec, metrics, isRtl, page, count)
             else -> calculateGridPage(items, card, spec, metrics, isRtl, page, count)
         }
 
@@ -463,6 +473,61 @@ object FolderPreviewLayout {
             centerButton =
                 squareBounds(card.centerX() - button / 2f, card.centerY() - button / 2f, button),
         )
+    }
+
+    private fun calculateListPage(
+        items: List<ItemInfo>,
+        card: RectF,
+        spec: Spec,
+        metrics: Metrics,
+        isRtl: Boolean,
+        page: Int,
+        count: Int,
+    ): Snapshot {
+        val padding = LIST_PADDING * min(card.width(), card.height())
+        val columnWidth = (card.width() - 2 * padding) / spec.columns
+        val rowHeight = (card.height() - 2 * padding) / spec.rows
+        val shapeSize =
+            min(
+                LIST_ICON_SHARE * rowHeight * spec.iconFill / BIG_ICON_FILL,
+                LIST_ICON_MAX * metrics.folderIconSize,
+            )
+        val itemSize = shapeSize / ICON_VISIBLE_AREA_FACTOR
+        val inset = LIST_ROW_INSET * rowHeight
+        val gap = LIST_LABEL_GAP * shapeSize
+        val textSize = min(metrics.labelTextSize, LIST_TEXT_SHARE * rowHeight)
+        val plan = spec.plan(count, page)
+        val used = (plan.direct + spec.columns - 1) / spec.columns
+        val spread =
+            if (spec.pageCount(count) > 1) 0f
+            else (card.height() - 2 * padding - used * rowHeight) / (used + 1)
+        val placements =
+            items.drop(plan.start).take(plan.direct).mapIndexed { index, item ->
+                val logicalColumn = index % spec.columns
+                val column = if (isRtl) spec.columns - logicalColumn - 1 else logicalColumn
+                val row = index / spec.columns
+                val left = card.left + padding + column * columnWidth
+                val top = card.top + padding + spread * (row + 1) + row * rowHeight
+                val share = RectF(left, top, left + columnWidth, top + rowHeight)
+                val shapeLeft = if (isRtl) share.right - inset - shapeSize else share.left + inset
+                val labelLeft = if (isRtl) share.left + inset else shapeLeft + shapeSize + gap
+                val labelRight = if (isRtl) shapeLeft - gap else share.right - inset
+                ItemPlacement(
+                    item = item,
+                    role = ItemRole.DIRECT,
+                    bounds =
+                        squareBounds(
+                            shapeLeft + (shapeSize - itemSize) / 2f,
+                            share.centerY() - itemSize / 2f,
+                            itemSize,
+                        ),
+                    hitBounds = share,
+                    label = RectF(labelLeft, share.top, labelRight, share.bottom),
+                    labelBeside = true,
+                    labelTextSize = textSize,
+                )
+            }
+        return Snapshot(RectF(card), null, placements, itemSize)
     }
 
     // Super folders: laid out like a OnePlus big folder. A 2x2 holds three rows of three, each app
