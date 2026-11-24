@@ -122,6 +122,7 @@ public class PreviewBackground extends DelegatedCellDrawing {
     private ObjectAnimator mStrokeAlphaAnimator;
     private ObjectAnimator mShadowAnimator;
     private ValueAnimator mBoundsAnimator;
+    private Runnable mBoundsListener;
 
     @VisibleForTesting protected boolean mIsAccepting;
     @VisibleForTesting protected boolean mIsHovered;
@@ -332,6 +333,7 @@ public class PreviewBackground extends DelegatedCellDrawing {
         animator.addUpdateListener(animation -> {
             mBackgroundBounds.set(
                     (Rect) animation.getAnimatedValue());
+            notifyBoundsChanged();
             invalidate();
         });
         animator.addListener(new AnimatorListenerAdapter() {
@@ -340,10 +342,21 @@ public class PreviewBackground extends DelegatedCellDrawing {
                 if (mBoundsAnimator == animation) {
                     mBoundsAnimator = null;
                 }
+                notifyBoundsChanged();
             }
         });
         animator.setDuration(duration);
         animator.start();
+    }
+
+    void setBoundsListener(Runnable listener) {
+        mBoundsListener = listener;
+    }
+
+    private void notifyBoundsChanged() {
+        if (mBoundsListener != null) {
+            mBoundsListener.run();
+        }
     }
 
     void getScaledBounds(RectF outBounds) {

@@ -174,6 +174,27 @@ object FolderPreviewLayout {
         val centerButton: RectF? = null,
     ) {
         fun withItems(items: List<ItemPlacement>) = copy(items = items)
+
+        fun offset(dx: Float, dy: Float): Snapshot {
+            fun RectF.moved() = RectF(this).also { it.offset(dx, dy) }
+            return copy(
+                backgroundBounds = backgroundBounds.moved(),
+                overviewBounds = overviewBounds?.moved(),
+                items =
+                    items.map {
+                        it.copy(
+                            bounds = it.bounds.moved(),
+                            hitBounds = it.hitBounds?.moved(),
+                            label = it.label?.moved(),
+                        )
+                    },
+                stack =
+                    stack?.let {
+                        it.copy(cell = it.cell.moved(), slots = it.slots.map { s -> s.moved() })
+                    },
+                centerButton = centerButton?.moved(),
+            )
+        }
     }
 
     private fun squareBounds(left: Float, top: Float, size: Float) =
