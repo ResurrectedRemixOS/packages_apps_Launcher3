@@ -444,6 +444,15 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
         return getCurrentSpanX() > 1 || getCurrentSpanY() > 1;
     }
 
+    public void setFolderLayout(int layout) {
+        if (mInfo.getFolderLayout() == layout) return;
+        mPreviewItemManager.setPreviewPage(0);
+        mInfo.setFolderLayout(layout, mActivity.getModelWriter());
+        setContentDescription(getAccessiblityTitle(mInfo.title));
+        invalidate();
+        requestPageSwipeTip();
+    }
+
     private boolean willAcceptItem(ItemInfo item) {
         return (willAcceptItemType(item.itemType) && item != mInfo && !mFolder.isOpen());
     }
