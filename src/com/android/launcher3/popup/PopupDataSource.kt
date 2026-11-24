@@ -49,6 +49,7 @@ import com.android.launcher3.homescreenfiles.homeScreenFile
 import com.android.launcher3.logging.StatsLogManager.LauncherEvent
 import com.android.launcher3.folder.FolderIcon
 import com.android.launcher3.folder.FolderLock
+import com.android.launcher3.folder.FolderStyleSheet
 import com.android.launcher3.folder.FolderThumbnailManager
 import com.android.launcher3.folder.FolderUngroup
 import com.android.launcher3.model.data.FolderInfo
@@ -138,6 +139,18 @@ object PopupDataSource {
             }
         }
 
+    val styleFolderPopupData =
+        PopupData(
+            iconResId = R.drawable.ic_palette,
+            labelResId = R.string.big_folder_style,
+            category = PopupCategory.SYSTEM_SHORTCUT_FIXED,
+        ) { activityContext: ActivityContext, _: ItemInfo, view: View ->
+            AbstractFloatingView.closeAllOpenViews(activityContext)
+            if (activityContext is Launcher && view is FolderIcon) {
+                FolderStyleSheet.show(activityContext, view)
+            }
+        }
+
     val lockFolderPopupData =
         PopupData(
             iconResId = R.drawable.ic_lock,
@@ -219,6 +232,9 @@ object FolderSystemShortcuts : PopupDataMapper {
                 itemInfo.container == CONTAINER_DESKTOP || itemInfo.container == CONTAINER_HOTSEAT
             ) {
                 add(PopupDataSource.renameFolderPopupData)
+                if (itemInfo.container == CONTAINER_DESKTOP && !sealed) {
+                    add(PopupDataSource.styleFolderPopupData)
+                }
                 add(
                     if (FolderLock.isLocked(itemInfo)) {
                         PopupDataSource.unlockFolderPopupData

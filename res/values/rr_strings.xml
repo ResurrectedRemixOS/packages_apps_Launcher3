@@ -66,6 +66,7 @@
     <string name="big_folder_shrink">Shrink folder</string>
     <string name="big_folder_open">Open folder</string>
     <string name="big_folder_rename">Rename</string>
+    <string name="big_folder_style">Style</string>
     <string name="big_folder_ungroup">Ungroup</string>
     <string name="big_folder_lock">Lock folder</string>
     <string name="big_folder_unlock">Unlock folder</string>
@@ -83,6 +84,38 @@
     <string name="big_folder_layout_hierarchical">One large app</string>
     <string name="big_folder_layout_circle">Circle</string>
     <string name="big_folder_layout_list">List</string>
+    <!-- Super folders: the sheet that styles one home screen folder, its rows, the names of its color swatches and its choices -->
+    <string name="big_folder_style_title">Folder style</string>
+    <string name="big_folder_style_reset">Reset</string>
+    <string name="big_folder_style_color">Color</string>
+    <string name="big_folder_style_color_theme">Theme</string>
+    <string name="big_folder_style_color_white">White</string>
+    <string name="big_folder_style_color_black">Black</string>
+    <string name="big_folder_style_color_accent">Accent</string>
+    <string name="big_folder_style_color_tertiary">Soft accent</string>
+    <string name="big_folder_style_color_blue">Blue</string>
+    <string name="big_folder_style_color_green">Green</string>
+    <string name="big_folder_style_color_pink">Pink</string>
+    <string name="big_folder_style_glass">Glass</string>
+    <string name="big_folder_style_glass_follow">Follow Liquid Glass</string>
+    <string name="big_folder_style_glass_on">Glass</string>
+    <string name="big_folder_style_glass_off">Plain</string>
+    <string name="big_folder_style_opacity">Opacity</string>
+    <string name="big_folder_style_opacity_clear">Clear</string>
+    <string name="big_folder_style_opacity_solid">Solid</string>
+    <string name="big_folder_style_corners">Corners</string>
+    <string name="big_folder_style_icon_size">Icon size</string>
+    <string name="big_folder_style_border">Border</string>
+    <string name="big_folder_style_app_names">App names in the folder</string>
+    <string name="big_folder_style_name">Folder name</string>
+    <string name="big_folder_style_name_shadow">Name shadow</string>
+    <string name="big_folder_style_badges">Notification dots</string>
+    <string name="big_folder_style_badges_follow">Default</string>
+    <string name="big_folder_style_badges_dots">Dots</string>
+    <string name="big_folder_style_badges_counts">Counts</string>
+    <string name="big_folder_style_badges_none">Off</string>
+    <string name="big_folder_style_tap">Tap opens the folder</string>
+    <string name="big_folder_style_tap_summary">Off: tapping an app opens the app</string>
     <!-- Home screen settings: folders -->
     <string name="big_folder_category_title">Folders</string>
     <string name="big_folder_start_big_title">New folders start big</string>

@@ -82,5 +82,7 @@ constructor() {
 
     open fun folderCardFill(card: View?, options: Int, plainColor: Int): Int = plainColor
 
+    open fun folderCardOpacity(): Int = 20
+
     open fun onFolderCardDetached(card: View) {}
 }
