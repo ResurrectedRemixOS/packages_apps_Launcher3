@@ -14,7 +14,7 @@ import android.graphics.drawable.GradientDrawable
 import android.os.Handler
 import android.os.Looper
 import android.util.ArrayMap
-import android.util.SparseArray
+import android.util.LongSparseArray
 import android.view.View
 import android.view.ViewTreeObserver
 import com.android.internal.graphics.drawable.BackgroundBlurDrawable
@@ -29,7 +29,9 @@ import com.android.launcher3.Workspace
 import com.android.launcher3.dagger.ActivityContextSingleton
 import com.android.launcher3.folder.Folder
 import com.android.launcher3.folder.FolderIcon
+import com.android.launcher3.folder.FolderStyle
 import com.android.launcher3.graphics.PathWrapper
+import com.android.launcher3.model.data.FolderInfo
 import com.android.launcher3.util.BlurBackgroundHelper
 import com.android.launcher3.util.BlurBackgroundHelper.FolderCardPaint
 import com.android.launcher3.util.ListenableRef
@@ -73,7 +75,8 @@ constructor(
     private val bounds = Rect()
 
     private val cards = ArrayMap<View, CardPiece>()
-    private val cardStyles = SparseArray<CardStyle>()
+    private val cardStyles = LongSparseArray<CardStyle>()
+    private var glassEnabled = false
     private var cardsOn = false
     private var opacity = GlassSettings.DEFAULT_FOLDER_CARD_OPACITY
     private var colorMode = GlassSettings.COLOR_ANDROID
@@ -107,6 +110,7 @@ constructor(
         var shown = false
             private set
         var covered = false
+        var options = 0
         var plainColor = 0
         private var changed = false
 
@@ -455,9 +459,10 @@ constructor(
             out.glass = false
             return
         }
-        val style = cardStyle(plainColor)
+        val style = cardStyle(options, plainColor)
         if (style.glass && dragLayer != null && blurState.value && canvas.isHardwareAccelerated) {
             val piece = cards.getOrPut(card) { CardPiece() }
+            piece.options = options
             piece.plainColor = plainColor
             piece.covered = covered(card)
             piece.setScale(seenScale(card))
@@ -489,7 +494,7 @@ constructor(
         if (launcher == null || (card != null && !isHomeCard(card))) {
             plainColor
         } else {
-            cardStyle(plainColor).fallback
+            cardStyle(options, plainColor).fallback
         }
 
     override fun onFolderCardDetached(card: View) {
@@ -507,6 +512,7 @@ constructor(
             folder.hide()
         }
         val resolver = context.contentResolver
+        glassEnabled = GlassSettings.isEnabled(resolver)
         cardsOn = GlassSettings.isOn(resolver, GlassSettings.PLACE_FOLDER_CARDS)
         opacity =
             GlassSettings.getInt(
@@ -529,7 +535,7 @@ constructor(
         cardStyles.clear()
         for (i in 0 until cards.size) {
             val piece = cards.valueAt(i)
-            val style = cardStyle(piece.plainColor)
+            val style = cardStyle(piece.options, piece.plainColor)
             if (style.glass) {
                 piece.restyle(style.look)
             } else {
@@ -538,33 +544,75 @@ constructor(
         }
     }
 
-    private fun cardStyle(plainColor: Int): CardStyle {
-        cardStyles[plainColor]?.let {
+    private fun cardStyle(options: Int, plainColor: Int): CardStyle {
+        val key =
+            ((options and CARD_STYLE_BITS).toLong() shl 32) or (plainColor.toLong() and 0xffffffffL)
+        cardStyles[key]?.let {
             return it
         }
         val tint = androidTint(plainColor)
+        val mode = FolderStyle.glass(options)
+        val glass =
+            glassEnabled &&
+                when (mode) {
+                    FolderStyle.GLASS_ON -> true
+                    FolderStyle.GLASS_OFF -> false
+                    else -> cardsOn
+                }
+        val cardOpacity = FolderStyle.opacity(options).takeIf { it >= 0 } ?: opacity
+        val glassTint =
+            GlassSettings.tintColor(
+                context,
+                if (FolderStyle.colorIndex(options) != 0) GlassSettings.COLOR_ANDROID else colorMode,
+                cardOpacity,
+                tint,
+            )
         val look =
-            if (cardsOn) {
-                GlassSettings.look(context, GlassSettings.PLACE_FOLDER_CARDS, tint)
+            if (glass) {
+                GlassSettings.look(
+                        context,
+                        GlassSettings.PLACE_FOLDER_CARDS,
+                        tint,
+                        mode == FolderStyle.GLASS_ON,
+                    )
+                    ?.let { withTint(it, glassTint) }
             } else {
                 null
             }
         val style =
             CardStyle(
-                glass = cardsOn,
+                glass = glass,
                 look = look,
                 glassFill =
                     if (look != null) {
                         tint and 0xffffff
                     } else {
-                        GlassSettings.tintColor(context, colorMode, opacity, tint)
+                        glassTint
                     },
                 fallback =
-                    GlassSettings.tintColor(context, GlassSettings.COLOR_ANDROID, opacity, tint),
+                    GlassSettings.tintColor(context, GlassSettings.COLOR_ANDROID, cardOpacity, tint),
             )
-        cardStyles.put(plainColor, style)
+        cardStyles.put(key, style)
         return style
     }
+
+    private fun withTint(look: GlassLook, tint: Int) =
+        if (look.tintOverDark == tint) {
+            look
+        } else {
+            GlassLook(
+                look.rimWidth,
+                look.bend,
+                look.frost,
+                look.rimLight,
+                look.dispersion,
+                look.shadow,
+                tint,
+                look.tintOverLight,
+                look.adaptPoint,
+                look.lensEdge,
+            )
+        }
 
     private fun isHomeCard(card: View): Boolean {
         if (launcher == null || card !is FolderIcon) {
@@ -677,6 +725,9 @@ constructor(
         const val FOLDER_BLUR_RADIUS_DP = 24f
         // How much of a stand-in color makes Android's own tint
         const val ANDROID_TINT_ALPHA = 0x99
+        const val CARD_STYLE_BITS =
+            FolderInfo.STYLE_GLASS_MASK or FolderInfo.STYLE_OPACITY_MASK or
+                FolderInfo.STYLE_COLOR_MASK
         val COVER_TYPES =
             intArrayOf(
                 AbstractFloatingView.TYPE_FOLDER,
