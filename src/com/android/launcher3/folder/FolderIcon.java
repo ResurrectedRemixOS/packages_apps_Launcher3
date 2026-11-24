@@ -105,7 +105,6 @@ import com.android.launcher3.util.MultiTranslateDelegate;
 import com.android.launcher3.util.Themes;
 import com.android.launcher3.util.Thunk;
 import com.android.launcher3.views.ActivityContext;
-import com.android.launcher3.views.ArrowTipView;
 import com.android.launcher3.views.FloatingIconViewCompanion;
 import com.android.launcher3.widget.PendingAddShortcutInfo;
 
@@ -1501,23 +1500,10 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
     }
 
     private void maybeShowPageSwipeTip() {
-        if (!canSwipePages() || !isShown() || !(mActivity instanceof Launcher launcher)) return;
+        if (!canSwipePages() || !isShown()) return;
         LauncherPrefs prefs = LauncherPrefs.get(getContext());
         if (prefs.get(LauncherPrefs.BIG_FOLDER_SWIPE_TIP_SEEN)) return;
-
-        Rect card = new Rect();
-        mBackground.getBounds(card);
-        RectF bounds = new RectF();
-        Utilities.getBoundsForViewInDragLayer(
-                launcher.getDragLayer(), this, card, false, null, bounds);
-        Rect rect = new Rect();
-        bounds.roundOut(rect);
-        String tip = getResources().getString(Utilities.isRtl(getResources())
-                ? R.string.big_folder_swipe_tip_rtl : R.string.big_folder_swipe_tip);
-        if (new ArrowTipView(getContext(), /* isPointingUp= */ true)
-                .showAroundRect(tip, rect.centerX(), rect, Utilities.dpToPx(6f)) != null) {
-            prefs.put(LauncherPrefs.BIG_FOLDER_SWIPE_TIP_SEEN, true);
-        }
+        mPager.peekHalfPage();
     }
 
     /**

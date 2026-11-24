@@ -7,14 +7,17 @@ package com.android.launcher3.folder;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
 import android.view.MotionEvent;
 import android.view.VelocityTracker;
 import android.view.ViewConfiguration;
+import android.view.animation.PathInterpolator;
 
 import androidx.annotation.Nullable;
 
 import com.android.app.animation.Interpolators;
+import com.android.launcher3.LauncherPrefs;
 import com.android.launcher3.Utilities;
 
 /**
@@ -35,6 +38,9 @@ final class BigFolderPager {
     private static final int DOTS_LINGER = 400;
     // After an app drops in, how long its page stays before the folder goes back to the first.
     private static final int DROP_PAGE_LINGER = 600;
+    private static final int PEEK_DURATION = 550;
+    private static final int PEEK_HOLD = 250;
+    private static final PathInterpolator PEEK_CURVE = new PathInterpolator(0.3f, 0f, 0.1f, 1f);
 
     private final FolderIcon mIcon;
     private final PreviewItemManager mPreview;
@@ -51,9 +57,11 @@ final class BigFolderPager {
     private ValueAnimator mDotsAnimator;
     private float mDotsAlpha;
     private boolean mDropHovering;
+    private AnimatorSet mPeekAnimator;
 
     private final Runnable mDropHoverEnd = this::endDropHover;
     private final Runnable mReturnToFirstPage = this::returnToFirstPage;
+    private final Runnable mStartPeek = this::startPeek;
 
     BigFolderPager(FolderIcon icon, PreviewItemManager preview) {
         mIcon = icon;
@@ -78,11 +86,13 @@ final class BigFolderPager {
         return mPreview.getPreviewPage() + (next ? 1 : -1);
     }
 
-    /** Returns true while a swipe owns the gesture. */
+    /** Returns true while a swipe owns the gesture, or for a touch that stops the peek. */
     boolean onTouchEvent(MotionEvent ev) {
         switch (ev.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
                 mIcon.removeCallbacks(mReturnToFirstPage);
+                boolean peeking = mPeekAnimator != null;
+                cancelPeek();
                 if (mSettleAnimator != null) {
                     mSettleAnimator.end();
                 }
@@ -95,7 +105,7 @@ final class BigFolderPager {
                     mVelocityTracker = VelocityTracker.obtain();
                     mVelocityTracker.addMovement(ev);
                 }
-                return false;
+                return peeking;
 
             case MotionEvent.ACTION_MOVE:
                 if (!mTracking) return false;
@@ -208,6 +218,7 @@ final class BigFolderPager {
 
     /** An app is dragged over the folder: shows the page it would land on. */
     void onDropHover() {
+        cancelPeek();
         mIcon.removeCallbacks(mDropHoverEnd);
         mIcon.removeCallbacks(mReturnToFirstPage);
         mDropHovering = true;
@@ -253,6 +264,50 @@ final class BigFolderPager {
         animateToPage(0, () -> {
             if (!mDropHovering) mPreview.setDropPending(false);
         });
+    }
+
+    void peekHalfPage() {
+        cancelPeek();
+        mIcon.postDelayed(mStartPeek, FolderIcon.DROP_IN_ANIMATION_DURATION);
+    }
+
+    private void startPeek() {
+        int next = mPreview.getPreviewPage() + 1;
+        if (!mIcon.canSwipePages() || mTracking || mSettleAnimator != null || mDropHovering
+                || next >= mPreview.getPreviewPageCount()) return;
+        float offset = mPreview.getPageWidth() / (Utilities.isRtl(mIcon.getResources()) ? 2f : -2f);
+        ValueAnimator out = ValueAnimator.ofFloat(0f, offset);
+        ValueAnimator back = ValueAnimator.ofFloat(offset, 0f);
+        ValueAnimator.AnimatorUpdateListener move =
+                a -> mPreview.setPageOffset((float) a.getAnimatedValue(), next);
+        out.addUpdateListener(move);
+        back.addUpdateListener(move);
+        back.setStartDelay(PEEK_HOLD);
+        AnimatorSet peek = new AnimatorSet();
+        peek.playSequentially(out, back);
+        peek.setDuration(PEEK_DURATION);
+        peek.setInterpolator(PEEK_CURVE);
+        peek.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                if (mPeekAnimator == animation) {
+                    mPeekAnimator = null;
+                }
+                mPreview.setPageOffset(0, -1);
+                hideDots(0);
+            }
+        });
+        mPeekAnimator = peek;
+        showDots();
+        LauncherPrefs.get(mIcon.getContext()).put(LauncherPrefs.BIG_FOLDER_SWIPE_TIP_SEEN, true);
+        peek.start();
+    }
+
+    private void cancelPeek() {
+        mIcon.removeCallbacks(mStartPeek);
+        if (mPeekAnimator != null) {
+            mPeekAnimator.cancel();
+        }
     }
 
     private void showDots() {
