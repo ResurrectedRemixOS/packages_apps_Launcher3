@@ -40,6 +40,11 @@ object FolderLayoutRow {
                 R.drawable.ic_folder_layout_circle,
                 R.string.big_folder_layout_circle,
             ),
+            Choice(
+                FolderInfo.LAYOUT_LIST,
+                R.drawable.ic_folder_layout_list,
+                R.string.big_folder_layout_list,
+            ),
         )
 
     fun addTo(popup: PopupContainer<*>, icon: FolderIcon) {
