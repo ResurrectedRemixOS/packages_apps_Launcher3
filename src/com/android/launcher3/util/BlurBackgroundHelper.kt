@@ -65,6 +65,8 @@ constructor() {
     class FolderCardPaint {
         @JvmField var fill = 0
         @JvmField var glass = false
+        @JvmField var seen = 0
+        @JvmField var outline = false
     }
 
     open fun drawFolderCard(

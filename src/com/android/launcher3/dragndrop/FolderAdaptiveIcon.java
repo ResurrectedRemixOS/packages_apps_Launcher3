@@ -155,6 +155,7 @@ public class FolderAdaptiveIcon extends AdaptiveIconDrawable {
         badgeCanvas.restore();
 
         // Draw foreground
+        icon.getFolderBackground().setGlassAllowed(false);
         foregroundCanvas.save();
         foregroundCanvas.translate(previewShiftX, previewShiftY);
         icon.getPreviewItemManager().draw(foregroundCanvas);
@@ -163,9 +164,7 @@ public class FolderAdaptiveIcon extends AdaptiveIconDrawable {
         // Draw background
         backgroundCanvas.save();
         backgroundCanvas.translate(previewShiftX, previewShiftY);
-        icon.getFolderBackground().setGlassAllowed(false);
         icon.getFolderBackground().drawBackground(backgroundCanvas);
-        icon.getFolderBackground().setGlassAllowed(true);
         backgroundCanvas.restore();
 
         if (FolderLock.isSealed(icon.mInfo)) {
@@ -174,6 +173,7 @@ public class FolderAdaptiveIcon extends AdaptiveIconDrawable {
             icon.drawLock(foregroundCanvas);
             foregroundCanvas.restore();
         }
+        icon.getFolderBackground().setGlassAllowed(true);
     }
 
     @Override

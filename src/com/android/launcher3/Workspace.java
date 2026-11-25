@@ -544,7 +544,7 @@ public class Workspace<T extends View & PageIndicator> extends PagedView<T>
         return getWallpaperOffsetForPage(getPageNearestToCenterOfScreen());
     }
 
-    private float getWallpaperOffsetForPage(int page) {
+    public float getWallpaperOffsetForPage(int page) {
         int pageScroll = getScrollForPage(page);
         return mWallpaperOffset.wallpaperOffsetForScroll(pageScroll);
     }

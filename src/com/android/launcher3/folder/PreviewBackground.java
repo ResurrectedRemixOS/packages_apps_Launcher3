@@ -42,6 +42,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Region;
 import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 import android.util.Property;
 import android.view.View;
 import android.view.animation.Interpolator;
@@ -81,6 +82,9 @@ public class PreviewBackground extends DelegatedCellDrawing {
 
     private static final float BORDER_WIDTH = 1.5f;
     private static final int BORDER_ALPHA = 0x66;
+    private static final int DARK_CONTENT = 0xDE000000;
+    private static final float OUTLINE_RADIUS = 1.5f;
+    private static final int OUTLINE_ALPHA = 0x66;
 
     private final Context mContext;
     private final PorterDuffXfermode mShadowPorterDuffXfermode
@@ -113,6 +117,11 @@ public class PreviewBackground extends DelegatedCellDrawing {
     private float mCornerFactor = 1f;
     private boolean mGlassAllowed = true;
     private boolean mGlassDrawn;
+    private int mGlassSeen;
+    private int mGlassContent = Color.WHITE;
+    private boolean mContentOutline;
+    private Drawable mOutlineSource;
+    private Drawable mOutlineGlyph;
     private BlurBackgroundHelper mBlurHelper;
     private final BlurBackgroundHelper.FolderCardPaint mCardPaint =
             new BlurBackgroundHelper.FolderCardPaint();
@@ -470,8 +479,46 @@ public class PreviewBackground extends DelegatedCellDrawing {
     }
 
     public int getContentColor() {
+        if (mGlassDrawn && mGlassAllowed) {
+            return mGlassContent;
+        }
         return ColorUtils.calculateLuminance(ColorUtils.compositeColors(mLastFill, mPlainColor))
-                > 0.5 ? 0xDE000000 : Color.WHITE;
+                > 0.5 ? DARK_CONTENT : Color.WHITE;
+    }
+
+    int getContentOutline(int color) {
+        return mContentOutline && mGlassAllowed ? ColorUtils.setAlphaComponent(
+                mGlassContent == Color.WHITE ? Color.BLACK : Color.WHITE,
+                Math.min(OUTLINE_ALPHA, Color.alpha(color))) : 0;
+    }
+
+    void setContentOutline(Paint paint) {
+        int outline = getContentOutline(paint.getColor());
+        if (outline != 0) {
+            paint.setShadowLayer(OUTLINE_RADIUS * mStrokeWidth, 0, 0, outline);
+        } else {
+            paint.clearShadowLayer();
+        }
+    }
+
+    void drawContent(Canvas canvas, Drawable d, int color) {
+        int outline = getContentOutline(color);
+        if (outline != 0) {
+            if (mOutlineSource != d) {
+                mOutlineSource = d;
+                mOutlineGlyph = d.getConstantState().newDrawable().mutate();
+            }
+            mOutlineGlyph.setBounds(d.getBounds());
+            mOutlineGlyph.setTint(ColorUtils.setAlphaComponent(outline, Color.alpha(outline) / 2));
+            for (int i = 0; i < 4; i++) {
+                canvas.save();
+                canvas.translate((i - 1) % 2 * mStrokeWidth, (i - 2) % 2 * mStrokeWidth);
+                mOutlineGlyph.draw(canvas);
+                canvas.restore();
+            }
+        }
+        d.setTint(color);
+        d.draw(canvas);
     }
 
     void setCardInputs(int options, boolean allowGlass) {
@@ -515,6 +562,13 @@ public class PreviewBackground extends DelegatedCellDrawing {
         if (canvas.isHardwareAccelerated()) {
             mLastFill = mCardPaint.fill;
             mGlassDrawn = mCardPaint.glass;
+            mContentOutline = mGlassDrawn && mCardPaint.outline;
+            if (mGlassDrawn && mGlassSeen != mCardPaint.seen) {
+                mGlassSeen = mCardPaint.seen;
+                mGlassContent = ColorUtils.calculateContrast(Color.WHITE, mGlassSeen)
+                        >= ColorUtils.calculateContrast(DARK_CONTENT, mGlassSeen)
+                        ? Color.WHITE : DARK_CONTENT;
+            }
         }
         if (Color.alpha(mCardPaint.fill) > 0) {
             mPaint.setStyle(Paint.Style.FILL);
@@ -733,6 +787,7 @@ public class PreviewBackground extends DelegatedCellDrawing {
         }
         mPaint.setColor(setColorAlphaBound(getContentColor(),
                 Math.round(BORDER_ALPHA * mStrokeAlpha / 255f)));
+        setContentOutline(mPaint);
         mPaint.setStyle(Paint.Style.STROKE);
         float width = BORDER_WIDTH * mStrokeWidth;
         mPaint.setStrokeWidth(width);
@@ -740,6 +795,7 @@ public class PreviewBackground extends DelegatedCellDrawing {
         RectF bounds = getBoundsAtScale(mScale);
         bounds.inset(width / 2f, width / 2f);
         drawShapeInBounds(canvas, bounds, mScale, mPaint);
+        mPaint.clearShadowLayer();
     }
 
     /**
