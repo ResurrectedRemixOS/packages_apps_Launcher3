@@ -152,6 +152,7 @@ object FolderPreviewLayout {
         val label: RectF? = null,
         val labelBeside: Boolean = false,
         val labelTextSize: Float = 0f,
+        val hero: Boolean = false,
     ) {
         fun hitRect() = hitBounds ?: bounds
     }
@@ -679,7 +680,7 @@ object FolderPreviewLayout {
                 } else {
                     calculateGridItemBounds(heroPageCell(index, grid.columns), grid, isRtl)
                 }
-            ItemPlacement(item = item, role = ItemRole.DIRECT, bounds = bounds)
+            ItemPlacement(item = item, role = ItemRole.DIRECT, bounds = bounds, hero = index == 0)
         }
 
     private fun withLabel(placement: ItemPlacement, width: Float, metrics: Metrics): ItemPlacement {

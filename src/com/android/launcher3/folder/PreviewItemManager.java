@@ -164,6 +164,7 @@ public class PreviewItemManager {
     private ValueAnimator mPageDotTailAnim;
     // An app is dragged over the folder and would take the next free slot.
     private boolean mDropPending;
+    private final FolderHeroIcon mHeroIcon;
 
     // Super folders: notification dots on the apps of a big folder.
     private final DotRenderer.DrawParams mItemDotParams = new DotRenderer.DrawParams();
@@ -196,6 +197,7 @@ public class PreviewItemManager {
         mItemDotParams.setDotColor(mItemDotColor);
         mItemDotParams.shapeInfo =
                 ThemeManager.INSTANCE.get(mContext).getIconState().getIconShapeInfo();
+        mHeroIcon = new FolderHeroIcon(icon);
     }
 
     /**
@@ -715,6 +717,7 @@ public class PreviewItemManager {
      */
     public void draw(Canvas canvas) {
         if (FolderLock.isSealed(mIcon.mInfo)) return;
+        syncHeroIcon();
         mDrawItemDotCounts = FolderStyle.counts(mContext, mIcon.getFolderOptions());
         int saveCount = canvas.save();
         // The items are drawn in coordinates relative to the preview offset
@@ -798,6 +801,32 @@ public class PreviewItemManager {
         drawLabels(canvas, mFirstPageParams, bg, firstPageOffset.x, firstPageOffset.y);
         drawPageDecor(canvas, mFirstPageSnapshot, bg, firstPageOffset.x, firstPageOffset.y);
         canvas.restoreToCount(saveCount);
+    }
+
+    private void syncHeroIcon() {
+        boolean hierarchical = mIcon.usesWorkspacePreviewLayout() && mPrevSpec != null
+                && mPrevSpec.getKind() == FolderPreviewLayout.Kind.HIERARCHICAL;
+        if (!hierarchical) mHeroIcon.release();
+        syncHeroIcon(mFirstPageParams, hierarchical);
+        syncHeroIcon(mNeighborPageParams, hierarchical);
+    }
+
+    private void syncHeroIcon(ArrayList<PreviewItemDrawingParams> params, boolean hierarchical) {
+        for (int i = 0; i < params.size(); i++) {
+            PreviewItemDrawingParams p = params.get(i);
+            Drawable sharp = hierarchical && p.heroSize > 0
+                    ? mHeroIcon.get(p.item, p.heroSize) : null;
+            if (sharp != null && p.drawable != sharp
+                    && !(p.drawable instanceof FastBitmapDrawable fbd
+                            && fbd.getDelegate() instanceof AutomatedIconDelegate)) {
+                sharp.setBounds(0, 0, mIconSize, mIconSize);
+                sharp.setCallback(mIcon);
+                p.drawable = sharp;
+                p.sharp = true;
+            } else if (sharp == null && p.sharp) {
+                setDrawable(p, p.item);
+            }
+        }
     }
 
     private void drawLabels(Canvas canvas, ArrayList<PreviewItemDrawingParams> params,
@@ -1048,6 +1077,7 @@ public class PreviewItemManager {
             PreviewItemDrawingParams params) {
         params.overview = placement.getRole() == FolderPreviewLayout.ItemRole.OVERVIEW;
         RectF bounds = placement.getBounds();
+        params.heroSize = placement.getHero() ? Math.round(bounds.width()) : 0;
         RectF label = placement.getLabel();
         float width = bounds.width();
         params.labelRel = label == null || width <= 0 ? null
@@ -1182,6 +1212,7 @@ public class PreviewItemManager {
         }
 
         for (PreviewItemDrawingParams params : unmatchedParams) {
+            params.heroSize = 0;
             float exitTransX = params.transX;
             float exitTransY = params.transY;
 
@@ -1287,6 +1318,7 @@ public class PreviewItemManager {
             setDrawable(p, items.get(i));
             p.labelRel = null;
             p.overview = false;
+            p.heroSize = 0;
 
             if (!animate) {
                 if (p.anim != null) {
@@ -1500,6 +1532,7 @@ public class PreviewItemManager {
 
         p.item = item;
         p.labelCache = null;
+        p.sharp = false;
         // Set the callback to FolderIcon as it is responsible to drawing the icon. The
         // callback will be released when the folder is opened.
         p.drawable.setCallback(mIcon);

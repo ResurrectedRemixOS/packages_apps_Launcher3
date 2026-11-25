@@ -182,6 +182,7 @@ import com.android.launcher3.dragndrop.DragLayer;
 import com.android.launcher3.dragndrop.DragView;
 import com.android.launcher3.dragndrop.LauncherDragController;
 import com.android.launcher3.folder.Folder;
+import com.android.launcher3.folder.FolderHeroIcon;
 import com.android.launcher3.folder.FolderIcon;
 import com.android.launcher3.folder.FolderLock;
 import com.android.launcher3.keyboard.ViewGroupFocusHelper;
@@ -2104,6 +2105,7 @@ public class Launcher extends StatefulActivity<LauncherState>
     @Override
     public void onTrimMemory(int level) {
         super.onTrimMemory(level);
+        FolderHeroIcon.onTrimMemory(level);
         if (level >= ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) {
             // The widget preview db can result in holding onto over
             // 3MB of memory for caching which isn't necessary.
