@@ -68,7 +68,12 @@ object FolderLock {
         val remove = Runnable {
             info.setOption(FolderInfo.FLAG_LOCKED, false, launcher.modelWriter)
             unlocked.remove(info)
-            launcher.findFolderIcon(info.id)?.onLockChanged()
+            launcher.findFolderIcon(info.id)?.let {
+                it.onLockChanged()
+                if (it.mInfo === info && info.getContents().size < 2) {
+                    it.folder.replaceFolderWithFinalItem()
+                }
+            }
         }
         if (isSealed(info)) authenticate(launcher, info.title, remove, null) else remove.run()
     }

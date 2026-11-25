@@ -143,7 +143,7 @@ public class FolderPagedView extends PagedView<PageIndicatorDots> implements Cli
      */
     private void setupContentDimensions(int count) {
         mAllocatedContentSize = count;
-        mOrganizer.setContentSize(count);
+        mOrganizer.setContentSize(Math.max(count, 2));
         mGridCountX = mOrganizer.getCountX();
         mGridCountY = mOrganizer.getCountY();
 

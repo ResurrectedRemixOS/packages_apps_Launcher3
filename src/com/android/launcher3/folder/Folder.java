@@ -642,7 +642,7 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
         reapplyItemInfo();
         // In case any children didn't come across during loading, clean up the folder accordingly
         mFolderIcon.post(() -> {
-            if (getItemCount() <= 1 && !isInAppDrawer()) {
+            if (tooFewItems(getItemCount()) && !isInAppDrawer()) {
                 replaceFolderWithFinalItem();
             }
         });
@@ -929,7 +929,7 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
      * Determines whether we should animate the folder opening.
      */
     boolean shouldAnimateOpen(List<ItemInfo> items) {
-        if (items == null || items.size() <= 1) {
+        if (items == null || items.size() <= 1 && tooFewItems(getItemCount())) {
             Log.d(TAG, "Couldn't animate folder open because items is: " + items);
             return false;
         }
@@ -1013,7 +1013,7 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
         }
 
         int size = getIconsInReadingOrder().size();
-        if (size <= 1) {
+        if (tooFewItems(size)) {
             Log.d(TAG, "Couldn't animate folder closed because there's " + size + " icons");
             closeComplete(false);
             post(this::announceAccessibilityChanges);
@@ -1097,7 +1097,7 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
             rearrangeChildren();
             mRearrangeOnClose = false;
         }
-        if (getItemCount() <= 1) {
+        if (tooFewItems(getItemCount())) {
             if (!mIsDragInProgress && !mSuppressFolderDeletion && !isInAppDrawer()) {
                 replaceFolderWithFinalItem();
             } else if (mIsDragInProgress) {
@@ -1265,7 +1265,7 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
     public void onDropCompleted(final View target, final DragObject d,
             final boolean success) {
         if (success) {
-            if (getItemCount() <= 1) {
+            if (tooFewItems(getItemCount())) {
                 mDeleteFolderOnDropCompleted = true;
             }
             if (mDeleteFolderOnDropCompleted && !mItemAddedBackToSelfViaIcon
@@ -1478,6 +1478,10 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
 
     public int getItemCount() {
         return mInfo.getContents().size();
+    }
+
+    private boolean tooFewItems(int count) {
+        return count < (FolderLock.isLocked(mInfo) ? 1 : 2);
     }
 
     void replaceFolderWithFinalItem() {
@@ -1704,7 +1708,7 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
             } else {
                 rearrangeChildren();
             }
-            if (getItemCount() <= 1) {
+            if (tooFewItems(getItemCount())) {
                 if (mIsOpen) {
                     close(true);
                 } else {

@@ -1252,7 +1252,8 @@ public class PreviewItemManager {
 
     boolean animatesItemChanges() {
         return mIcon.isMultiSpanFolder() && mIcon.isLaidOut() && mIntrinsicIconSize > 0
-                && !mFirstPageParams.isEmpty() && mIcon.mInfo.getContents().size() > 1;
+                && !mFirstPageParams.isEmpty()
+                && mIcon.mInfo.getContents().size() > (FolderLock.isLocked(mIcon.mInfo) ? 0 : 1);
     }
 
     void buildParamsForPage(int page, ArrayList<PreviewItemDrawingParams> params, boolean animate) {
