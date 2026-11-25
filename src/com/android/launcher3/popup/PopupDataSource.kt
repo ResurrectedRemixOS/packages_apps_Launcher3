@@ -219,14 +219,12 @@ object FolderSystemShortcuts : PopupDataMapper {
         val sealed = FolderLock.isSealed(itemInfo)
         return buildList {
             if (itemInfo.container == CONTAINER_DESKTOP) {
-                add(
-                    if (itemInfo.spanX > 1 || itemInfo.spanY > 1) {
-                        PopupDataSource.shrinkFolderPopupData
-                    } else {
-                        PopupDataSource.enlargeFolderPopupData
-                    }
-                )
-                add(PopupDataSource.openFolderPopupData)
+                if (itemInfo.spanX > 1 || itemInfo.spanY > 1) {
+                    add(PopupDataSource.shrinkFolderPopupData)
+                    add(PopupDataSource.openFolderPopupData)
+                } else {
+                    add(PopupDataSource.enlargeFolderPopupData)
+                }
             }
             if (
                 itemInfo.container == CONTAINER_DESKTOP || itemInfo.container == CONTAINER_HOTSEAT

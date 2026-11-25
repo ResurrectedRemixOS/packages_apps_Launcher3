@@ -640,7 +640,8 @@ public class PreviewItemManager {
     FolderPreviewLayout.ItemPlacement findDirectItemAt(float x, float y) {
         if (!mIcon.usesWorkspacePreviewLayout() || mIntrinsicIconSize <= 0
                 || mIcon.hasCustomThumbnail() || FolderLock.isSealed(mIcon.mInfo)
-                || FolderStyle.tapOpensFolder(mIcon.mInfo.options)) {
+                || FolderStyle.tapOpensFolder(mIcon.mInfo.options)
+                || !mIcon.isMultiSpanFolder()) {
             return null;
         }
 
