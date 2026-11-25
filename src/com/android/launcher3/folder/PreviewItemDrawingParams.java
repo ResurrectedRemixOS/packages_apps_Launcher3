@@ -37,6 +37,8 @@ class PreviewItemDrawingParams {
     String labelCache;
     float labelCacheWidth;
     float labelCacheSize;
+    int heroSize;
+    boolean sharp;
     public Drawable drawable;
     public ItemInfo item;
 
