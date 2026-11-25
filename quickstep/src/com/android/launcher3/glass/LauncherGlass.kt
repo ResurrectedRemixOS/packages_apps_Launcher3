@@ -5,6 +5,8 @@
 
 package com.android.launcher3.glass
 
+import android.app.WallpaperColors
+import android.app.WallpaperManager
 import android.database.ContentObserver
 import android.graphics.Canvas
 import android.graphics.Color
@@ -17,14 +19,17 @@ import android.util.ArrayMap
 import android.util.LongSparseArray
 import android.view.View
 import android.view.ViewTreeObserver
+import androidx.core.graphics.ColorUtils
 import com.android.internal.graphics.drawable.BackgroundBlurDrawable
 import com.android.internal.util.catalyxx.GlassLook
 import com.android.internal.util.catalyxx.GlassSettings
 import com.android.launcher3.AbstractFloatingView
+import com.android.launcher3.CellLayout
 import com.android.launcher3.Hotseat
 import com.android.launcher3.Launcher
 import com.android.launcher3.R
 import com.android.launcher3.ShortcutAndWidgetContainer
+import com.android.launcher3.Utilities
 import com.android.launcher3.Workspace
 import com.android.launcher3.dagger.ActivityContextSingleton
 import com.android.launcher3.folder.Folder
@@ -42,6 +47,7 @@ import com.android.launcher3.util.WindowBlurState.WINDOW_BLUR_STATE
 import com.android.launcher3.views.ActivityContext
 import javax.inject.Inject
 import javax.inject.Named
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /**
@@ -90,6 +96,42 @@ constructor(
             updateCards()
             true
         }
+    private val wallpaperManager by lazy { WallpaperManager.getInstance(context) }
+    private var wallpaperId = 0
+    private var darkText = false
+    private val areaPoints = FloatArray(4)
+    private val cardArea = RectF()
+    private val homeBounds = Rect()
+    private val homeAt = RectF()
+    private var homeScroll = 0
+    private var homePages = 0
+    private var homeVisible = false
+    private val settleAreas = Runnable {
+        for (i in 0 until cards.size) {
+            val piece = cards.valueAt(i)
+            if (piece.seen && wallpaperArea(piece, cardArea) && !near(piece.area, cardArea)) {
+                register(piece, cardArea)
+            }
+        }
+    }
+    private val addAreas = Runnable {
+        for (i in 0 until cards.size) {
+            val piece = cards.valueAt(i)
+            if (piece.seen && piece.area.isEmpty) {
+                if (wallpaperArea(piece, cardArea)) {
+                    register(piece, cardArea)
+                } else {
+                    settleSoon()
+                }
+            }
+        }
+    }
+    private val wallpaperObserver =
+        WallpaperManager.OnColorsChangedListener { _, which ->
+            if (which and WallpaperManager.FLAG_SYSTEM != 0) {
+                onWallpaperChanged()
+            }
+        }
 
     private val settingsObserver =
         object : ContentObserver(mainHandler) {
@@ -107,7 +149,7 @@ constructor(
         val fallback: Int,
     )
 
-    private inner class CardPiece {
+    private inner class CardPiece(val card: View) : WallpaperManager.LocalWallpaperColorConsumer {
         var shown = false
             private set
         var covered = false
@@ -117,13 +159,65 @@ constructor(
 
         private var look: GlassLook? = null
         private var drawable: BackgroundBlurDrawable? = null
-        private val bounds = Rect()
+        val bounds = Rect()
         private var radius = 0f
         private var scale = 1f
         private var alpha = 255
 
+        val area = RectF()
+        val seenAt = RectF()
+        var drawn = false
+        var backdrop = 0
+        var fresh = false
+        var late = false
+        var lateHidden = false
+            private set
+        private var retried = false
+        private val colorsLate = Runnable {
+            if (fresh || cards[card] !== this) {
+                return@Runnable
+            }
+            if (!retried && !area.isEmpty) {
+                retried = true
+                addArea(this)
+                waitForColors()
+            } else if (!late) {
+                late = true
+                lateHidden = !homeVisible
+                backdrop = 0
+                invalidateCard(card)
+            }
+        }
+
+        init {
+            waitForColors()
+        }
+
         val seen
             get() = shown && alpha > 0
+
+        override fun onColorsChanged(area: RectF, colors: WallpaperColors?) {
+            mainHandler.post { onLocalColors(this, area, colors) }
+        }
+
+        fun waitForColors() {
+            mainHandler.removeCallbacks(colorsLate)
+            mainHandler.postDelayed(colorsLate, COLORS_WAIT_MS)
+        }
+
+        fun stale() {
+            fresh = false
+            if (late) {
+                late = false
+                invalidateCard(card)
+            }
+            rewait()
+        }
+
+        fun rewait() {
+            retried = false
+            waitForColors()
+        }
 
         fun show(card: View, rect: Rect, radius: Float, look: GlassLook?, alpha: Float): Boolean {
             val d = drawable ?: create(card) ?: return false
@@ -198,6 +292,11 @@ constructor(
         fun release() {
             hide()
             drawable = null
+            mainHandler.removeCallbacks(colorsLate)
+            if (!area.isEmpty) {
+                wallpaperManager.removeOnColorsChangedListener(this)
+                area.setEmpty()
+            }
         }
 
         private fun create(card: View): BackgroundBlurDrawable? {
@@ -375,6 +474,9 @@ constructor(
             *GlassSettings.FOLDER_CARD_KEYS,
         )
         readSettings()
+        darkText = Themes.getAttrBoolean(context, R.attr.isWorkspaceDarkText)
+        wallpaperId = wallpaperManager.getWallpaperId(WallpaperManager.FLAG_SYSTEM)
+        wallpaperManager.addOnColorsChangedListener(wallpaperObserver, mainHandler)
         dragLayer.viewTreeObserver.addOnPreDrawListener(cardsPreDraw)
         dragLayer.invalidate()
     }
@@ -382,6 +484,9 @@ constructor(
     override fun onHomeDetached() {
         val dragLayer = dragLayer ?: return
         context.contentResolver.unregisterContentObserver(settingsObserver)
+        wallpaperManager.removeOnColorsChangedListener(wallpaperObserver)
+        mainHandler.removeCallbacks(settleAreas)
+        mainHandler.removeCallbacks(addAreas)
         dragLayer.viewTreeObserver.removeOnPreDrawListener(cardsPreDraw)
         folder.release()
         for (i in 0 until cards.size) {
@@ -392,9 +497,19 @@ constructor(
     }
 
     override fun onHomeVisibilityChanged(visible: Boolean) {
+        homeVisible = visible
         if (visible) {
             // Shows it again where it still is
             redraw()
+            for (i in 0 until cards.size) {
+                val piece = cards.valueAt(i)
+                if (piece.late && !piece.lateHidden) {
+                    piece.rewait()
+                } else if (!piece.fresh) {
+                    piece.stale()
+                }
+            }
+            settleSoon()
         } else {
             folder.hide()
         }
@@ -462,7 +577,7 @@ constructor(
         }
         val style = cardStyle(options, plainColor)
         if (style.glass && dragLayer != null && blurState.value && canvas.isHardwareAccelerated) {
-            val piece = cards.getOrPut(card) { CardPiece() }
+            val piece = cards.getOrPut(card) { CardPiece(card) }
             piece.options = options
             piece.plainColor = plainColor
             piece.covered = covered(card)
@@ -473,11 +588,14 @@ constructor(
                     piece.show(card, cardBounds, radius, style.look, seenAlpha(card))
             ) {
                 piece.draw(canvas)
+                piece.drawn = true
                 if (piece.takeChanged()) {
                     card.postInvalidateOnAnimation()
                 }
                 out.fill = style.glassFill
                 out.glass = true
+                out.seen = seenColor(style, piece.backdrop)
+                out.outline = piece.late
                 return
             }
         }
@@ -648,6 +766,8 @@ constructor(
     }
 
     private fun updateCards() {
+        var moved = false
+        var newAreas = false
         for (i in 0 until cards.size) {
             val card = cards.keyAt(i)
             val piece = cards.valueAt(i)
@@ -666,7 +786,197 @@ constructor(
                     invalidateCard(card)
                 }
             }
+            if (piece.seen && piece.drawn) {
+                piece.drawn = false
+                if (moved(piece.card, piece.bounds, piece.seenAt)) {
+                    if (piece.area.isEmpty) {
+                        newAreas = true
+                    } else {
+                        moved = true
+                    }
+                }
+            }
         }
+        if (newAreas) {
+            mainHandler.removeCallbacks(addAreas)
+            mainHandler.post(addAreas)
+        }
+        val workspace = launcher?.workspace
+        if (workspace == null || cards.isEmpty()) {
+            return
+        }
+        homeBounds.set(0, 0, workspace.width, workspace.height)
+        val homeMoved = moved(workspace, homeBounds, homeAt)
+        if (
+            moved ||
+                homeMoved ||
+                workspace.scrollX != homeScroll ||
+                workspace.childCount != homePages
+        ) {
+            homeScroll = workspace.scrollX
+            homePages = workspace.childCount
+            settleSoon()
+        }
+    }
+
+    private fun moved(view: View, bounds: Rect, at: RectF): Boolean {
+        val layer = dragLayer ?: return false
+        areaPoints[0] = bounds.left.toFloat()
+        areaPoints[1] = bounds.top.toFloat()
+        areaPoints[2] = bounds.right.toFloat()
+        areaPoints[3] = bounds.bottom.toFloat()
+        Utilities.getDescendantCoordRelativeToAncestor(view, layer, areaPoints, false)
+        if (
+            at.left == areaPoints[0] &&
+                at.top == areaPoints[1] &&
+                at.right == areaPoints[2] &&
+                at.bottom == areaPoints[3]
+        ) {
+            return false
+        }
+        at.set(areaPoints[0], areaPoints[1], areaPoints[2], areaPoints[3])
+        return true
+    }
+
+    private fun settleSoon() {
+        mainHandler.removeCallbacks(settleAreas)
+        mainHandler.postDelayed(settleAreas, AREA_SETTLE_MS)
+    }
+
+    private fun wallpaperArea(piece: CardPiece, out: RectF): Boolean {
+        val launcher = launcher ?: return false
+        val layer = dragLayer ?: return false
+        val b = piece.bounds
+        if (layer.width <= 0 || layer.height <= 0 || b.isEmpty) {
+            return false
+        }
+        val workspace = launcher.workspace
+        val pages = workspace.numPagesForWallpaperParallax
+        if (pages < 1) {
+            return false
+        }
+        areaPoints[0] = b.left.toFloat()
+        areaPoints[1] = b.top.toFloat()
+        areaPoints[2] = b.right.toFloat()
+        areaPoints[3] = b.bottom.toFloat()
+        val cell = piece.card.parent?.parent as? CellLayout
+        val offset =
+            if (cell != null && cell.parent === workspace) {
+                val page = workspace.indexOfChild(cell)
+                Utilities.getDescendantCoordRelativeToAncestor(
+                    piece.card,
+                    workspace,
+                    areaPoints,
+                    false,
+                )
+                Utilities.offsetPoints(areaPoints, -workspace.getScrollForPage(page).toFloat(), 0f)
+                Utilities.getDescendantCoordRelativeToAncestor(workspace, layer, areaPoints, false)
+                workspace.getWallpaperOffsetForPage(page)
+            } else {
+                Utilities.getDescendantCoordRelativeToAncestor(piece.card, layer, areaPoints, false)
+                workspace.wallpaperOffsetForCenterPage
+            }
+        val page = if (pages > 1) (offset * (pages - 1)).roundToInt().coerceIn(0, pages - 1) else 0
+        val w = layer.width.toFloat()
+        val h = layer.height.toFloat()
+        out.set(
+            (page + (areaPoints[0] / w).coerceIn(AREA_INSET, 1f - AREA_INSET)) / pages,
+            (areaPoints[1] / h).coerceIn(0f, 1f),
+            (page + (areaPoints[2] / w).coerceIn(AREA_INSET, 1f - AREA_INSET)) / pages,
+            (areaPoints[3] / h).coerceIn(0f, 1f),
+        )
+        return !out.isEmpty
+    }
+
+    private fun near(a: RectF, b: RectF) =
+        abs(a.left - b.left) < AREA_SLOP &&
+            abs(a.top - b.top) < AREA_SLOP &&
+            abs(a.right - b.right) < AREA_SLOP &&
+            abs(a.bottom - b.bottom) < AREA_SLOP
+
+    private fun register(piece: CardPiece, area: RectF) {
+        if (!piece.area.isEmpty) {
+            wallpaperManager.removeOnColorsChangedListener(piece)
+        }
+        piece.area.set(area)
+        piece.stale()
+        addArea(piece)
+    }
+
+    private fun addArea(piece: CardPiece) {
+        wallpaperManager.addOnColorsChangedListener(
+            piece,
+            listOf(RectF(piece.area)),
+            WallpaperManager.FLAG_SYSTEM,
+        )
+    }
+
+    private fun onLocalColors(piece: CardPiece, area: RectF, colors: WallpaperColors?) {
+        if (colors == null || cards[piece.card] !== piece || area != piece.area) {
+            return
+        }
+        val backdrop = meanColor(colors)
+        piece.fresh = true
+        if (backdrop != piece.backdrop) {
+            piece.backdrop = backdrop
+            piece.late = false
+            invalidateCard(piece.card)
+        }
+    }
+
+    private fun onWallpaperChanged() {
+        val id = wallpaperManager.getWallpaperId(WallpaperManager.FLAG_SYSTEM)
+        if (id == wallpaperId) {
+            return
+        }
+        wallpaperId = id
+        for (i in 0 until cards.size) {
+            cards.valueAt(i).stale()
+        }
+        settleSoon()
+    }
+
+    private fun meanColor(colors: WallpaperColors): Int {
+        var r = 0L
+        var g = 0L
+        var b = 0L
+        var n = 0L
+        for ((color, count) in colors.allColors) {
+            r += Color.red(color).toLong() * count
+            g += Color.green(color).toLong() * count
+            b += Color.blue(color).toLong() * count
+            n += count
+        }
+        return if (n > 0) {
+            Color.rgb((r / n).toInt(), (g / n).toInt(), (b / n).toInt())
+        } else {
+            colors.primaryColor.toArgb() or Color.BLACK
+        }
+    }
+
+    private fun seenColor(style: CardStyle, backdrop: Int): Int {
+        var seen =
+            when {
+                backdrop != 0 -> backdrop
+                darkText -> HINT_LIGHT
+                else -> HINT_DARK
+            }
+        style.look?.let { look ->
+            var overLight = 0f
+            if (look.adaptPoint > 0f) {
+                val luma =
+                    (0.2126f * Color.red(seen) + 0.7152f * Color.green(seen) +
+                        0.0722f * Color.blue(seen)) / 255f
+                val t = ((luma - look.adaptPoint + ADAPT_BAND) / (2 * ADAPT_BAND)).coerceIn(0f, 1f)
+                overLight = t * t * (3 - 2 * t)
+            }
+            seen =
+                ColorUtils.compositeColors(
+                    ColorUtils.blendARGB(look.tintOverDark, look.tintOverLight, overLight),
+                    seen,
+                )
+        }
+        return ColorUtils.compositeColors(style.glassFill, seen)
     }
 
     private fun redrawCards() {
@@ -731,6 +1041,13 @@ constructor(
         const val FOLDER_BLUR_RADIUS_DP = 24f
         // How much of a stand-in color makes Android's own tint
         const val ANDROID_TINT_ALPHA = 0x99
+        const val COLORS_WAIT_MS = 2500L
+        const val AREA_SETTLE_MS = 150L
+        const val AREA_SLOP = 0.01f
+        const val AREA_INSET = 0.001f
+        const val ADAPT_BAND = 0.12f
+        const val HINT_LIGHT = 0xFFE0E0E0.toInt()
+        const val HINT_DARK = 0xFF404040.toInt()
         const val CARD_STYLE_BITS =
             FolderInfo.STYLE_GLASS_MASK or FolderInfo.STYLE_OPACITY_MASK or
                 FolderInfo.STYLE_COLOR_MASK

@@ -1218,8 +1218,7 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
         int x = Math.round(mLockCard.centerX());
         int y = Math.round(mLockCard.centerY());
         mLockGlyph.setBounds(x - half, y - half, x + half, y + half);
-        mLockGlyph.setTint(mBackground.getContentColor());
-        mLockGlyph.draw(canvas);
+        mBackground.drawContent(canvas, mLockGlyph, mBackground.getContentColor());
     }
 
     public void onLockChanged() {

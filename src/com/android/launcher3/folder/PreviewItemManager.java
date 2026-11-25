@@ -808,7 +808,10 @@ public class PreviewItemManager {
         if (mIcon.getFolderName() != null) {
             mLabelPaint.setTypeface(mIcon.getFolderName().getTypeface());
         }
-        if (content == Color.WHITE && Color.alpha(bg.getBgColor()) < 255) {
+        int outline = bg.getContentOutline(content);
+        if (outline != 0) {
+            mLabelPaint.setShadowLayer(dpToPx(1.5f), 0, 0, outline);
+        } else if (content == Color.WHITE && Color.alpha(bg.getBgColor()) < 255) {
             mLabelPaint.setShadowLayer(dpToPx(1.5f), 0, 0, 0x66000000);
         } else {
             mLabelPaint.clearShadowLayer();
@@ -858,6 +861,7 @@ public class PreviewItemManager {
         int content = bg.getContentColor();
         mHolderPaint.setColor(ColorUtils.setAlphaComponent(content,
                 content == Color.WHITE ? 0x33 : 0x1F));
+        bg.setContentOutline(mHolderPaint);
         ShapeDelegate shape = ThemeManager.INSTANCE.get(mContext).getIconShape();
         for (int i = stack.getItems().size(); i < slots.size(); i++) {
             RectF slot = slots.get(i);
@@ -877,17 +881,17 @@ public class PreviewItemManager {
         int content = bg.getContentColor();
         mHolderPaint.setColor(ColorUtils.setAlphaComponent(content,
                 Math.round(0x1F * mCenterButtonAlpha)));
+        bg.setContentOutline(mHolderPaint);
         canvas.drawCircle(centerX, centerY, button / 2f, mHolderPaint);
         if (mCenterButtonIcon == null) {
             mCenterButtonIcon = mContext.getDrawable(R.drawable.ic_big_folder_open).mutate();
         }
         int size = Math.round(button / 2f);
         mCenterButtonIcon.setBounds(0, 0, size, size);
-        mCenterButtonIcon.setTint(ColorUtils.setAlphaComponent(content,
-                Math.round(0xCC * mCenterButtonAlpha)));
         canvas.save();
         canvas.translate(centerX - size / 2f, centerY - size / 2f);
-        mCenterButtonIcon.draw(canvas);
+        bg.drawContent(canvas, mCenterButtonIcon, ColorUtils.setAlphaComponent(content,
+                Math.round(0xCC * mCenterButtonAlpha)));
         canvas.restore();
     }
 
