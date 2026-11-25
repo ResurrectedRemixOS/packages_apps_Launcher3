@@ -32,6 +32,8 @@ import com.android.launcher3.LauncherSettings.Favorites.CONTAINER_DESKTOP
 import com.android.launcher3.LauncherState
 import com.android.launcher3.R
 import com.android.launcher3.model.data.FolderInfo
+import com.android.launcher3.popup.PopupData
+import com.android.launcher3.popup.PopupDataSource
 import com.android.launcher3.util.Themes
 import com.android.launcher3.views.AbstractSlideInView
 import kotlin.math.min
@@ -64,6 +66,7 @@ class FolderStyleSheet(context: Context, attrs: AttributeSet?) :
     private lateinit var title: TextView
     private lateinit var scroll: ScrollView
     private lateinit var swatches: LinearLayout
+    private lateinit var imageReset: View
     private lateinit var glass: RadioGroup
     private lateinit var opacity: SeekBar
     private lateinit var corners: SeekBar
@@ -100,6 +103,7 @@ class FolderStyleSheet(context: Context, attrs: AttributeSet?) :
         title = findViewById(R.id.folder_style_title)
         scroll = findViewById(R.id.folder_style_scroll)
         swatches = findViewById(R.id.folder_style_swatches)
+        imageReset = findViewById(R.id.folder_style_image_reset)
         glass = findViewById(R.id.folder_style_glass)
         opacity = findViewById(R.id.folder_style_opacity)
         corners = findViewById(R.id.folder_style_corners)
@@ -116,6 +120,10 @@ class FolderStyleSheet(context: Context, attrs: AttributeSet?) :
 
         findViewById<View>(R.id.folder_style_reset).setOnClickListener { reset() }
         buildSwatches()
+        findViewById<View>(R.id.folder_style_image_choose).setOnClickListener {
+            thumbnail(PopupDataSource.setFolderThumbnailPopupData)
+        }
+        imageReset.setOnClickListener { thumbnail(PopupDataSource.resetFolderThumbnailPopupData) }
         glass.setOnCheckedChangeListener { _, id ->
             val mode = glassIds.indexOf(id)
             if (mode >= 0) setField(FolderInfo.STYLE_GLASS_MASK, FolderInfo.STYLE_GLASS_SHIFT, mode)
@@ -207,6 +215,8 @@ class FolderStyleSheet(context: Context, attrs: AttributeSet?) :
         val o = info.options
         binding = true
         selectSwatch(FolderStyle.colorIndex(o))
+        imageReset.visibility =
+            if (info.hasOption(FolderInfo.FLAG_CUSTOM_THUMBNAIL)) View.VISIBLE else View.GONE
         glass.check(glassIds[FolderStyle.glass(o)])
         val own = FolderStyle.opacity(o)
         opacity.progress =
@@ -272,6 +282,11 @@ class FolderStyleSheet(context: Context, attrs: AttributeSet?) :
         FolderStyle.reset(icon.mInfo, mActivityContext.modelWriter)
         icon.onStyleChanged()
         bind()
+    }
+
+    private fun thumbnail(data: PopupData) {
+        val icon = icon ?: return
+        if (mIsOpen) data.popupAction(mActivityContext, icon.mInfo, icon)
     }
 
     private fun setField(mask: Int, shift: Int, value: Int) {

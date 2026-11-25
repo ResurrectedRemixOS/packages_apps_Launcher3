@@ -246,7 +246,7 @@ object FolderSystemShortcuts : PopupDataMapper {
             if (itemInfo.container == CONTAINER_DESKTOP && !sealed) {
                 add(PopupDataSource.ungroupFolderPopupData)
             }
-            if (!sealed) {
+            if (itemInfo.container != CONTAINER_DESKTOP && !sealed) {
                 add(PopupDataSource.setFolderThumbnailPopupData)
                 if (
                     itemInfo is FolderInfo && itemInfo.hasOption(FolderInfo.FLAG_CUSTOM_THUMBNAIL)
