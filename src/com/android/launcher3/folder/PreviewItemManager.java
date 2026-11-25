@@ -279,11 +279,13 @@ public class PreviewItemManager {
                             && usesWorkspacePreview;
 
             Rect previousBackgroundBounds = null;
+            float previousCornerRadius = -1;
             FolderPreviewLayout.Snapshot previousSnapshot = null;
 
             if (animateResize) {
                 previousBackgroundBounds = new Rect();
                 mIcon.mBackground.getBounds(previousBackgroundBounds);
+                previousCornerRadius = mIcon.mBackground.getUnscaledCornerRadius();
                 previousSnapshot = calculateWorkspacePreviewSnapshot(
                         mIcon.mInfo.getContents(), mPrevSpec,
                         clampPage(mPreviewPage, mPrevSpec));
@@ -337,6 +339,7 @@ public class PreviewItemManager {
                 animateWorkspacePreviewResize(previousSnapshot, newSnapshot, spring);
                 mIcon.mBackground.animateBoundsFrom(
                         previousBackgroundBounds,
+                        previousCornerRadius,
                         spring != null ? spring.duration : DROP_IN_ANIMATION_DURATION,
                         spring != null ? spring.interpolator : null);
             } else {

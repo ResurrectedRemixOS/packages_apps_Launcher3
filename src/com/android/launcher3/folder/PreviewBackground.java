@@ -98,6 +98,9 @@ public class PreviewBackground extends DelegatedCellDrawing {
     private float mSmoothWidth = -1;
     private float mSmoothHeight;
     private float mSmoothRadius;
+    private final RectF mMorphBounds = new RectF();
+    private float mMorphRadius = -1;
+    private float mMorphFraction;
 
     private final Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
@@ -336,16 +339,22 @@ public class PreviewBackground extends DelegatedCellDrawing {
     }
 
     void animateBoundsFrom(Rect startBounds, long duration) {
-        animateBoundsFrom(startBounds, duration, null);
+        animateBoundsFrom(startBounds, -1, duration, null);
     }
 
-    void animateBoundsFrom(Rect startBounds, long duration, TimeInterpolator interpolator) {
+    void animateBoundsFrom(Rect startBounds, float startRadius, long duration,
+            TimeInterpolator interpolator) {
         if (mBoundsAnimator != null) {
             mBoundsAnimator.cancel();
         }
 
         Rect endBounds = new Rect(mBackgroundBounds);
-        if (startBounds.equals(endBounds)) return;
+        ShapeDelegate shape = getShape();
+        mMorphBounds.set(startBounds);
+        mMorphRadius = startRadius >= 0
+                && (mIsBigCard || shape instanceof ShapeDelegate.RoundedSquare)
+                && startRadius != getShapeRadius(shape, mMorphBounds, 1f) ? startRadius : -1;
+        if (startBounds.equals(endBounds) && mMorphRadius < 0) return;
 
         ValueAnimator animator = ValueAnimator.ofObject(
                 new RectEvaluator(new Rect()),
@@ -353,10 +362,12 @@ public class PreviewBackground extends DelegatedCellDrawing {
                 endBounds);
         mBoundsAnimator = animator;
         mBackgroundBounds.set(startBounds);
+        mMorphFraction = 0;
 
         animator.addUpdateListener(animation -> {
             mBackgroundBounds.set(
                     (Rect) animation.getAnimatedValue());
+            mMorphFraction = animation.getAnimatedFraction();
             notifyBoundsChanged();
             invalidate();
         });
@@ -365,6 +376,7 @@ public class PreviewBackground extends DelegatedCellDrawing {
             public void onAnimationEnd(Animator animation) {
                 if (mBoundsAnimator == animation) {
                     mBoundsAnimator = null;
+                    mMorphRadius = -1;
                 }
                 notifyBoundsChanged();
             }
@@ -516,7 +528,19 @@ public class PreviewBackground extends DelegatedCellDrawing {
         return ThemeManager.INSTANCE.get(mContext).getFolderShape();
     }
 
-    private float getCornerRadius(
+    private float getCornerRadius(ShapeDelegate shape, RectF bounds, float scale) {
+        if (mMorphRadius < 0) {
+            return getShapeRadius(shape, bounds, scale);
+        }
+        mMorphBounds.set(0, 0, mTargetBackgroundBounds.width() * scale,
+                mTargetBackgroundBounds.height() * scale);
+        float from = mMorphRadius * scale;
+        float to = getShapeRadius(shape, mMorphBounds, scale);
+        return Math.min(from + (to - from) * mMorphFraction,
+                Math.min(bounds.width(), bounds.height()) / 2f);
+    }
+
+    private float getShapeRadius(
             ShapeDelegate shape,
             RectF bounds,
             float scale) {
@@ -577,7 +601,7 @@ public class PreviewBackground extends DelegatedCellDrawing {
 
     private boolean usesSmoothCorners(RectF bounds) {
         return mIsBigCard && mShape == FolderPreviewLayout.CardShape.ROUND_RECT && !mGlassDrawn
-                && bounds.width() > 0 && bounds.height() > 0;
+                && mMorphRadius < 0 && bounds.width() > 0 && bounds.height() > 0;
     }
 
     private Path getSmoothPath(RectF bounds, float radius) {
@@ -615,6 +639,12 @@ public class PreviewBackground extends DelegatedCellDrawing {
                 getShape(),
                 getBoundsAtScale(mScale),
                 mScale);
+    }
+
+    float getUnscaledCornerRadius() {
+        ShapeDelegate shape = getShape();
+        return mIsBigCard || shape instanceof ShapeDelegate.RoundedSquare
+                ? getCornerRadius(shape, getBoundsAtScale(1f), 1f) : -1;
     }
 
     public void drawShadow(Canvas canvas) {
