@@ -96,6 +96,8 @@
     <string name="big_folder_style_color_blue">Blue</string>
     <string name="big_folder_style_color_green">Green</string>
     <string name="big_folder_style_color_pink">Pink</string>
+    <string name="big_folder_style_image">Image</string>
+    <string name="big_folder_style_image_choose">Choose image</string>
     <string name="big_folder_style_glass">Glass</string>
     <string name="big_folder_style_glass_follow">Follow Liquid Glass</string>
     <string name="big_folder_style_glass_on">Glass</string>
