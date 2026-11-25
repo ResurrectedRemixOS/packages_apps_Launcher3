@@ -37,11 +37,13 @@ import com.android.launcher3.LauncherSettings.Favorites.ITEM_TYPE_APPWIDGET
 import com.android.launcher3.LauncherSettings.Favorites.ITEM_TYPE_APP_GROUP
 import com.android.launcher3.LauncherSettings.Favorites.ITEM_TYPE_DEEP_SHORTCUT
 import com.android.launcher3.LauncherSettings.Favorites.ITEM_TYPE_FOLDER
+import com.android.launcher3.LauncherSettings.Favorites.OPTIONS
 import com.android.launcher3.LauncherSettings.Favorites.SCREEN
 import com.android.launcher3.LauncherSettings.Favorites.SPANX
 import com.android.launcher3.LauncherSettings.Favorites.SPANY
 import com.android.launcher3.LauncherSettings.Favorites._ID
 import com.android.launcher3.model.data.AppPairInfo
+import com.android.launcher3.model.data.FolderInfo
 import com.android.launcher3.util.IntArray
 import com.android.launcher3.widget.WidgetManagerHelper
 import kotlin.math.max
@@ -54,7 +56,7 @@ class DbReader(val mDb: SQLiteDatabase, val mTableName: String, val mContext: Co
 
     fun loadHotseatEntries(): List<DbEntry> {
         val hotseatEntries: MutableList<DbEntry> = ArrayList()
-        val columnsToRead = arrayOf(_ID, ITEM_TYPE, INTENT, SCREEN)
+        val columnsToRead = arrayOf(_ID, ITEM_TYPE, INTENT, SCREEN, OPTIONS)
         val c =
             ModelCursorWrapper(
                 queryWorkspace(columnsToRead, (CONTAINER + " = " + CONTAINER_HOTSEAT)),
@@ -82,7 +84,7 @@ class DbReader(val mDb: SQLiteDatabase, val mTableName: String, val mContext: Co
                         val total = getFolderItemsCount(entry)
                         // If the folder contains fewer than 2 items, it is likely that the
                         // folder was created by mistake and should be removed.
-                        if (total < 2) {
+                        if (total < minFolderItems(c)) {
                             throw Exception("Folder contains fewer than 2 items")
                         }
                     }
@@ -127,6 +129,7 @@ class DbReader(val mDb: SQLiteDatabase, val mTableName: String, val mContext: Co
                 INTENT,
                 APPWIDGET_PROVIDER,
                 APPWIDGET_ID,
+                OPTIONS,
             )
         val c =
             ModelCursorWrapper(
@@ -179,7 +182,9 @@ class DbReader(val mDb: SQLiteDatabase, val mTableName: String, val mContext: Co
 
                     ITEM_TYPE_FOLDER -> {
                         // Ensure that the folder has at least 2 items.
-                        check(getFolderItemsCount(entry) > 1) { "Folder has too few items" }
+                        check(getFolderItemsCount(entry) >= minFolderItems(c)) {
+                            "Folder has too few items"
+                        }
                         // Workspace folders can be resized, so they cannot shrink below their
                         // current span during grid migration.
                         entry.minSpanX = entry.spanX
@@ -237,6 +242,9 @@ class DbReader(val mDb: SQLiteDatabase, val mTableName: String, val mContext: Co
         c.close()
         return total
     }
+
+    private fun minFolderItems(c: ModelCursorWrapper) =
+        if ((c.options and FolderInfo.FLAG_LOCKED) != 0) 1 else 2
 
     private fun queryWorkspace(columns: Array<String>, where: String): Cursor =
         mDb.query(mTableName, columns, where, null, null, null, null)
