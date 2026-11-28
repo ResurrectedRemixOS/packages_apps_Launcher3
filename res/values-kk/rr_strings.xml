@@ -11,6 +11,7 @@
         <item>Stack</item>
         <item>iOS</item>
         <item>OxygenOS</item>
+        <item>OriginOS</item>
     </string-array>
     <string name="neon_icons_title">Неон белгішелері</string>
     <string name="neon_icons_summary">Әр қолданбаның белгішесі акцент түсімен, жарқыраған сақина ішінде көрсетіледі. Тақырыптық белгішелерді қосады.</string>

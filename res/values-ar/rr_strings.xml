@@ -12,6 +12,7 @@
         <item>Stack</item>
         <item>iOS</item>
         <item>OxygenOS</item>
+        <item>OriginOS</item>
     </string-array>
     <string name="neon_icons_title">أيقونات النيون</string>
     <string name="neon_icons_summary">رمز كل تطبيق بلون التمييز لديك، داخل حلقة متوهجة. يفعّل الأيقونات المتناسقة مع المظهر.</string>

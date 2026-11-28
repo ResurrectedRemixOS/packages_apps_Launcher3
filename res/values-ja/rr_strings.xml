@@ -13,6 +13,7 @@
         <item>Stack</item>
         <item>iOS</item>
         <item>OxygenOS</item>
+        <item>OriginOS</item>
     </string-array>
     <string name="neon_icons_title">ネオンアイコン</string>
     <string name="neon_icons_summary">各アプリのグリフをアクセントカラーで表示し、光るリングで囲みます。テーマ別アイコンを有効にします。</string>

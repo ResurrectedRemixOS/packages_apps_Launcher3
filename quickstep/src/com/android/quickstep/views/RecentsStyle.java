@@ -15,14 +15,17 @@
  */
 package com.android.quickstep.views;
 
+import com.android.launcher3.Utilities;
+
 final class RecentsStyle {
     float scale = 1f;
     float translation;
     float elevation;
     float dim;
+    private final int mPileOverhang = Utilities.dpToPx(10f);
 
-    void update(String style, float distance, float taskSize, float pageSpacing,
-            float progress, boolean recentsRtl) {
+    void update(String style, float distance, float taskSize, float viewSize,
+            float pageSpacing, float progress, boolean recentsRtl) {
         scale = 1f;
         translation = 0f;
         elevation = 0f;
@@ -58,6 +61,18 @@ final class RecentsStyle {
             translation = absDist - visualDistance;
             elevation = -(absDist / taskSize) * 12f;
             targetScale *= Math.max(0.85f, 1f - absDist / (taskSize * 3f) * 0.1f);
+        } else if ("origin".equals(style)) {
+            float frontScale = Math.min(1f, 0.683f * viewSize / taskSize);
+            targetScale = frontScale;
+            if (dist < 0f) {
+                float depth = absDist / Math.max(1f, taskSize + pageSpacing);
+                targetScale *= (float) Math.pow(0.984f, depth);
+                float peek = ((viewSize - frontScale * taskSize) / 2f + mPileOverhang)
+                        * (1f - (float) Math.pow(3f, -depth));
+                translation = absDist - peek - (frontScale - targetScale) * taskSize / 2f;
+                elevation = -depth * 3f;
+                dim = Math.min(0.2f, depth * 0.1f);
+            }
         }
 
         scale = 1f + (targetScale - 1f) * progress;

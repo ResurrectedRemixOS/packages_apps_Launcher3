@@ -284,8 +284,8 @@ public class SettingsRecents extends CollapsingToolbarBaseActivity
         private static final String RECENTS_STYLE = "recents_style";
         /** Old wheel switch. Honored only when recents_style was never written. */
         private static final String LEGACY_SLIM_RECENTS = "slim_recents_enabled";
-        /** Card layouts of Overview, entries 3 to 5 of the list. RecentsView reads these. */
-        private static final String[] CARD_STYLES = {"staple", "ios", "oxygen"};
+        /** Card layouts of Overview, entries 3 to 6 of the list. RecentsView reads these. */
+        private static final String[] CARD_STYLES = {"staple", "ios", "oxygen", "origin"};
         private static final int CARD_STYLE_FIRST = 3;
 
         private static int readRecentsStyle(ContentResolver resolver) {

@@ -11,6 +11,7 @@
         <item>Stack</item>
         <item>iOS</item>
         <item>OxygenOS</item>
+        <item>OriginOS</item>
     </string-array>
     <string name="neon_icons_title">Neonske ikone</string>
     <string name="neon_icons_summary">Simbol vsake aplikacije v vaši barvi poudarka znotraj sijočega obroča. Vklopi tematske ikone.</string>

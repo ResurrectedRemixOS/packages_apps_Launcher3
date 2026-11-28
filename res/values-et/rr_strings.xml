@@ -11,6 +11,7 @@
         <item>Stack</item>
         <item>iOS</item>
         <item>OxygenOS</item>
+        <item>OriginOS</item>
     </string-array>
     <string name="neon_icons_title">Neoonikoonid</string>
     <string name="neon_icons_summary">Iga rakenduse sümbol sinu aktsentvärvis helendava ringi sees. Lülitab sisse teemakohased ikoonid.</string>

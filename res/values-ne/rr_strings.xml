@@ -10,6 +10,7 @@
         <item>Stack</item>
         <item>iOS</item>
         <item>OxygenOS</item>
+        <item>OriginOS</item>
     </string-array>
     <string name="glance_content_description">एक नजरमा</string>
     <string name="neon_icons_title">नियन अइकनहरू</string>

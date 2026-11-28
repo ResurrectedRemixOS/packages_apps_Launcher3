@@ -11,6 +11,7 @@
         <item>Stack</item>
         <item>iOS</item>
         <item>OxygenOS</item>
+        <item>OriginOS</item>
     </string-array>
     <string name="neon_icons_title">नियॉन आइकन</string>
     <string name="neon_icons_summary">हर ऐप का ग्लिफ़ आपके एक्सेंट रंग में, चमकती रिंग के अंदर। थीम वाले आइकन चालू करता है।</string>

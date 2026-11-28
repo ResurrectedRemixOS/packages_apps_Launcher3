@@ -13,6 +13,7 @@
         <item>Stack</item>
         <item>iOS</item>
         <item>OxygenOS</item>
+        <item>OriginOS</item>
     </string-array>
     <string name="neon_icons_title">Neonikoner</string>
     <string name="neon_icons_summary">Varje apps symbol i din accentfärg, inom en glödande ring. Aktiverar temanpassade ikoner.</string>

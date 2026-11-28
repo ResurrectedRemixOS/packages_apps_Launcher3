@@ -11,6 +11,7 @@
         <item>Stack</item>
         <item>iOS</item>
         <item>OxygenOS</item>
+        <item>OriginOS</item>
     </string-array>
     <string name="neon_icons_title">ኒዮን አዶዎች</string>
     <string name="neon_icons_summary">የእያንዳንዱ መተግበሪያ ምስል በአነጣጠርህ ቀለም፣ በሚያንጸባርቅ ቀለበት ውስጥ ይታያል። ገጽታ ያላቸውን አዶዎች ያበራል።</string>
