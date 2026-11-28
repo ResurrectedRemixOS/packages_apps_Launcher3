@@ -13,6 +13,7 @@
         <item>Stack</item>
         <item>iOS</item>
         <item>OxygenOS</item>
+        <item>OriginOS</item>
     </string-array>
     <string name="neon_icons_title">Biểu tượng neon</string>
     <string name="neon_icons_summary">Biểu tượng mỗi ứng dụng có màu nhấn của bạn, nằm trong một vòng sáng phát quang. Bật biểu tượng theo giao diện.</string>

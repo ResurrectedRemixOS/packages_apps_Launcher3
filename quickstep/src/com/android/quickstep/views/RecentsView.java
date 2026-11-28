@@ -3973,7 +3973,8 @@ public abstract class RecentsView<
 
     public boolean isStackRecentsStyleActive() {
         return isCustomRecentsStyleActive() && (mRecentsStyle.equals("staple")
-                || mRecentsStyle.equals("ios") || mRecentsStyle.equals("oxygen"));
+                || mRecentsStyle.equals("ios") || mRecentsStyle.equals("oxygen")
+                || mRecentsStyle.equals("origin"));
     }
 
     private void updatePageOffsets() {
@@ -5904,7 +5905,8 @@ public abstract class RecentsView<
                         + taskView.getPrimaryDismissTranslationProperty().get(taskView)
                 : 0f;
         mTaskStyle.update(mRecentsStyle, distance, orientation.getPrimarySize(taskView),
-                mPageSpacing, hasScroll ? progress : 0f, mIsRtl);
+                orientation.getMeasuredSize(this), mPageSpacing,
+                hasScroll ? progress : 0f, mIsRtl);
         taskView.setRecentsScale(mTaskStyle.scale);
         taskView.setRecentsTranslation(mTaskStyle.translation);
         taskView.setTranslationZ(mTaskStyle.elevation);

@@ -11,6 +11,7 @@
         <item>Stack</item>
         <item>iOS</item>
         <item>OxygenOS</item>
+        <item>OriginOS</item>
     </string-array>
     <string name="neon_icons_title">Неонови икони</string>
     <string name="neon_icons_summary">Иконата на всяко приложение в цвета на акцента ви, в светещ пръстен. Включва тематични икони.</string>

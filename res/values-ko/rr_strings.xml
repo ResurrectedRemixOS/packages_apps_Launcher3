@@ -13,6 +13,7 @@
         <item>Stack</item>
         <item>iOS</item>
         <item>OxygenOS</item>
+        <item>OriginOS</item>
     </string-array>
     <string name="neon_icons_title">네온 아이콘</string>
     <string name="neon_icons_summary">각 앱의 아이콘 글리프를 강조 색상으로 표시하고 빛나는 원 안에 넣습니다. 테마 아이콘을 켭니다.</string>

@@ -11,6 +11,7 @@
         <item>Stack</item>
         <item>iOS</item>
         <item>OxygenOS</item>
+        <item>OriginOS</item>
     </string-array>
     <string name="neon_icons_title">Neónové ikony</string>
     <string name="neon_icons_summary">Ikona každej aplikácie vo vašej farbe zvýraznenia v žiarivom kruhu. Zapína motívové ikony.</string>

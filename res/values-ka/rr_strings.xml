@@ -11,6 +11,7 @@
         <item>Stack</item>
         <item>iOS</item>
         <item>OxygenOS</item>
+        <item>OriginOS</item>
     </string-array>
     <string name="neon_icons_title">ნეონის ხატულები</string>
     <string name="neon_icons_summary">თითოეული აპის ხატულა თქვენი აქცენტის ფერით, მბზინავ წრეში. ჩართავს თემურ ხატულებს.</string>

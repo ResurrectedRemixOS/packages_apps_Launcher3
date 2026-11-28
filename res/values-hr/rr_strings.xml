@@ -11,6 +11,7 @@
         <item>Stack</item>
         <item>iOS</item>
         <item>OxygenOS</item>
+        <item>OriginOS</item>
     </string-array>
     <string name="neon_icons_title">Neonske ikone</string>
     <string name="neon_icons_summary">Glif svake aplikacije u vašoj naglašenoj boji, unutar sjajnog prstena. Uključuje tematske ikone.</string>

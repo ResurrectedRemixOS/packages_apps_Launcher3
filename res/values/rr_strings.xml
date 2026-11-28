@@ -19,6 +19,7 @@
         <item>Stack</item>
         <item>iOS</item>
         <item>OxygenOS</item>
+        <item>OriginOS</item>
     </string-array>
     <string-array name="recents_style_values" translatable="false">
         <item>0</item>
@@ -27,6 +28,7 @@
         <item>3</item>
         <item>4</item>
         <item>5</item>
+        <item>6</item>
     </string-array>
 
     <!-- At a glance styles -->

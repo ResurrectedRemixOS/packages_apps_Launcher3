@@ -18,6 +18,7 @@
         <item>Stack</item>
         <item>iOS</item>
         <item>OxygenOS</item>
+        <item>OriginOS</item>
     </string-array>
     <string name="neon_icons_title">Icônes néon</string>
     <string name="neon_icons_summary">Le symbole de chaque application dans votre couleur d\'accentuation, dans un anneau lumineux. Active les icônes thématisées.</string>
