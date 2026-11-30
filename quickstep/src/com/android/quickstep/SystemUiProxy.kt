@@ -426,6 +426,11 @@ constructor(
     fun showCustomRecents() =
         executeWithErrorLog({ "Failed call showCustomRecents" }) { systemUiProxy?.showCustomRecents() }
 
+    fun openWorkbench(taskId: Int) =
+        executeWithErrorLog({ "Failed call openWorkbench" }) {
+            systemUiProxy?.openWorkbench(taskId)
+        }
+
     @MainThread
     fun onStatusBarTouchEvent(event: MotionEvent) {
         Preconditions.assertUIThread()

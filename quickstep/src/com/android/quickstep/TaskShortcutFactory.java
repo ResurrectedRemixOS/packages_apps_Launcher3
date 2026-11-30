@@ -477,6 +477,50 @@ public interface TaskShortcutFactory {
         }
     };
 
+    TaskShortcutFactory WORKBENCH = new TaskShortcutFactory() {
+        @Override
+        public List<SystemShortcut> getShortcuts(RecentsViewContainer container,
+                TaskContainer taskContainer) {
+            Context context = container.asContext();
+            if (!SystemUiProxy.INSTANCE.get(context).isActive()
+                    || Settings.System.getInt(
+                            context.getContentResolver(), RrSettings.WORKBENCH, 0) != 1) {
+                return null;
+            }
+            return Collections.singletonList(
+                    new WorkbenchSystemShortcut(container, taskContainer));
+        }
+    };
+
+    class WorkbenchSystemShortcut extends SystemShortcut<RecentsViewContainer> {
+        private final TaskContainer mTaskContainer;
+
+        public WorkbenchSystemShortcut(
+                RecentsViewContainer container, TaskContainer taskContainer) {
+            super(R.drawable.ic_caption_desktop_button_foreground,
+                    R.string.recent_task_option_workbench, container,
+                    taskContainer.getItemInfo(), taskContainer.getTaskView());
+            mTaskContainer = taskContainer;
+        }
+
+        @Override
+        public void onClick(View view) {
+            dismissTaskMenuView();
+            if (Settings.System.getInt(
+                    mTarget.asContext().getContentResolver(), RrSettings.WORKBENCH, 0) != 1) {
+                return;
+            }
+            RecentsView recentsView = mTarget.getOverviewPanel();
+            recentsView.switchToScreenshot(() -> recentsView.finishRecentsAnimation(
+                    true /* toHome */, false /* shouldPip */, () -> {
+                        mTarget.returnToHomescreenAfterFreeformShortcut();
+                        recentsView.getHandler().post(() ->
+                                SystemUiProxy.INSTANCE.get(mTarget.asContext()).openWorkbench(
+                                        mTaskContainer.getTask().key.id));
+                    }));
+        }
+    }
+
     TaskShortcutFactory PIN = new TaskShortcutFactory() {
         @Override
         public List<SystemShortcut> getShortcuts(RecentsViewContainer container,
