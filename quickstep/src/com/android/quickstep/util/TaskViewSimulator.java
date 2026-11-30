@@ -137,13 +137,6 @@ public class TaskViewSimulator implements TransformParams.BuilderProxy {
     @Nullable
     private Matrix mTaskRectTransformInverse = null;
 
-    @Nullable
-    private RectF mOriginScreenRect;
-    private float mOriginVisualCornerRadius;
-    private float mOriginLocalCornerRadius;
-    private boolean mOriginRectApplied;
-    private final RectF mOriginCrop = new RectF();
-
     public TaskViewSimulator(Context context, BaseContainerInterface sizeStrategy,
             boolean isDesktop, int desktopTaskIndex) {
         mContext = context;
@@ -529,8 +522,6 @@ public class TaskViewSimulator implements TransformParams.BuilderProxy {
             mTempRectF.roundOut(mTmpCropRect);
         }
 
-        applyOriginRect();
-
         if (params.getTargetSet() != null) {
             params.setProgress(1f - fullScreenProgress);
             params.applySurfaceParams(surfaceTransaction == null
@@ -596,48 +587,7 @@ public class TaskViewSimulator implements TransformParams.BuilderProxy {
      * Returns the corner radius that should be applied to the target so that it matches the
      * TaskView
      */
-    public void setOriginScreenRect(@Nullable RectF rect, float visualCornerRadius) {
-        if (rect == null || rect.isEmpty()) {
-            mOriginScreenRect = null;
-            mOriginVisualCornerRadius = 0f;
-            mOriginLocalCornerRadius = 0f;
-            mOriginRectApplied = false;
-            return;
-        }
-        if (mOriginScreenRect == null) {
-            mOriginScreenRect = new RectF();
-        }
-        mOriginScreenRect.set(rect);
-        mOriginVisualCornerRadius = visualCornerRadius;
-    }
-
-    private void applyOriginRect() {
-        if (mOriginScreenRect == null || mTmpCropRect.isEmpty() || mDp == null) {
-            mOriginRectApplied = false;
-            return;
-        }
-        mOriginCrop.set(mTmpCropRect);
-        mTempRectF.set(mOriginScreenRect);
-        mMatrixTmp.reset();
-        applyWindowToHomeRotation(mMatrixTmp);
-        mMatrixTmp.mapRect(mTempRectF);
-        if (!(mTempRectF.width() > 0f) || !(mTempRectF.height() > 0f)) {
-            mOriginRectApplied = false;
-            return;
-        }
-        mMatrix.setRectToRect(mOriginCrop, mTempRectF, Matrix.ScaleToFit.FILL);
-        float scale = mMatrix.mapRadius(1f);
-        if (scale < 0.01f) {
-            scale = 0.01f;
-        }
-        mOriginLocalCornerRadius = mOriginVisualCornerRadius / scale;
-        mOriginRectApplied = true;
-    }
-
     public float getCurrentCornerRadius() {
-        if (mOriginRectApplied) {
-            return mOriginLocalCornerRadius;
-        }
         float visibleRadius = mCurrentFullscreenParams.getCurrentCornerRadius();
         mTempPoint[0] = visibleRadius;
         mTempPoint[1] = 0;
