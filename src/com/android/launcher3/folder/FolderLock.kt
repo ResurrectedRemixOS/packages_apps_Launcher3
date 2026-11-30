@@ -16,6 +16,7 @@ import com.android.launcher3.Launcher
 import com.android.launcher3.R
 import com.android.launcher3.model.data.FolderInfo
 import com.android.launcher3.model.data.ItemInfo
+import java.lang.ref.WeakReference
 import java.util.Collections
 import java.util.WeakHashMap
 
@@ -23,6 +24,7 @@ object FolderLock {
 
     private val unlocked: MutableSet<FolderInfo> = Collections.newSetFromMap(WeakHashMap())
     private var prompt: CancellationSignal? = null
+    private var promptOwner: WeakReference<Launcher>? = null
 
     @JvmStatic
     fun isLocked(info: ItemInfo?) = info is FolderInfo && info.hasOption(FolderInfo.FLAG_LOCKED)
@@ -91,6 +93,7 @@ object FolderLock {
         if (prompt != null) return
         val signal = CancellationSignal()
         prompt = signal
+        promptOwner = WeakReference(launcher)
         val name =
             if (TextUtils.isEmpty(title)) launcher.getString(R.string.unnamed_folder) else title
         BiometricPrompt.Builder(launcher)
@@ -104,13 +107,12 @@ object FolderLock {
                     override fun onAuthenticationSucceeded(
                         result: BiometricPrompt.AuthenticationResult?
                     ) {
-                        if (prompt !== signal) return
-                        prompt = null
+                        if (!finish(signal)) return
                         onSuccess.run()
                     }
 
                     override fun onAuthenticationError(errorCode: Int, errString: CharSequence?) {
-                        if (prompt === signal) prompt = null
+                        if (!finish(signal)) return
                         onCancel?.run()
                         if (
                             errorCode != BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED &&
@@ -127,10 +129,24 @@ object FolderLock {
     private fun isSecure(launcher: Launcher) =
         launcher.getSystemService(KeyguardManager::class.java)?.isDeviceSecure == true
 
+    private fun finish(signal: CancellationSignal): Boolean {
+        if (prompt !== signal) return false
+        prompt = null
+        promptOwner = null
+        return true
+    }
+
+    private fun cancel(launcher: Launcher) {
+        if (promptOwner?.get() !== launcher) return
+        val signal = prompt ?: return
+        prompt = null
+        promptOwner = null
+        signal.cancel()
+    }
+
     @JvmStatic
     fun onScreenOff(launcher: Launcher) {
-        prompt?.cancel()
-        prompt = null
+        cancel(launcher)
         if (unlocked.isEmpty()) return
         unlocked.clear()
         Folder.getOpen(launcher)?.let { if (isLocked(it.mInfo)) it.close(false) }
@@ -139,4 +155,7 @@ object FolderLock {
             false
         }
     }
+
+    @JvmStatic
+    fun onLauncherDestroyed(launcher: Launcher) = cancel(launcher)
 }
