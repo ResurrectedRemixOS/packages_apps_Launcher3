@@ -1658,6 +1658,7 @@ public class Launcher extends StatefulActivity<LauncherState>
 
     @Override
     public void onDestroy() {
+        FolderLock.onLauncherDestroyed(this);
         super.onDestroy();
         ACTIVITY_TRACKER.onContextDestroyed(this);
 
