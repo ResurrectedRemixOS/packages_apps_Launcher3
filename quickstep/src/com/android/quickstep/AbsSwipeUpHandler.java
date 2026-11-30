@@ -84,6 +84,7 @@ import android.graphics.PointF;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.os.IBinder;
+import android.os.SystemClock;
 import android.util.Log;
 import android.util.Pair;
 import android.util.TimeUtils;
@@ -112,6 +113,7 @@ import androidx.annotation.UiThread;
 import androidx.annotation.VisibleForTesting;
 
 import com.android.internal.jank.Cuj;
+import com.android.internal.rr.RemixMotion;
 import com.android.launcher3.AbstractFloatingView;
 import com.android.launcher3.DeviceProfile;
 import com.android.launcher3.Flags;
@@ -386,6 +388,9 @@ public abstract class AbsSwipeUpHandler<
     private final boolean mIsTaskbarAllAppsOpen;
     private final boolean mIsTransientTaskbar;
     private final boolean mCustomRecents;
+    @Nullable
+    private final OriginHomeGesture mOriginHomeGesture;
+    private final RectF mOriginReleaseRect = new RectF();
 
     // May be set to false when mIsTransientTaskbar is true.
     private boolean mCanSlowSwipeGoHome = true;
@@ -466,6 +471,18 @@ public abstract class AbsSwipeUpHandler<
         mTaskbarAlreadyOpen = mGestureState.isTaskbarAlreadyOpen();
         mIsTaskbarAllAppsOpen = mGestureState.isTaskbarAllAppsOpen();
         mCustomRecents = CustomRecents.isEnabled(context);
+        if (!mCustomRecents
+                && !mGestureState.isTrackpadGesture()
+                && !mIsSwipeForSplit
+                && !DesktopVisibilityController.INSTANCE.get(context).isInDesktopMode(
+                        context.getDisplayId())
+                && DisplayController.getNavigationMode(context) != NavigationMode.THREE_BUTTONS
+                && RemixMotion.originTransitions(context)
+                && !RemixMotion.reduceMotion(context)) {
+            mOriginHomeGesture = new OriginHomeGesture(context);
+        } else {
+            mOriginHomeGesture = null;
+        }
         mTaskbarAppWindowThreshold =
                 TaskbarThresholdUtils.getAppWindowThreshold(res, mDp);
         boolean swipeWillNotShowTaskbar = mTaskbarAlreadyOpen || mGestureState.isTrackpadGesture();
@@ -1029,6 +1046,148 @@ public abstract class AbsSwipeUpHandler<
             return;
         }
         super.updateDisplacement(displacement);
+        if (mOriginHomeGesture != null && mOriginHomeGesture.hasDrag()) {
+            mCurrentShift.updateValue(Utilities.boundToRange(
+                    1f - mOriginHomeGesture.getScale(), 0f, mDragLengthFactor));
+        }
+    }
+
+    @Override
+    protected RectF[] updateProgressForStartRect(Matrix[] outMatrix, float startProgress) {
+        if (mOriginHomeGesture == null || !mOriginHomeGesture.hasDrag()) {
+            return super.updateProgressForStartRect(outMatrix, startProgress);
+        }
+        mCurrentShift.updateValue(startProgress);
+        RectF origin = new RectF(mOriginHomeGesture.getRect());
+        RectF[] startRects = new RectF[mRemoteTargetHandles.length];
+        for (int i = 0; i < mRemoteTargetHandles.length; i++) {
+            TaskViewSimulator simulator = mRemoteTargetHandles[i].getTaskViewSimulator();
+            outMatrix[i] = new Matrix();
+            simulator.applyWindowToHomeRotation(outMatrix[i]);
+            startRects[i] = new RectF(origin);
+            outMatrix[i].mapRect(startRects[i]);
+        }
+        return startRects;
+    }
+
+    public void onOriginMove(float dx, float dy, boolean sideBar, boolean rightBar) {
+        if (mOriginHomeGesture == null || mHasSplitScreenGestureStarted || mIsSwipeForSplit
+                || mGestureState.isHandlingAtomicEvent() || isKeyboardTaskFocusPending()) {
+            return;
+        }
+        ensureOriginHomeBounds();
+        mOriginHomeGesture.onMove(dx, dy, sideBar, rightBar);
+        if (!mOriginHomeGesture.hasDrag() || mRemoteTargetHandles == null) {
+            return;
+        }
+        float radius = mOriginHomeGesture.getVisualCornerRadius();
+        RectF rect = mOriginHomeGesture.getRect();
+        for (RemoteTargetHandle handle : mRemoteTargetHandles) {
+            handle.getTaskViewSimulator().setOriginScreenRect(rect, radius);
+        }
+    }
+
+    private void ensureOriginHomeBounds() {
+        if (mOriginHomeGesture == null || mOriginHomeGesture.hasHomeBounds()) {
+            return;
+        }
+        if (mRecentsAnimationTargets == null || mRecentsAnimationTargets.apps == null) {
+            return;
+        }
+        int taskId = mGestureState.getTopRunningTaskId();
+        for (RemoteAnimationTarget target : mRecentsAnimationTargets.apps) {
+            if (target != null && target.taskId == taskId && target.screenSpaceBounds != null
+                    && target.screenSpaceBounds.width() > 0
+                    && target.screenSpaceBounds.height() > 0) {
+                mOriginHomeGesture.setHomeBounds(target.screenSpaceBounds);
+                return;
+            }
+        }
+    }
+
+    private void clearOriginDrag() {
+        if (mOriginHomeGesture != null) {
+            mOriginHomeGesture.clearDrag();
+        }
+        clearOriginScreenRects();
+    }
+
+    private void clearOriginScreenRects() {
+        if (mRemoteTargetHandles == null) {
+            return;
+        }
+        for (RemoteTargetHandle handle : mRemoteTargetHandles) {
+            handle.getTaskViewSimulator().setOriginScreenRect(null, 0f);
+        }
+    }
+
+    private void applyOriginRectToTargets() {
+        if (mOriginHomeGesture == null || mRemoteTargetHandles == null) {
+            return;
+        }
+        float radius = mOriginHomeGesture.getVisualCornerRadius();
+        for (RemoteTargetHandle handle : mRemoteTargetHandles) {
+            TaskViewSimulator simulator = handle.getTaskViewSimulator();
+            simulator.setOriginScreenRect(mOriginReleaseRect, radius);
+            if (handle.getTransformParams() != null
+                    && handle.getTransformParams().getTargetSet() != null) {
+                simulator.apply(handle.getTransformParams());
+            }
+        }
+    }
+
+    @Nullable
+    private RectF originReleaseTarget(GestureEndTarget endTarget, boolean rtl) {
+        if (mOriginHomeGesture == null || !mOriginHomeGesture.hasHomeBounds()) {
+            return null;
+        }
+        if (endTarget == RECENTS) {
+            return originRecentsCard();
+        }
+        RectF target = new RectF();
+        mOriginHomeGesture.fillHomeBounds(target);
+        if (target.width() <= 0f || target.height() <= 0f) {
+            return null;
+        }
+        if (endTarget == NEW_TASK) {
+            float spacing = mRecentsView == null ? 0f : mRecentsView.getPageSpacing();
+            target.offset(mOriginHomeGesture.quickSwitchOffset(spacing, rtl), 0f);
+        }
+        return target;
+    }
+
+    @Nullable
+    private RectF originRecentsCard() {
+        if (mRemoteTargetHandles == null || mRemoteTargetHandles.length == 0
+                || mOriginHomeGesture == null) {
+            return null;
+        }
+        RemoteTargetHandle handle = mRemoteTargetHandles[0];
+        TaskViewSimulator simulator = handle.getTaskViewSimulator();
+        AnimatorControllerWithResistance playback = handle.getPlaybackController();
+        simulator.setOriginScreenRect(null, 0f);
+        if (playback != null) {
+            playback.setProgress(1f, mDragLengthFactor);
+        }
+        if (handle.getTransformParams() != null) {
+            simulator.apply(handle.getTransformParams());
+        }
+        RectF card = new RectF(simulator.getCurrentRect());
+        if (playback != null) {
+            playback.setProgress(getCurrentShiftValue(), mDragLengthFactor);
+        }
+        if (mOriginHomeGesture.hasDrag()) {
+            simulator.setOriginScreenRect(mOriginHomeGesture.getRect(),
+                    mOriginHomeGesture.getVisualCornerRadius());
+            if (handle.getTransformParams() != null
+                    && handle.getTransformParams().getTargetSet() != null) {
+                simulator.apply(handle.getTransformParams());
+            }
+        }
+        if (!(card.width() > 1f) || !(card.height() > 1f)) {
+            return null;
+        }
+        return card;
     }
 
     @UiThread
@@ -1440,7 +1599,13 @@ public abstract class AbsSwipeUpHandler<
         GestureEndTarget endTarget;
         ActiveGestureLog.CompoundString potentialReason =
                 ActiveGestureLog.CompoundString.newEmptyString();
-        if (isCancel) {
+        GestureEndTarget originTarget = mOriginHomeGesture == null ? null
+                : mOriginHomeGesture.endTarget(velocityPxPerMs.x, velocityPxPerMs.y, isCancel,
+                        Utilities.isRtl(mContext.getResources()));
+        if (originTarget != null) {
+            potentialReason.append("origin home gesture");
+            endTarget = originTarget == HOME ? getHomeTarget() : originTarget;
+        } else if (isCancel) {
             potentialReason.append("isCancel = true");
             endTarget = LAST_TASK;
         } else if (isFlingY) {
@@ -1641,8 +1806,35 @@ public abstract class AbsSwipeUpHandler<
             boolean horizontalTouchSlopPassed) {
         long duration = MAX_SWIPE_DURATION;
         float currentShift = getCurrentShiftValue();
-        final GestureEndTarget endTarget = calculateEndTarget(
+        GestureEndTarget endTarget = calculateEndTarget(
                 velocityPxPerMs, endVelocityPxPerMs, isFling, isCancel, horizontalTouchSlopPassed);
+        boolean rtl = Utilities.isRtl(mContext.getResources());
+        if (mOriginHomeGesture != null && mOriginHomeGesture.hasDrag() && endTarget == NEW_TASK) {
+            int page = mRecentsView == null ? -1 : mOriginHomeGesture.quickSwitchPage(
+                    mRecentsView.getRunningTaskIndex(), mRecentsView.getChildCount(), rtl);
+            if (page < 0 || mRecentsView == null
+                    || !(mRecentsView.getChildAt(page) instanceof TaskView)) {
+                endTarget = LAST_TASK;
+            } else {
+                mRecentsView.snapToPage(page, 1);
+            }
+        }
+        if (mOriginHomeGesture != null && mOriginHomeGesture.hasDrag()
+                && endTarget == REJECT_HOME) {
+            clearOriginDrag();
+        }
+        boolean originDrag = mOriginHomeGesture != null && mOriginHomeGesture.hasDrag();
+        if (originDrag && (endTarget == RECENTS || endTarget == NEW_TASK
+                || endTarget == LAST_TASK)) {
+            RectF releaseTarget = originReleaseTarget(endTarget, rtl);
+            if (releaseTarget == null) {
+                clearOriginDrag();
+                originDrag = false;
+            } else {
+                mOriginHomeGesture.prepareRelease(endTarget, releaseTarget,
+                        mRecentsView != null && mRecentsView.showAsGrid());
+            }
+        }
         // Set the state, but don't notify until the animation completes
         mGestureState.setEndTarget(endTarget, false /* isAtomic */);
         mAnimationFactory.setEndTarget(endTarget);
@@ -1654,7 +1846,16 @@ public abstract class AbsSwipeUpHandler<
 
         float endShift = endTarget.isLauncher ? 1 : 0;
         final float startShift;
-        if (!isFling) {
+        if (originDrag) {
+            startShift = currentShift;
+            if (endTarget == RECENTS || endTarget == NEW_TASK || endTarget == LAST_TASK) {
+                long originDuration = mOriginHomeGesture.releaseDurationMs(endTarget,
+                        mRecentsView != null && mRecentsView.showAsGrid());
+                if (originDuration > 0L) {
+                    duration = originDuration;
+                }
+            }
+        } else if (!isFling) {
             long expectedDuration = Math.abs(Math.round((endShift - currentShift)
                     * MAX_SWIPE_DURATION * SWIPE_DURATION_MULTIPLIER));
             duration = Math.min(MAX_SWIPE_DURATION, expectedDuration);
@@ -1674,7 +1875,9 @@ public abstract class AbsSwipeUpHandler<
         }
         Interpolator interpolator;
         STATE state = mContainerInterface.stateFromGestureEndTarget(endTarget);
-        if (isKeyboardTaskFocusPending()) {
+        if (originDrag && endTarget != HOME && endTarget != REJECT_HOME) {
+            interpolator = LINEAR;
+        } else if (isKeyboardTaskFocusPending()) {
             interpolator = EMPHASIZED;
         } else if (state.displayOverviewTasksAsGrid(mDp)) {
             interpolator = ACCELERATE_DECELERATE;
@@ -1706,7 +1909,7 @@ public abstract class AbsSwipeUpHandler<
             interpolator = ACCELERATE_DECELERATE;
             duration = Math.max(REJECT_HOME_ANIM_DURATION_MS, duration);
         } else if (endTarget == RECENTS) {
-            if (mRecentsView != null) {
+            if (!originDrag && mRecentsView != null) {
                 int nearestPage = mRecentsView.getDestinationPage();
                 if (nearestPage == INVALID_PAGE) {
                     // Allow the snap to invalid page to catch future error cases.
@@ -1732,7 +1935,7 @@ public abstract class AbsSwipeUpHandler<
             }
             SystemUiProxy.INSTANCE.get(mContext).updateContextualEduStats(
                     mGestureState.isTrackpadGesture(), GestureType.OVERVIEW);
-        } else if (endTarget == LAST_TASK && mRecentsView != null
+        } else if (!originDrag && endTarget == LAST_TASK && mRecentsView != null
                 && mRecentsView.getNextPage() != mRecentsView.getRunningTaskIndex()) {
             mRecentsView.snapToPage(mRecentsView.getRunningTaskIndex(), Math.toIntExact(duration));
         }
@@ -1766,9 +1969,10 @@ public abstract class AbsSwipeUpHandler<
         }
         long finalDuration = duration;
         Interpolator finalInterpolator = interpolator;
+        final GestureEndTarget finalEndTarget = endTarget;
         runOnRecentsAnimationStart(() -> {
-            animateGestureEnd(
-                startShift, endShift, finalDuration, finalInterpolator, endTarget, velocityPxPerMs);
+            animateGestureEnd(startShift, endShift, finalDuration, finalInterpolator,
+                    finalEndTarget, velocityPxPerMs);
         });
     }
 
@@ -1940,6 +2144,10 @@ public abstract class AbsSwipeUpHandler<
                     && runningTaskTarget.taskInfo.pictureInPictureParams.isAutoEnterEnabled()
                     && !swipeUpInDesktopWindowing;
 
+            if (mOriginHomeGesture != null && mOriginHomeGesture.hasDrag()
+                    && !mIsSwipeForSplit && appCanEnterPip) {
+                clearOriginDrag();
+            }
             HomeAnimationFactory homeAnimFactory = createHomeAnimationFactory(
                     cookies,
                     duration,
@@ -2003,6 +2211,17 @@ public abstract class AbsSwipeUpHandler<
                     mSwipePipToHomeReleaseCheck = null;
                 }
                 windowAnim = createWindowAnimationToHome(start, homeAnimFactory);
+                if (mOriginHomeGesture != null && mOriginHomeGesture.hasDrag()) {
+                    float[] closeVelocity = new float[3];
+                    mOriginHomeGesture.fillCloseVelocity(closeVelocity);
+                    for (RectFSpringAnim windowAnimation : windowAnim) {
+                        if (windowAnimation != null) {
+                            windowAnimation.setDirectStartVelocity(
+                                    closeVelocity[0], closeVelocity[1], closeVelocity[2]);
+                        }
+                    }
+                    clearOriginScreenRects();
+                }
 
                 if (mHandOffAnimationToHome) {
                     handOffAnimation(velocityPxPerMs);
@@ -2090,6 +2309,28 @@ public abstract class AbsSwipeUpHandler<
             windowAnim.addUpdateListener(valueAnimator -> {
                 computeRecentsScrollIfInvisible();
             });
+            if (mOriginHomeGesture != null && mOriginHomeGesture.hasDrag()
+                    && (target == RECENTS || target == NEW_TASK || target == LAST_TASK)) {
+                windowAnim.setInterpolator(mOriginHomeGesture.chromeInterpolator());
+                final long originDuration = duration;
+                final long[] originStartMs = new long[] {-1L};
+                windowAnim.addUpdateListener(animator -> {
+                    long now = SystemClock.uptimeMillis();
+                    if (originStartMs[0] < 0L) {
+                        originStartMs[0] = now;
+                    }
+                    float linear = originDuration <= 0L ? 1f : Utilities.boundToRange(
+                            (now - originStartMs[0]) / (float) originDuration, 0f, 1f);
+                    mOriginHomeGesture.rectAt(linear, mOriginReleaseRect);
+                    applyOriginRectToTargets();
+                });
+                windowAnim.addListener(new AnimatorListenerAdapter() {
+                    @Override
+                    public void onAnimationEnd(Animator animation) {
+                        clearOriginScreenRects();
+                    }
+                });
+            }
             windowAnim.addListener(new AnimationSuccessListener() {
                 @Override
                 public void onAnimationSuccess(Animator animator) {
@@ -3043,7 +3284,7 @@ public abstract class AbsSwipeUpHandler<
         }
 
         // Disable scrolling in RecentsView for trackpad 3-finger swipe up gesture.
-        if (!mGestureState.isThreeFingerTrackpadGesture()) {
+        if (mOriginHomeGesture == null && !mGestureState.isThreeFingerTrackpadGesture()) {
             mRecentsViewScrollLinked = true;
         }
     }
