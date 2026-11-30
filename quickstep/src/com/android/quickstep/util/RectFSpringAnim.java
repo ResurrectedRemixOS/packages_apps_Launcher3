@@ -130,18 +130,6 @@ public class RectFSpringAnim extends SurfaceReleaseCheck {
     protected final float mDampingY;
     protected final float mRectStiffness;
 
-    private boolean mDirectVelocity;
-    private float mDirectXPxPerS;
-    private float mDirectYPxPerS;
-    private float mDirectWidthPxPerS;
-
-    public void setDirectStartVelocity(float xPxPerS, float yPxPerS, float widthPxPerS) {
-        mDirectVelocity = true;
-        mDirectXPxPerS = xPxPerS;
-        mDirectYPxPerS = yPxPerS;
-        mDirectWidthPxPerS = widthPxPerS;
-    }
-
     public RectFSpringAnim(SpringConfig config) {
         mStartRect = config.startRect;
         mTargetRect = config.targetRect;
@@ -231,9 +219,7 @@ public class RectFSpringAnim extends SurfaceReleaseCheck {
         float endX = mTargetRect.centerX();
         float startY = mCurrentY;
         float endY = getTrackedYFromRect(mTargetRect);
-        float startHeight = mStartRect.height();
-        float minVisibleChange = startHeight == 0f ? 1f : Math.abs(1f / startHeight);
-        float scaleVelocity = velocityPxPerMs.y * minVisibleChange;
+        float minVisibleChange = Math.abs(1f / mStartRect.height());
 
         ResourceProvider rp = DynamicResource.provider(context);
         long minVelocityXPxPerS = rp.getInt(R.dimen.swipe_up_min_velocity_x_px_per_s);
@@ -245,17 +231,10 @@ public class RectFSpringAnim extends SurfaceReleaseCheck {
         // We want the actual initial velocity to never dip below the minimum, and to taper off
         // once it's above the soft cap so that we can prevent the window from flying off
         // screen, while maintaining a natural feel.
-        if (mDirectVelocity) {
-            xVelocityPxPerS = mDirectXPxPerS;
-            yVelocityPxPerS = mDirectYPxPerS;
-            float widthDelta = mTargetRect.width() - mStartRect.width();
-            scaleVelocity = Math.abs(widthDelta) < 0.5f ? 0f : mDirectWidthPxPerS / widthDelta;
-        } else {
-            xVelocityPxPerS = adjustVelocity(
-                    xVelocityPxPerS, minVelocityXPxPerS, maxVelocityXPxPerS, fallOffFactor);
-            yVelocityPxPerS = adjustVelocity(
-                    yVelocityPxPerS, minVelocityYPxPerS, maxVelocityYPxPerS, fallOffFactor);
-        }
+        xVelocityPxPerS = adjustVelocity(
+                xVelocityPxPerS, minVelocityXPxPerS, maxVelocityXPxPerS, fallOffFactor);
+        yVelocityPxPerS = adjustVelocity(
+                yVelocityPxPerS, minVelocityYPxPerS, maxVelocityYPxPerS, fallOffFactor);
 
         mRectXSpring =
                 new SpringAnimation(this, RECT_CENTER_X)
@@ -285,7 +264,7 @@ public class RectFSpringAnim extends SurfaceReleaseCheck {
                                 new SpringForce(1f)
                                         .setStiffness(mRectStiffness)
                                         .setDampingRatio(dampingZ))
-                        .setStartVelocity(scaleVelocity)
+                        .setStartVelocity(velocityPxPerMs.y * minVisibleChange)
                         .setMaxValue(1f)
                         .setMinimumVisibleChange(minVisibleChange)
                         .addEndListener((animation, canceled, value, velocity) -> {
