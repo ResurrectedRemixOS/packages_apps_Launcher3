@@ -13,6 +13,7 @@ public final class RrSettings {
     public static final String GESTURE_NAVBAR_AUTO_HIDE = "gesture_navbar_auto_hide";
     public static final String RECENTS_LOCKED_TASKS = "recents_locked_tasks";
     public static final String WORKBENCH = "rr_workbench";
+    public static final String WORKBENCH_RECENTS = "rr_workbench_recents";
     public static final String ISLAND = "rr_island";
     public static final String ISLAND_MOTION = "rr_island_motion";
     // Written by SystemUI: the app behind the pill's item, and the pill's portrait screen bounds

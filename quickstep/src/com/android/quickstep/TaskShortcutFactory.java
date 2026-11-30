@@ -482,9 +482,7 @@ public interface TaskShortcutFactory {
         public List<SystemShortcut> getShortcuts(RecentsViewContainer container,
                 TaskContainer taskContainer) {
             Context context = container.asContext();
-            if (!SystemUiProxy.INSTANCE.get(context).isActive()
-                    || Settings.System.getInt(
-                            context.getContentResolver(), RrSettings.WORKBENCH, 0) != 1) {
+            if (!WorkbenchSystemShortcut.isAvailable(context)) {
                 return null;
             }
             return Collections.singletonList(
@@ -506,18 +504,29 @@ public interface TaskShortcutFactory {
         @Override
         public void onClick(View view) {
             dismissTaskMenuView();
-            if (Settings.System.getInt(
-                    mTarget.asContext().getContentResolver(), RrSettings.WORKBENCH, 0) != 1) {
+            if (!isAvailable(mTarget.asContext())) {
                 return;
             }
             RecentsView recentsView = mTarget.getOverviewPanel();
             recentsView.switchToScreenshot(() -> recentsView.finishRecentsAnimation(
                     true /* toHome */, false /* shouldPip */, () -> {
                         mTarget.returnToHomescreenAfterFreeformShortcut();
-                        recentsView.getHandler().post(() ->
-                                SystemUiProxy.INSTANCE.get(mTarget.asContext()).openWorkbench(
-                                        mTaskContainer.getTask().key.id));
+                        recentsView.getHandler().post(() -> {
+                            Context context = mTarget.asContext();
+                            if (isAvailable(context)) {
+                                SystemUiProxy.INSTANCE.get(context).openWorkbench(
+                                        mTaskContainer.getTask().key.id);
+                            }
+                        });
                     }));
+        }
+
+        private static boolean isAvailable(Context context) {
+            if (!SystemUiProxy.INSTANCE.get(context).isActive()) return false;
+            if (Settings.System.getInt(
+                    context.getContentResolver(), RrSettings.WORKBENCH, 0) != 1) return false;
+            return Settings.System.getInt(
+                    context.getContentResolver(), RrSettings.WORKBENCH_RECENTS, 1) == 1;
         }
     }
 
