@@ -204,7 +204,6 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
 
     private AnimatorSet mCurrentAnimator;
     private boolean mIsAnimatingClosed = false;
-    private FolderOriginMotion mOriginMotion;
 
     // Folder can be displayed in Launcher's activity or a separate window (e.g. Taskbar).
     // Anything specific to Launcher should use mLauncherDelegate, otherwise should
@@ -939,12 +938,6 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
     }
 
     private FolderAnimationCreator getFolderAnimationManager() {
-        if (FolderOriginMotion.isOn(getContext())) {
-            if (mOriginMotion == null) {
-                mOriginMotion = new FolderOriginMotion(this);
-            }
-            return mOriginMotion;
-        }
         boolean shouldUseSpringMotion = Flags.enableLauncherIconShapes()
                 && Flags.enableExpressiveFolderExpansion()
                 && !mFolderIcon.usesWorkspacePreviewLayout();
