@@ -66,12 +66,12 @@ final class RecentsStyle {
             targetScale = frontScale;
             if (dist < 0f) {
                 float depth = absDist / Math.max(1f, taskSize + pageSpacing);
-                targetScale *= (float) Math.pow(0.984f, depth);
+                targetScale *= (float) Math.pow(0.92f, depth);
                 float peek = ((viewSize - frontScale * taskSize) / 2f + mPileOverhang)
-                        * (1f - (float) Math.pow(3f, -depth));
+                        * (1f - (float) Math.pow(2f, -depth));
                 translation = absDist - peek - (frontScale - targetScale) * taskSize / 2f;
                 elevation = -depth * 3f;
-                dim = Math.min(0.2f, depth * 0.1f);
+                dim = Math.min(0.45f, depth * 0.15f);
             }
         }
 
