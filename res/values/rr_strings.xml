@@ -12,6 +12,7 @@
 
     <!-- Recents style. Swipe up and hold, or press recents. -->
     <string name="pref_recents_style_title">Recents</string>
+    <string name="recent_task_option_workbench">Send to workbench</string>
     <string-array name="recents_style_entries">
         <item>Overview</item>
         <item>Slim recents (side panel)</item>

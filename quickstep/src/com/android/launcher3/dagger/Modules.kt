@@ -344,6 +344,7 @@ object TaskOverlayModule {
             TaskShortcutFactory.INSTALL,
             TaskShortcutFactory.FLOATING,
             TaskShortcutFactory.FREE_FORM,
+            TaskShortcutFactory.WORKBENCH,
             desktopShortcutFactory,
             externalDisplayShortcutFactory,
             aspectRatioSystemShortcutFactory,
