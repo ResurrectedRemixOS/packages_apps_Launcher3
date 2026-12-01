@@ -44,6 +44,7 @@ import com.android.launcher3.R;
 import com.android.launcher3.Utilities;
 import com.android.launcher3.dagger.LauncherComponentProvider;
 import com.android.launcher3.model.data.ItemInfo;
+import com.android.launcher3.model.data.LauncherAppWidgetInfo;
 import com.android.launcher3.testing.TestLogging;
 import com.android.launcher3.testing.shared.TestProtocol;
 import com.android.launcher3.util.SafeCloseable;
@@ -383,7 +384,14 @@ public class LauncherWidgetHolder {
     public AppWidgetHostView createView(
             int appWidgetId, @NonNull LauncherAppWidgetProviderInfo appWidget) {
         if (appWidget.isCustomWidget()) {
-            return CustomWidgetManager.INSTANCE.get(mContext).createView(mContext, appWidget);
+            AppWidgetHostView view =
+                    CustomWidgetManager.INSTANCE.get(mContext).createView(mContext, appWidget);
+            view.setAppWidget(appWidgetId, appWidget);
+            if (Looper.myLooper() == Looper.getMainLooper()
+                    && view instanceof LauncherAppWidgetHostView launcherView) {
+                mViews.put(appWidgetId, launcherView);
+            }
+            return view;
         }
 
         LauncherAppWidgetHostView view = createViewInternal(appWidgetId, appWidget);
@@ -403,6 +411,9 @@ public class LauncherWidgetHolder {
     @NonNull
     public final AppWidgetHostView attachViewToHostAndGetAttachedView(
             @NonNull LauncherAppWidgetHostView view) {
+        if (view.getAppWidgetId() <= LauncherAppWidgetInfo.CUSTOM_WIDGET_ID) {
+            return view;
+        }
 
         // Binder can also inflate placeholder widgets in case of backup-restore. Skip
         // attaching such widgets
