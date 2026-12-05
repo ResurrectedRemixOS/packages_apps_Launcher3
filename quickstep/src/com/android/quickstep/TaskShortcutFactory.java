@@ -58,12 +58,14 @@ import com.android.launcher3.util.PackageManagerHelper;
 import com.android.launcher3.util.SplitConfigurationOptions;
 import com.android.launcher3.util.SplitConfigurationOptions.SplitPositionOption;
 import com.android.launcher3.util.RrSettings;
+import com.android.launcher3.util.RunnableList;
 import com.android.quickstep.orientation.RecentsPagedOrientationHandler;
 import com.android.quickstep.views.GroupedTaskView;
 import com.android.quickstep.views.RecentsView;
 import com.android.quickstep.views.RecentsViewContainer;
 import com.android.quickstep.views.TaskContainer;
 import com.android.quickstep.views.TaskView;
+import com.android.quickstep.views.TaskViewType;
 import com.android.systemui.shared.recents.model.Task;
 import com.android.systemui.shared.recents.view.AppTransitionAnimationSpecCompat;
 import com.android.systemui.shared.recents.view.AppTransitionAnimationSpecsFuture;
@@ -507,18 +509,28 @@ public interface TaskShortcutFactory {
             if (!isAvailable(mTarget.asContext())) {
                 return;
             }
+            int taskId = mTaskContainer.getTask().key.id;
+            TaskView taskView = mTaskContainer.getTaskView();
+            if (taskView.getType() == TaskViewType.SINGLE) {
+                RunnableList launched = taskView.launchWithAnimation();
+                if (launched != null) {
+                    launched.add(() -> open(taskId));
+                    return;
+                }
+            }
             RecentsView recentsView = mTarget.getOverviewPanel();
             recentsView.switchToScreenshot(() -> recentsView.finishRecentsAnimation(
                     true /* toHome */, false /* shouldPip */, () -> {
                         mTarget.returnToHomescreenAfterFreeformShortcut();
-                        recentsView.getHandler().post(() -> {
-                            Context context = mTarget.asContext();
-                            if (isAvailable(context)) {
-                                SystemUiProxy.INSTANCE.get(context).openWorkbench(
-                                        mTaskContainer.getTask().key.id);
-                            }
-                        });
+                        recentsView.getHandler().post(() -> open(taskId));
                     }));
+        }
+
+        private void open(int taskId) {
+            Context context = mTarget.asContext();
+            if (isAvailable(context)) {
+                SystemUiProxy.INSTANCE.get(context).openWorkbench(taskId);
+            }
         }
 
         private static boolean isAvailable(Context context) {
