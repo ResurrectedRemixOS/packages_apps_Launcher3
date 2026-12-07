@@ -16,9 +16,11 @@ import android.text.TextPaint;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.View;
+import com.android.launcher3.Launcher;
 import com.android.launcher3.LauncherPrefChangeListener;
 import com.android.launcher3.LauncherPrefs;
 import com.android.launcher3.R;
+import com.android.launcher3.views.ActivityContext;
 import java.util.Collections;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -59,6 +61,7 @@ public class FlatlineTraceView extends View {
   private final Path mPath = new Path();
   private int mColor = Color.WHITE;
   private boolean mPlaying;
+  private boolean mPausesUnfocused;
   private String mReadoutLeft;
   private String mReadoutRight;
   /** Uptime when the last notification spike began, 0 for none. */
@@ -134,6 +137,8 @@ public class FlatlineTraceView extends View {
   protected void onAttachedToWindow() {
     super.onAttachedToWindow();
     sAttached.add(this);
+    Context host = ActivityContext.lookupContextNoThrow(getContext());
+    mPausesUnfocused = host instanceof Launcher;
     LauncherPrefs.get(getContext())
         .addListener(mRestListener, LauncherPrefs.QUICKSPACE_FLATLINE_REST);
     readRest();
@@ -148,6 +153,13 @@ public class FlatlineTraceView extends View {
         .removeListener(mRestListener, LauncherPrefs.QUICKSPACE_FLATLINE_REST);
     removeCallbacks(mNextFrame);
     super.onDetachedFromWindow();
+  }
+
+  @Override
+  public void onWindowFocusChanged(boolean hasWindowFocus) {
+    super.onWindowFocusChanged(hasWindowFocus);
+    if (hasWindowFocus) invalidate();
+    else if (mPausesUnfocused) removeCallbacks(mNextFrame);
   }
 
   /** The Flatline at rest setting, read when the view appears and whenever it changes. */
@@ -242,6 +254,7 @@ public class FlatlineTraceView extends View {
 
     // Next frame: smooth while something moves, else sleep until the next scan.
     removeCallbacks(mNextFrame);
+    if (mPausesUnfocused && !hasWindowFocus()) return;
     if (mPlaying || spike || scanning || restBeat) {
       postDelayed(mNextFrame, FRAME_MS);
     } else {
