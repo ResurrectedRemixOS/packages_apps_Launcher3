@@ -21,7 +21,7 @@ class ThirdPartyIconUtils {
                 : resolver.getIcon(iconDpi, fallback);
 
         // Icon pack clocks go first.
-        if (icon != null && resolver.isClock()) {
+        if (icon != null && resolver.isClock() && CustomClock.canAnimate(icon)) {
             Drawable clock = CustomClock.getClock(context, icon, resolver.clockData());
             if (clock != null) {
                 clock.setChangingConfigurations(

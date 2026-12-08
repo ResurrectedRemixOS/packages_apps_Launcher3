@@ -44,7 +44,7 @@ public class ThirdPartyDrawableFactory extends DrawableFactory {
             if (resolver != null) {
                 if (resolver.isClock()) {
                     Drawable drawable = resolver.getIcon(0, () -> null);
-                    if (drawable != null) {
+                    if (drawable != null && CustomClock.canAnimate(drawable)) {
                         FastBitmapDrawable fb = mCustomClockDrawer.drawIcon(
                                 info, drawable, resolver.clockData());
                         fb.setDisabled(info.isDisabled());

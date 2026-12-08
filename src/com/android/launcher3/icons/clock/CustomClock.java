@@ -40,6 +40,12 @@ public class CustomClock {
                 new Handler(Looper.getMainLooper()));
     }
 
+    /** Packs can ship a clock as a plain LayerDrawable, which has no hands to move. */
+    public static boolean canAnimate(Drawable drawable) {
+        return drawable instanceof AdaptiveIconDrawable
+                && ((AdaptiveIconDrawable) drawable).getForeground() instanceof LayerDrawable;
+    }
+
     public static Drawable getClock(Context context, Drawable drawable, Metadata metadata) {
         ClockLayers clone = getClockLayers(context, drawable, metadata, false).clone();
         if (clone != null) {
