@@ -363,6 +363,7 @@ public class InvariantDeviceProfile {
         List<DisplayOption> allOptions = getPredefinedDeviceProfiles(
                 displayInfo,
                 gridName,
+                displayInfo.context.getString(R.string.config_default_grid_name),
                 mPrefs.get(FIXED_LANDSCAPE_MODE)
         );
 
@@ -605,6 +606,7 @@ public class InvariantDeviceProfile {
     private static List<DisplayOption> getPredefinedDeviceProfiles(
             @NonNull LauncherDisplayInfo displayInfo,
             @Nullable String gridName,
+            @Nullable String defaultGridName,
             boolean isFixedLandscapeMode
     ) {
         List<DisplayOption> profiles = DisplayOption.getPredefinedDisplayOptions(
@@ -615,6 +617,14 @@ public class InvariantDeviceProfile {
             for (DisplayOption option : profiles) {
                 if (gridName.equals(option.grid.name)
                         && (option.grid.isEnabled(displayInfo.getDeviceType()))) {
+                    filteredProfiles.add(option);
+                }
+            }
+        }
+        if (filteredProfiles.isEmpty() && TextUtils.isEmpty(gridName)
+                && !TextUtils.isEmpty(defaultGridName)) {
+            for (DisplayOption option : profiles) {
+                if (defaultGridName.equals(option.grid.name)) {
                     filteredProfiles.add(option);
                 }
             }
@@ -855,6 +865,7 @@ public class InvariantDeviceProfile {
         // Get predefined profiles for provided displayInfo without using any main device's pref.
         List<DisplayOption> allOptions = getPredefinedDeviceProfiles(displayInfo,
                 /* gridName= */ null,
+                /* defaultGridName= */ null,
                 /* isFixedLandscapeMode= */ false);
         return new DisplayOptionSpec(
                 invDistWeightedInterpolate(displayInfo, allOptions,
