@@ -1088,9 +1088,10 @@ public class Launcher extends StatefulActivity<LauncherState>
                         .log(getAllAppsEntryEvent().get());
             }
         }
-        if (mPrevLauncherState == NORMAL) {
+        if (mPrevLauncherState == NORMAL && state != NORMAL) {
             // Cancel any ongoing animations over workspace elements and hotseat in order to
-            // not conflict with workspace scaling animation.
+            // not conflict with workspace scaling animation. Not for NORMAL: the scaling reveal
+            // itself starts as one and would cancel itself, leaving the hotseat hidden.
             Animations.Companion.cancelOngoingAnimation(getWorkspace());
             Animations.Companion.cancelOngoingAnimation(getHotseat());
         }
