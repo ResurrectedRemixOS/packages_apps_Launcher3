@@ -38,6 +38,7 @@ import com.android.launcher3.folder.FolderStyle
 import com.android.launcher3.folder.FolderStyleSheet
 import com.android.launcher3.graphics.PathWrapper
 import com.android.launcher3.model.data.FolderInfo
+import com.android.launcher3.uioverrides.QuickstepLauncher
 import com.android.launcher3.util.BlurBackgroundHelper
 import com.android.launcher3.util.BlurBackgroundHelper.FolderCardPaint
 import com.android.launcher3.util.ListenableRef
@@ -1004,9 +1005,11 @@ constructor(
     /**
      * How much [view] shows through its own and its parents' visibility and alpha, up to the
      * drag layer: SurfaceFlinger draws a blur at its drawable's own alpha, whatever its view's.
+     * Glass also fades as the home screen blurs, as the blur's RenderEffect can't reach it.
      */
     private fun seenAlpha(view: View): Float {
         val layer = dragLayer
+        val blurTargets = launcher?.depthBlurTargets
         var alpha = 1f
         var v: View? = view
         while (v != null) {
@@ -1014,6 +1017,9 @@ constructor(
                 return 0f
             }
             alpha *= v.alpha * v.transitionAlpha
+            if (blurTargets != null && v in blurTargets) {
+                alpha *= 1f - homeBlur()
+            }
             if (v === layer) {
                 break
             }
@@ -1021,6 +1027,9 @@ constructor(
         }
         return alpha
     }
+
+    private fun homeBlur(): Float =
+        ((launcher as? QuickstepLauncher)?.depthController?.workspaceBlur ?: 0f).coerceIn(0f, 1f)
 
     private fun seenScale(view: View): Float {
         val layer = dragLayer
