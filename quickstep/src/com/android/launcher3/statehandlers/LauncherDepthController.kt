@@ -31,6 +31,10 @@ class LauncherDepthController(
     blurState: ListenableRef<Boolean>,
 ) : DepthController<LauncherState, QuickstepLauncher>(launcher, blurState) {
 
+    /** How blurred the depth blur targets are, from 0 to 1. */
+    var workspaceBlur = 0f
+        private set
+
     override fun shouldBlur(): Boolean {
         return super.shouldBlur() && !Flags.allAppsSurface()
     }
@@ -69,6 +73,12 @@ class LauncherDepthController(
                 " mCurrentBlur: $mCurrentBlur" +
                 " mLauncher.getDepthBlurTargets(): ${launcher.depthBlurTargets}",
         )
+        workspaceBlur =
+            if (blurEffect != null && mMaxBlurRadius > 0) {
+                (mCurrentBlur.toFloat() / mMaxBlurRadius).coerceAtMost(1f)
+            } else {
+                0f
+            }
         launcher.depthBlurTargets.forEach { it.setRenderEffect(blurEffect) }
         return shouldBlurWorkspace
     }
