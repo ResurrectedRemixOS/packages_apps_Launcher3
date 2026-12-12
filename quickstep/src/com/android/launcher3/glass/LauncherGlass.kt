@@ -546,9 +546,9 @@ constructor(
         }
     }
 
-    override fun folderCloseComplete() {
-        folder.hide()
-        googleBlur.folderCloseComplete()
+    override fun folderCloseComplete(folder: Folder) {
+        this.folder.hide()
+        googleBlur.folderCloseComplete(folder)
     }
 
     override fun isBlurEnabled() = googleBlur.isBlurEnabled()
