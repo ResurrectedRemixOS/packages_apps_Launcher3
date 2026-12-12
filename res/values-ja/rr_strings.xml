@@ -36,4 +36,82 @@
     <string name="neon_folders_title">フォルダにも適用</string>
     <string name="glance_flatline_vitals">バイタル</string>
     <string name="glance_flatline_alarm">アラーム <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">ワークベンチに送る</string>
+    <string name="glance_flatline_rest_title">静止時のFlatline</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>スキャンドット</item>
+        <item>静止時の脈動</item>
+        <item>常に脈動</item>
+    </string-array>
+    <string name="quickspace_scores_title">ライブスコア</string>
+    <string name="quickspace_scores_summary">Google アプリでフォローしているチームの試合</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> 対 <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">ライブ</string>
+    <string name="glance_score_game">試合</string>
+    <string name="glance_a11y_open_game">試合を開く</string>
+    <string name="big_folder_enlarge">フォルダを拡大</string>
+    <string name="big_folder_shrink">フォルダを縮小</string>
+    <string name="big_folder_open">フォルダを開く</string>
+    <string name="big_folder_rename">"名前を変更"</string>
+    <string name="big_folder_style">"スタイル"</string>
+    <string name="big_folder_ungroup">グループ解除</string>
+    <string name="big_folder_lock">フォルダをロック</string>
+    <string name="big_folder_unlock">フォルダのロックを解除</string>
+    <string name="big_folder_unlock_title">「<xliff:g id="name" example="Games">%1$s</xliff:g>」のロックを解除</string>
+    <string name="big_folder_lock_needs_screen_lock">フォルダをロックするには画面ロックを設定してください</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>、ロックされたフォルダ</string>
+    <string name="big_folder_ungroup_title">「<xliff:g id="name" example="Games">%1$s</xliff:g>」からアプリのグループを解除しますか？</string>
+    <string name="big_folder_ungroup_message">フォルダ内のアプリはホーム画面に移動します。</string>
+    <string name="big_folder_ungroup_confirm">グループ解除</string>
+    <string name="big_folder_layout_grid">3 × 3</string>
+    <string name="big_folder_layout_large">2 × 2</string>
+    <string name="big_folder_layout_hierarchical">大きいアプリ 1 つ</string>
+    <string name="big_folder_layout_circle">"サークル"</string>
+    <string name="big_folder_layout_list">一覧</string>
+    <string name="big_folder_style_title">フォルダのスタイル</string>
+    <string name="big_folder_style_reset">"リセット"</string>
+    <string name="big_folder_style_color">"色"</string>
+    <string name="big_folder_style_color_theme">"テーマ"</string>
+    <string name="big_folder_style_color_white">"白"</string>
+    <string name="big_folder_style_color_black">"黒"</string>
+    <string name="big_folder_style_color_accent">アクセント</string>
+    <string name="big_folder_style_color_tertiary">ソフトなアクセント</string>
+    <string name="big_folder_style_color_blue">"青"</string>
+    <string name="big_folder_style_color_green">"緑"</string>
+    <string name="big_folder_style_color_pink">"ピンク"</string>
+    <string name="big_folder_style_image">"画像"</string>
+    <string name="big_folder_style_image_choose">画像を選択</string>
+    <string name="big_folder_style_glass">ガラス</string>
+    <string name="big_folder_style_glass_follow">Liquid Glass に合わせる</string>
+    <string name="big_folder_style_glass_on">ガラス</string>
+    <string name="big_folder_style_glass_off">プレーン</string>
+    <string name="big_folder_style_opacity">不透明度</string>
+    <string name="big_folder_style_opacity_clear">クリア</string>
+    <string name="big_folder_style_opacity_solid">ソリッド</string>
+    <string name="big_folder_style_corners">角の丸み</string>
+    <string name="big_folder_style_icon_size">アイコンサイズ</string>
+    <string name="big_folder_style_border">境界線</string>
+    <string name="big_folder_style_app_names">フォルダ内のアプリ名</string>
+    <string name="big_folder_style_name">"フォルダ名"</string>
+    <string name="big_folder_style_name_shadow">名前の影</string>
+    <string name="big_folder_style_badges">"通知ドット"</string>
+    <string name="big_folder_style_badges_follow">"デフォルト"</string>
+    <string name="big_folder_style_badges_dots">ドット</string>
+    <string name="big_folder_style_badges_counts">件数</string>
+    <string name="big_folder_style_badges_none">"OFF"</string>
+    <string name="big_folder_style_tap">タップでフォルダを開く</string>
+    <string name="big_folder_style_tap_summary">オフ: タップするとアプリが開く</string>
+    <string name="big_folder_category_title">フォルダ</string>
+    <string name="big_folder_start_big_title">新しいフォルダは大きい状態で作成</string>
+    <string name="big_folder_start_big_summary">あるアプリを別のアプリにドロップしたとき、ページに空きがあれば新しいフォルダは 2×2 になります</string>
+    <string name="big_folder_small_nine_title">小さいフォルダ</string>
+    <string name="big_folder_small_nine_on">ホーム画面に 9 個のアプリを表示</string>
+    <string name="big_folder_small_nine_off">4 個のアプリを表示</string>
+    <string name="folder_resized">フォルダのサイズを幅 %1$d、高さ %2$d に変更しました</string>
+    <string name="folder_frame_name">フォルダ %1$s のサイズを変更</string>
+    <string name="icon_frame_name">アイコン %1$s のサイズを変更</string>
+    <string name="icon_resized">アイコンのサイズを変更しました</string>
+    <string name="increase_icon_size">アイコンサイズを大きくする</string>
+    <string name="decrease_icon_size">アイコンサイズを小さくする</string>
+    <string name="reset_icon_size">アイコンサイズをリセット</string>
 </resources>

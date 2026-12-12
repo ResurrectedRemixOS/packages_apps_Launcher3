@@ -36,4 +36,82 @@
     <string name="neon_folders_title">ဖိုင်တွဲများပါ ထည့်ရန်</string>
     <string name="glance_flatline_vitals">အဓိကအချက်အလက်များ</string>
     <string name="glance_flatline_alarm">နှိုးစက် <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">Workbench သို့ ပို့ရန်</string>
+    <string name="glance_flatline_rest_title">အနားယူစဉ် Flatline</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>စကင်န် အစက်</item>
+        <item>အနားယူစဉ် နှလုံးခုန်ချက်</item>
+        <item>အမြဲခုန်နေသည်</item>
+    </string-array>
+    <string name="quickspace_scores_title">တိုက်ရိုက် အမှတ်များ</string>
+    <string name="quickspace_scores_summary">Google အက်ပ်တွင် သင်လိုက်သော အဖွဲ့များ၏ ပွဲများ</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> နှင့် <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">တိုက်ရိုက်</string>
+    <string name="glance_score_game">ပွဲ</string>
+    <string name="glance_a11y_open_game">ပွဲကို ဖွင့်ပါ</string>
+    <string name="big_folder_enlarge">ဖိုင်တွဲကို ကြီးရန်</string>
+    <string name="big_folder_shrink">ဖိုင်တွဲကို သေးရန်</string>
+    <string name="big_folder_open">ဖိုင်တွဲကို ဖွင့်ရန်</string>
+    <string name="big_folder_rename">"အမည်ပြောင်းရန်"</string>
+    <string name="big_folder_style">"ပုံစံ"</string>
+    <string name="big_folder_ungroup">ခွဲခြားရန်</string>
+    <string name="big_folder_lock">ဖိုင်တွဲကို လော့ခ်ချရန်</string>
+    <string name="big_folder_unlock">ဖိုင်တွဲ လော့ခ်ဖွင့်ရန်</string>
+    <string name="big_folder_unlock_title">\"<xliff:g id="name" example="Games">%1$s</xliff:g>\" ကို သော့ဖွင့်ရန်</string>
+    <string name="big_folder_lock_needs_screen_lock">ဖိုင်တွဲများကို လော့ခ်ချရန် ဖန်သားပြင်သော့ သတ်မှတ်ပါ</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>၊ လော့ခ်ချထားသော ဖိုင်တွဲ</string>
+    <string name="big_folder_ungroup_title">အက်ပ်များကို \"<xliff:g id="name" example="Games">%1$s</xliff:g>\" မှ ခွဲထုတ်မလား။</string>
+    <string name="big_folder_ungroup_message">ဖိုင်တွဲထဲရှိ အက်ပ်များကို ပင်မစာမျက်နှာသို့ ရွှေ့ပါမည်။</string>
+    <string name="big_folder_ungroup_confirm">ခွဲခြားရန်</string>
+    <string name="big_folder_layout_grid">၃ × ၃</string>
+    <string name="big_folder_layout_large">၂ × ၂</string>
+    <string name="big_folder_layout_hierarchical">အက်ပ်ကြီးတစ်ခု</string>
+    <string name="big_folder_layout_circle">"စက်ဝိုင်း"</string>
+    <string name="big_folder_layout_list">စာရင်း</string>
+    <string name="big_folder_style_title">ဖိုင်တွဲပုံစံ</string>
+    <string name="big_folder_style_reset">"ပြင်ဆင်သတ်မှတ်ရန်"</string>
+    <string name="big_folder_style_color">"အရောင်"</string>
+    <string name="big_folder_style_color_theme">"အပြင်အဆင်"</string>
+    <string name="big_folder_style_color_white">"အဖြူ"</string>
+    <string name="big_folder_style_color_black">"အမည်း"</string>
+    <string name="big_folder_style_color_accent">အဓိကအရောင်</string>
+    <string name="big_folder_style_color_tertiary">အသားပေးအရောင် ပျော့ပျောင်း</string>
+    <string name="big_folder_style_color_blue">"အပြာ"</string>
+    <string name="big_folder_style_color_green">"အစိမ်း"</string>
+    <string name="big_folder_style_color_pink">"ပန်းရောင်"</string>
+    <string name="big_folder_style_image">"ပုံ"</string>
+    <string name="big_folder_style_image_choose">ပုံရွေးရန်</string>
+    <string name="big_folder_style_glass">မှန်</string>
+    <string name="big_folder_style_glass_follow">Liquid Glass ကို လိုက်ပါ</string>
+    <string name="big_folder_style_glass_on">မှန်</string>
+    <string name="big_folder_style_glass_off">ရိုးရှင်း</string>
+    <string name="big_folder_style_opacity">အလင်းမျက်နှာပြင် ပွင့်လင်းမှု</string>
+    <string name="big_folder_style_opacity_clear">ရှင်းရန်</string>
+    <string name="big_folder_style_opacity_solid">တစ်ရောင်တည်း</string>
+    <string name="big_folder_style_corners">ထောင့်များ</string>
+    <string name="big_folder_style_icon_size">အိုင်ကွန်အရွယ်အစား</string>
+    <string name="big_folder_style_border">ဘောင်</string>
+    <string name="big_folder_style_app_names">ဖိုင်တွဲထဲရှိ အက်ပ်အမည်များ</string>
+    <string name="big_folder_style_name">"ဖိုင်တွဲအမည်"</string>
+    <string name="big_folder_style_name_shadow">အရိပ်အမည်</string>
+    <string name="big_folder_style_badges">"သတိပေးချက် အစက်များ"</string>
+    <string name="big_folder_style_badges_follow">"မူရင်း"</string>
+    <string name="big_folder_style_badges_dots">အစက်များ</string>
+    <string name="big_folder_style_badges_counts">အရေအတွက်များ</string>
+    <string name="big_folder_style_badges_none">"ပိတ်"</string>
+    <string name="big_folder_style_tap">နှိပ်လျှင် ဖိုင်တွဲဖွင့်မည်</string>
+    <string name="big_folder_style_tap_summary">ပိတ်ထားလျှင် အက်ပ်ကို နှိပ်သည့်အခါ အက်ပ်ဖွင့်မည်</string>
+    <string name="big_folder_category_title">ဖိုင်တွဲများ</string>
+    <string name="big_folder_start_big_title">ဖိုင်တွဲအသစ်များ ကြီးစွာဖြင့် စတင်မည်</string>
+    <string name="big_folder_start_big_summary">အက်ပ်တစ်ခုကို အခြားတစ်ခုပေါ်ချလျှင် စာမျက်နှာတွင် နေရာရှိပါက ဖိုင်တွဲအသစ် ၂×၂ ဖြစ်မည်</string>
+    <string name="big_folder_small_nine_title">ငယ်သော ဖိုင်တွဲများ</string>
+    <string name="big_folder_small_nine_on">ပင်မစာမျက်နှာတွင် အက်ပ် ၉ ခု ပြရန်</string>
+    <string name="big_folder_small_nine_off">အက်ပ် ၄ ခု ပြရန်</string>
+    <string name="folder_resized">ဖိုင်တွဲ အနံ %1$d၊ အမြင့် %2$d သို့ ပြင်ဆင်ပြီးပါပြီ</string>
+    <string name="folder_frame_name">ဖိုင်တွဲ %1$s ၏ အရွယ်အစားကို ပြောင်းရန်</string>
+    <string name="icon_frame_name">အိုင်ကွန် %1$s ၏ အရွယ်အစားကို ပြောင်းရန်</string>
+    <string name="icon_resized">အိုင်ကွန် အရွယ်အစား ပြောင်းပြီးပါပြီ</string>
+    <string name="increase_icon_size">အိုင်ကွန် အရွယ်အစား ကြီးရန်</string>
+    <string name="decrease_icon_size">အိုင်ကွန် အရွယ်အစား သေးရန်</string>
+    <string name="reset_icon_size">အိုင်ကွန် အရွယ်အစား မူလအတိုင်း ပြန်လုပ်ရန်</string>
 </resources>

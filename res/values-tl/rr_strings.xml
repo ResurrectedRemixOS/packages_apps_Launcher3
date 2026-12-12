@@ -36,4 +36,82 @@
     <string name="neon_folders_title">Pati mga folder</string>
     <string name="glance_flatline_vitals">Vitals</string>
     <string name="glance_flatline_alarm">Alarm <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">Ipadala sa workbench</string>
+    <string name="glance_flatline_rest_title">Flatline sa pahinga</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>Scan dot</item>
+        <item>Resting pulse</item>
+        <item>Laging nananalo</item>
+    </string-array>
+    <string name="quickspace_scores_title">Mga live na iskor</string>
+    <string name="quickspace_scores_summary">Mga laro ng mga team na sinusundan mo sa Google app</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> vs <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">LIVE</string>
+    <string name="glance_score_game">LARO</string>
+    <string name="glance_a11y_open_game">Buksan ang laro</string>
+    <string name="big_folder_enlarge">Palakihin ang folder</string>
+    <string name="big_folder_shrink">Paliitin ang folder</string>
+    <string name="big_folder_open">Buksan ang folder</string>
+    <string name="big_folder_rename">"Palitan ang pangalan"</string>
+    <string name="big_folder_style">"Istilo"</string>
+    <string name="big_folder_ungroup">I-ungroup</string>
+    <string name="big_folder_lock">I-lock ang folder</string>
+    <string name="big_folder_unlock">I-unlock ang folder</string>
+    <string name="big_folder_unlock_title">I-unlock ang \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"</string>
+    <string name="big_folder_lock_needs_screen_lock">Magtakda ng screen lock para ma-lock ang mga folder</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, naka-lock na folder</string>
+    <string name="big_folder_ungroup_title">I-ungroup ang mga app mula sa \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"?</string>
+    <string name="big_folder_ungroup_message">Ililipat sa Home screen ang mga app sa folder.</string>
+    <string name="big_folder_ungroup_confirm">I-ungroup</string>
+    <string name="big_folder_layout_grid">3 by 3</string>
+    <string name="big_folder_layout_large">2 by 2</string>
+    <string name="big_folder_layout_hierarchical">Isang malaking app</string>
+    <string name="big_folder_layout_circle">Bilog</string>
+    <string name="big_folder_layout_list">Listahan</string>
+    <string name="big_folder_style_title">Estilo ng folder</string>
+    <string name="big_folder_style_reset">"I-reset"</string>
+    <string name="big_folder_style_color">"Kulay"</string>
+    <string name="big_folder_style_color_theme">"Tema"</string>
+    <string name="big_folder_style_color_white">"Puti"</string>
+    <string name="big_folder_style_color_black">"Itim"</string>
+    <string name="big_folder_style_color_accent">Accent</string>
+    <string name="big_folder_style_color_tertiary">Malambot na accent</string>
+    <string name="big_folder_style_color_blue">"Asul"</string>
+    <string name="big_folder_style_color_green">"Berde"</string>
+    <string name="big_folder_style_color_pink">Pink</string>
+    <string name="big_folder_style_image">"Larawan"</string>
+    <string name="big_folder_style_image_choose">Pumili ng larawan</string>
+    <string name="big_folder_style_glass">Glass</string>
+    <string name="big_folder_style_glass_follow">Sundin ang Liquid Glass</string>
+    <string name="big_folder_style_glass_on">Glass</string>
+    <string name="big_folder_style_glass_off">Simple</string>
+    <string name="big_folder_style_opacity">Opacity</string>
+    <string name="big_folder_style_opacity_clear">Burahin</string>
+    <string name="big_folder_style_opacity_solid">Solid</string>
+    <string name="big_folder_style_corners">Mga sulok</string>
+    <string name="big_folder_style_icon_size">Laki ng icon</string>
+    <string name="big_folder_style_border">Border</string>
+    <string name="big_folder_style_app_names">Mga pangalan ng app sa folder</string>
+    <string name="big_folder_style_name">"Pangalan ng folder"</string>
+    <string name="big_folder_style_name_shadow">Anino ng pangalan</string>
+    <string name="big_folder_style_badges">"Mga notification dot"</string>
+    <string name="big_folder_style_badges_follow">Default</string>
+    <string name="big_folder_style_badges_dots">Mga tuldok</string>
+    <string name="big_folder_style_badges_counts">Mga bilang</string>
+    <string name="big_folder_style_badges_none">"Naka-off"</string>
+    <string name="big_folder_style_tap">Binubuksan ng tap ang folder</string>
+    <string name="big_folder_style_tap_summary">Naka-off: ang pag-tap sa app ay magbubukas ng app</string>
+    <string name="big_folder_category_title">Mga Folder</string>
+    <string name="big_folder_start_big_title">Malaki ang mga bagong folder</string>
+    <string name="big_folder_start_big_summary">Kapag nag-drop ka ng isang app sa isa pa, kukuha ng 2×2 ang bagong folder kung may espasyo ang pahina</string>
+    <string name="big_folder_small_nine_title">Maliliit na folder</string>
+    <string name="big_folder_small_nine_on">Ipakita ang 9 na app sa home screen</string>
+    <string name="big_folder_small_nine_off">Ipakita ang 4 na app</string>
+    <string name="folder_resized">Na-resize ang folder sa lapad na %1$d at taas na %2$d</string>
+    <string name="folder_frame_name">I-resize ang folder na %1$s</string>
+    <string name="icon_frame_name">I-resize ang icon na %1$s</string>
+    <string name="icon_resized">Na-resize ang icon</string>
+    <string name="increase_icon_size">Dagdagan ang laki ng icon</string>
+    <string name="decrease_icon_size">Bawasan ang laki ng icon</string>
+    <string name="reset_icon_size">I-reset ang laki ng icon</string>
 </resources>

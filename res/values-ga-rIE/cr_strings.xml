@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="color_picker_hue">Lí</string>
+    <string name="color_picker_saturation">Sáithiú</string>
+    <string name="color_picker_brightness">Gile</string>
+    <string name="color_picker_red">Dearg</string>
+    <string name="color_picker_green">Glas</string>
+    <string name="color_picker_blue">Gorm</string>
+    <string name="label_search">Cuardaigh</string>
+    <string name="label_voice_search">Cuardach gutha</string>
+    <string name="dock_theme_title">Deilbhíní téamacha</string>
+    <string name="rename_app_reset">Athshocraigh</string>
+    <string name="app_info_custom_icon_title">Deilbhín saincheaptha</string>
+    <string name="resize_icon_label">Athraigh méid</string>
+    <string name="others_category_label">Eile</string>
+    <string name="news_category_label">Nuacht</string>
+    <string name="social_category_label">Sóisialta</string>
+    <string name="audio_category_label">Fuaim</string>
+    <string name="image_category_label">Íomhá</string>
+    <string name="drawer_list_title">Leagan Amach</string>
+    <string name="feed_default">Réamhshocrú</string>
+    <string name="recents_task_corner_radius_default">Réamhshocrú</string>
+    <string name="lock_task_in_recents">Glasáil</string>
+    <string name="unlock_task_from_recents">Díghlasáil</string>
+    <string name="recents_gestures_category_title">Gothaí</string>
+    <string name="recents_share_title">Comhroinn</string>
+</resources>

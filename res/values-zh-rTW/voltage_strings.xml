@@ -212,4 +212,10 @@
     <string name="navbar_burn_in_interval_title">移動間隔</string>
     <string name="pref_blur_background_at_app_launch_title">應用程式啟動/關閉時模糊背景</string>
     <string name="pref_blur_background_at_app_launch_summary">在應用程式啟動和關閉動畫期間模糊背景</string>
+    <string name="pref_sleep_gesture_title">輕觸兩下即可休眠</string>
+    <string name="pref_sleep_gesture_summary">在主畫面的空白處雙擊以關閉畫面</string>
+    <string name="pure_square_shape_title">正方形</string>
+    <string name="tapered_rect_shape_title">錐形矩形</string>
+    <string name="rounded_rect_shape_title">圓角矩形</string>
+    <string name="leaf_shape_title">葉片</string>
 </resources>

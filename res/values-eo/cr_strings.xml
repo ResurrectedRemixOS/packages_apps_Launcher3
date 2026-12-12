@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="label_search">Serĉi</string>
+    <string name="rename_app_reset">Restarigi</string>
+    <string name="feed_default">Defaŭlte</string>
+    <string name="recents_task_corner_radius_default">Defaŭlte</string>
+    <string name="unlock_task_from_recents">Malŝlosi</string>
+    <string name="recents_share_title">Konigi</string>
+</resources>

@@ -36,4 +36,82 @@
     <string name="neon_folders_title">ଫୋଲ୍ଡରଗୁଡ଼ିକ ମଧ୍ୟ</string>
     <string name="glance_flatline_vitals">ଭାଇଟାଲସ</string>
     <string name="glance_flatline_alarm">ଆଲାରାମ <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">ୱାର୍କବେଞ୍ଚକୁ ପଠାନ୍ତୁ</string>
+    <string name="glance_flatline_rest_title">ବିଶ୍ରାମରେ Flatline</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>ସ୍କାନ ଡଟ</item>
+        <item>ବିଶ୍ରାମ ପଲ୍ସ</item>
+        <item>ସର୍ବଦା ଧଡ଼କନ</item>
+    </string-array>
+    <string name="quickspace_scores_title">ଲାଇଭ୍ ସ୍କୋର</string>
+    <string name="quickspace_scores_summary">Google ଏପରେ ଆପଣ ଅନୁସରଣ କରୁଥିବା ଦଳଗୁଡ଼ିକର ଖେଳ</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> ବନାମ <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">ଲାଇଭ</string>
+    <string name="glance_score_game">ଖେଳ</string>
+    <string name="glance_a11y_open_game">ଖେଳ ଖୋଲନ୍ତୁ</string>
+    <string name="big_folder_enlarge">ଫୋଲ୍ଡର ବଡ଼ କରନ୍ତୁ</string>
+    <string name="big_folder_shrink">ଫୋଲ୍ଡର ଛୋଟ କରନ୍ତୁ</string>
+    <string name="big_folder_open">ଫୋଲ୍ଡର ଖୋଲନ୍ତୁ</string>
+    <string name="big_folder_rename">"ରିନେମ କରନ୍ତୁ"</string>
+    <string name="big_folder_style">"ଷ୍ଟାଇଲ"</string>
+    <string name="big_folder_ungroup">ଅଲଗା କରନ୍ତୁ</string>
+    <string name="big_folder_lock">ଫୋଲ୍ଡର ଲକ କରନ୍ତୁ</string>
+    <string name="big_folder_unlock">ଫୋଲ୍ଡର ଅନଲକ କରନ୍ତୁ</string>
+    <string name="big_folder_unlock_title">\"<xliff:g id="name" example="Games">%1$s</xliff:g>\" ଅନଲକ କରନ୍ତୁ</string>
+    <string name="big_folder_lock_needs_screen_lock">ଫୋଲ୍ଡର ଲକ କରିବାକୁ ଏକ ସ୍କ୍ରିନ ଲକ ସେଟ କରନ୍ତୁ</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, ଲକ ଫୋଲ୍ଡର</string>
+    <string name="big_folder_ungroup_title">\"<xliff:g id="name" example="Games">%1$s</xliff:g>\" ରୁ ଏପଗୁଡ଼ିକୁ ଅଲଗା କରିବେ କି?</string>
+    <string name="big_folder_ungroup_message">ଫୋଲ୍ଡରର ଏପଗୁଡ଼ିକ ହୋମ ସ୍କ୍ରିନକୁ ଚାଲିଯିବେ।</string>
+    <string name="big_folder_ungroup_confirm">ଅଲଗା କରନ୍ତୁ</string>
+    <string name="big_folder_layout_grid">୩ ବାଇ ୩</string>
+    <string name="big_folder_layout_large">୨ ବାଇ ୨</string>
+    <string name="big_folder_layout_hierarchical">ଗୋଟିଏ ବଡ଼ ଏପ</string>
+    <string name="big_folder_layout_circle">"ବୃତ୍ତ"</string>
+    <string name="big_folder_layout_list">ତାଲିକା</string>
+    <string name="big_folder_style_title">ଫୋଲ୍ଡର ଶୈଳୀ</string>
+    <string name="big_folder_style_reset">"ରିସେଟ କରନ୍ତୁ"</string>
+    <string name="big_folder_style_color">"ରଙ୍ଗ"</string>
+    <string name="big_folder_style_color_theme">"ଥିମ"</string>
+    <string name="big_folder_style_color_white">"ଧଳା"</string>
+    <string name="big_folder_style_color_black">"କଳା"</string>
+    <string name="big_folder_style_color_accent">ଆକ୍ସେଣ୍ଟ</string>
+    <string name="big_folder_style_color_tertiary">ନରମ ଆକ୍ସେଣ୍ଟ</string>
+    <string name="big_folder_style_color_blue">"ନୀଳ"</string>
+    <string name="big_folder_style_color_green">"ସବୁଜ"</string>
+    <string name="big_folder_style_color_pink">"ଗୋଲାପି"</string>
+    <string name="big_folder_style_image">"ଛବି"</string>
+    <string name="big_folder_style_image_choose">ଛବି ବାଛନ୍ତୁ</string>
+    <string name="big_folder_style_glass">ଗ୍ଲାସ</string>
+    <string name="big_folder_style_glass_follow">Liquid Glass ଅନୁସରଣ କରନ୍ତୁ</string>
+    <string name="big_folder_style_glass_on">ଗ୍ଲାସ</string>
+    <string name="big_folder_style_glass_off">ସାଦା</string>
+    <string name="big_folder_style_opacity">ଅପାସିଟି</string>
+    <string name="big_folder_style_opacity_clear">ସଫା କରନ୍ତୁ</string>
+    <string name="big_folder_style_opacity_solid">ସଲିଡ୍</string>
+    <string name="big_folder_style_corners">କୋଣ</string>
+    <string name="big_folder_style_icon_size">ଆଇକନ ଆକାର</string>
+    <string name="big_folder_style_border">ସୀମା</string>
+    <string name="big_folder_style_app_names">ଫୋଲ୍ଡରର ଏପ ନାମ</string>
+    <string name="big_folder_style_name">"ଫୋଲ୍ଡର୍‌ ନାମ"</string>
+    <string name="big_folder_style_name_shadow">ନାମ ଛାୟା</string>
+    <string name="big_folder_style_badges">"ବିଜ୍ଞପ୍ତି ଡଟ୍ସ"</string>
+    <string name="big_folder_style_badges_follow">"ଡିଫଲ୍ଟ"</string>
+    <string name="big_folder_style_badges_dots">ଡଟ</string>
+    <string name="big_folder_style_badges_counts">ସଂଖ୍ୟା</string>
+    <string name="big_folder_style_badges_none">"ବନ୍ଦ ଅଛି"</string>
+    <string name="big_folder_style_tap">ଟ୍ୟାପ କଲେ ଫୋଲ୍ଡର ଖୋଲେ</string>
+    <string name="big_folder_style_tap_summary">ବନ୍ଦ: ଟ୍ୟାପ କଲେ ଏପ ଖୋଲେ</string>
+    <string name="big_folder_category_title">ଫୋଲ୍ଡର</string>
+    <string name="big_folder_start_big_title">ନୂଆ ଫୋଲ୍ଡର ବଡ଼ ହୋଇ ଆରମ୍ଭ ହେବ</string>
+    <string name="big_folder_start_big_summary">ଗୋଟିଏ ଆପ ଅନ୍ୟ ଉପରେ ଛାଡ଼ିଲେ, ପୃଷ୍ଠାରେ ଜାଗା ଥିଲେ ନୂଆ ଫୋଲ୍ଡର 2×2 ହେବ</string>
+    <string name="big_folder_small_nine_title">ଛୋଟ ଫୋଲ୍ଡର</string>
+    <string name="big_folder_small_nine_on">ହୋମ ସ୍କ୍ରିନରେ 9ଟି ଆପ ଦେଖାନ୍ତୁ</string>
+    <string name="big_folder_small_nine_off">4ଟି ଆପ ଦେଖାନ୍ତୁ</string>
+    <string name="folder_resized">ଫୋଲ୍ଡର ଚଉଡ଼ା %1$d ଉଚ୍ଚତା %2$d ରେ ପରିବର୍ତ୍ତନ ହେଲା</string>
+    <string name="folder_frame_name">ଫୋଲ୍ଡର %1$s ର ଆକାର ବଦଳାନ୍ତୁ</string>
+    <string name="icon_frame_name">ଆଇକନ %1$s ର ଆକାର ବଦଳାନ୍ତୁ</string>
+    <string name="icon_resized">ଆଇକନ ଆକାର ବଦଳିଗଲା</string>
+    <string name="increase_icon_size">ଆଇକନ ଆକାର ବଢ଼ାନ୍ତୁ</string>
+    <string name="decrease_icon_size">ଆଇକନ ଆକାର କମାନ୍ତୁ</string>
+    <string name="reset_icon_size">ଆଇକନ ଆକାର ରିସେଟ କରନ୍ତୁ</string>
 </resources>

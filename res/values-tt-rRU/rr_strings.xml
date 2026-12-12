@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="pref_recents_style_title">Соңгылары</string>
+    <string name="big_folder_style_reset">Ташлау</string>
+    <string name="big_folder_style_color_theme">Тема</string>
+    <string name="big_folder_style_color_black">Кара</string>
+    <string name="big_folder_style_badges_follow">Гадәти</string>
 </resources>

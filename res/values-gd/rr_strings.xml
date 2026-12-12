@@ -1,4 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="pref_recents_style_title">O chionn goirid</string>
+    <string name="big_folder_rename">Thoir ainm ùr air</string>
+    <string name="big_folder_style">Stoidhle</string>
+    <string name="big_folder_layout_circle">Cearcall</string>
+    <string name="big_folder_style_reset">Ath-shuidhich</string>
+    <string name="big_folder_style_color">Dath</string>
+    <string name="big_folder_style_color_theme">Ùrlar</string>
+    <string name="big_folder_style_color_white">Geal</string>
+    <string name="big_folder_style_color_black">Dubh</string>
+    <string name="big_folder_style_color_blue">Gorm</string>
+    <string name="big_folder_style_color_green">Uaine</string>
+    <string name="big_folder_style_color_pink">Pinc</string>
+    <string name="big_folder_style_image">Dealbh</string>
+    <string name="big_folder_style_name">Ainm a’ phasgain</string>
+    <string name="big_folder_style_badges">Dotagan bratha</string>
+    <string name="big_folder_style_badges_follow">Bun-roghainn</string>
+    <string name="big_folder_style_badges_none">Dheth</string>
 </resources>

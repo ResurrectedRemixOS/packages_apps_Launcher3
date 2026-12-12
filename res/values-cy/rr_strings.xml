@@ -1,4 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="pref_recents_style_title">Diweddar</string>
+    <string name="big_folder_rename">Ailenwi</string>
+    <string name="big_folder_style">Arddull</string>
+    <string name="big_folder_layout_circle">Cylch</string>
+    <string name="big_folder_style_reset">Ailosod</string>
+    <string name="big_folder_style_color">Lliw</string>
+    <string name="big_folder_style_color_theme">Thema</string>
+    <string name="big_folder_style_color_white">Gwyn</string>
+    <string name="big_folder_style_color_black">Du</string>
+    <string name="big_folder_style_color_blue">Glas</string>
+    <string name="big_folder_style_color_green">Gwyrdd</string>
+    <string name="big_folder_style_color_pink">Pinc</string>
+    <string name="big_folder_style_image">Delwedd</string>
+    <string name="big_folder_style_name">Enw\'r ffolder</string>
+    <string name="big_folder_style_badges">Dotiau hysbysiadau</string>
+    <string name="big_folder_style_badges_follow">Rhagosodiad</string>
+    <string name="big_folder_style_badges_none">I ffwrdd</string>
 </resources>

@@ -3,4 +3,20 @@
     <string name="drawer_open_keyboard_title">Svaidhpeáil chun cuardach a thosú</string>
     <string name="drawer_open_keyboard_summary">Méarchlár oscailte nuair a bhíonn tarraiceán app le feiceáil</string>
     <string name="pref_recents_style_title">Le Déanaí</string>
+    <string name="big_folder_rename">Athainmnigh</string>
+    <string name="big_folder_style">Stíl</string>
+    <string name="big_folder_layout_circle">Ciorcal</string>
+    <string name="big_folder_style_reset">Athshocraigh</string>
+    <string name="big_folder_style_color">Dath</string>
+    <string name="big_folder_style_color_theme">Téama</string>
+    <string name="big_folder_style_color_white">Bán</string>
+    <string name="big_folder_style_color_black">Dubh</string>
+    <string name="big_folder_style_color_blue">Gorm</string>
+    <string name="big_folder_style_color_green">Glas</string>
+    <string name="big_folder_style_color_pink">Bándearg</string>
+    <string name="big_folder_style_image">Íomhá</string>
+    <string name="big_folder_style_name">Ainm fillteáin</string>
+    <string name="big_folder_style_badges">Poncanna fógra</string>
+    <string name="big_folder_style_badges_follow">Réamhshocrú</string>
+    <string name="big_folder_style_badges_none">As</string>
 </resources>

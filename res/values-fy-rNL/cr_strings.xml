@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="color_picker_hue">Skakearring</string>
+    <string name="color_picker_saturation">Sêding</string>
+    <string name="color_picker_brightness">Helderheid</string>
+    <string name="color_picker_red">Read</string>
+    <string name="color_picker_green">Grien</string>
+    <string name="color_picker_blue">Blau</string>
+    <string name="label_search">Sykje</string>
+    <string name="label_voice_search">Spraakstjoerd sykje</string>
+    <string name="rename_app_reset">Opnij ynstelle</string>
+    <string name="news_category_label">Nijs</string>
+    <string name="feed_default">Standert</string>
+    <string name="recents_task_corner_radius_default">Standert</string>
+    <string name="recents_gestures_category_title">Gebearen</string>
+    <string name="recents_share_title">Diele</string>
+</resources>

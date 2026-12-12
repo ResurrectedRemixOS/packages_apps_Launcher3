@@ -2,4 +2,5 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="pref_recents_style_title">"Recent"</string>
     <string name="glance_content_description">At a Glance</string>
+    <string name="big_folder_style_color">"Colour"</string>
 </resources>

@@ -214,4 +214,10 @@
     <string name="navbar_burn_in_interval_title">Intervalo de deslocamento</string>
     <string name="pref_blur_background_at_app_launch_title">Desfoque da imagem de fundo ao abrir/fechar apps</string>
     <string name="pref_blur_background_at_app_launch_summary">Aplicar desfoque ao imagem de fundo durante as animações de abertura e fechamento de apps</string>
+    <string name="quick_event_weather_rain">Chuvoso</string>
+    <string name="quick_event_weather_clear">Ensolarado</string>
+    <string name="quick_event_weather_storm">Tempestuoso</string>
+    <string name="quick_event_weather_snow">Nevado</string>
+    <string name="quick_event_weather_wind">Ventoso</string>
+    <string name="quick_event_weather_mist">Enevoado</string>
 </resources>

@@ -36,4 +36,82 @@
     <string name="neon_folders_title">Gidse ook</string>
     <string name="glance_flatline_vitals">Vitale</string>
     <string name="glance_flatline_alarm">Wekker <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">Stuur na werkbank</string>
+    <string name="glance_flatline_rest_title">Flatline in rus</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>Skandeerstip</item>
+        <item>Rustende pols</item>
+        <item>Altyd klop</item>
+    </string-array>
+    <string name="quickspace_scores_title">Lewendige tellings</string>
+    <string name="quickspace_scores_summary">Wedstryde van die spanne wat jy volg in die Google-app</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> teen <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">LIVE</string>
+    <string name="glance_score_game">WEDSTRYD</string>
+    <string name="glance_a11y_open_game">Maak wedstryd oop</string>
+    <string name="big_folder_enlarge">Vergroot map</string>
+    <string name="big_folder_shrink">Krimp map</string>
+    <string name="big_folder_open">Maak map oop</string>
+    <string name="big_folder_rename">"Hernoem"</string>
+    <string name="big_folder_style">"Styl"</string>
+    <string name="big_folder_ungroup">Hef groepering op</string>
+    <string name="big_folder_lock">Sluit map</string>
+    <string name="big_folder_unlock">Ontsluit map</string>
+    <string name="big_folder_unlock_title">Ontsluit \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"</string>
+    <string name="big_folder_lock_needs_screen_lock">Stel \'n skermslot in om mappe te sluit</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, gesluite map</string>
+    <string name="big_folder_ungroup_title">Hef groepering van apps op van \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"?</string>
+    <string name="big_folder_ungroup_message">Programme in die gids word na die Tuisskerm geskuif.</string>
+    <string name="big_folder_ungroup_confirm">Hef groepering op</string>
+    <string name="big_folder_layout_grid">3 × 3</string>
+    <string name="big_folder_layout_large">2 × 2</string>
+    <string name="big_folder_layout_hierarchical">Een groot program</string>
+    <string name="big_folder_layout_circle">"Sirkel"</string>
+    <string name="big_folder_layout_list">Lys</string>
+    <string name="big_folder_style_title">Gidsstyl</string>
+    <string name="big_folder_style_reset">"Stel terug"</string>
+    <string name="big_folder_style_color">"Kleur"</string>
+    <string name="big_folder_style_color_theme">"Tema"</string>
+    <string name="big_folder_style_color_white">"Wit"</string>
+    <string name="big_folder_style_color_black">"Swart"</string>
+    <string name="big_folder_style_color_accent">Aksent</string>
+    <string name="big_folder_style_color_tertiary">Sagte aksent</string>
+    <string name="big_folder_style_color_blue">"Blou"</string>
+    <string name="big_folder_style_color_green">"Groen"</string>
+    <string name="big_folder_style_color_pink">"Pienk"</string>
+    <string name="big_folder_style_image">"Prent"</string>
+    <string name="big_folder_style_image_choose">Kies prent</string>
+    <string name="big_folder_style_glass">Glas</string>
+    <string name="big_folder_style_glass_follow">Volg Liquid Glass</string>
+    <string name="big_folder_style_glass_on">Glas</string>
+    <string name="big_folder_style_glass_off">Eenvoudig</string>
+    <string name="big_folder_style_opacity">Ondoorsigtigheid</string>
+    <string name="big_folder_style_opacity_clear">Maak skoon</string>
+    <string name="big_folder_style_opacity_solid">Eenkleurig</string>
+    <string name="big_folder_style_corners">Hoeke</string>
+    <string name="big_folder_style_icon_size">Ikoongrootte</string>
+    <string name="big_folder_style_border">Rand</string>
+    <string name="big_folder_style_app_names">Programname in die gids</string>
+    <string name="big_folder_style_name">"Vouernaam"</string>
+    <string name="big_folder_style_name_shadow">Naamskaduwee</string>
+    <string name="big_folder_style_badges">"Kennisgewingkolle"</string>
+    <string name="big_folder_style_badges_follow">"Verstek"</string>
+    <string name="big_folder_style_badges_dots">Kolletjies</string>
+    <string name="big_folder_style_badges_counts">Tellings</string>
+    <string name="big_folder_style_badges_none">"Af"</string>
+    <string name="big_folder_style_tap">Tik maak die gids oop</string>
+    <string name="big_folder_style_tap_summary">Af: tik op \'n program maak die program oop</string>
+    <string name="big_folder_category_title">Gidse</string>
+    <string name="big_folder_start_big_title">Nuwe gidse begin groot</string>
+    <string name="big_folder_start_big_summary">As jy een program op \'n ander sleep, neem die nuwe gids 2×2 as die bladsy plek het</string>
+    <string name="big_folder_small_nine_title">Klein gidse</string>
+    <string name="big_folder_small_nine_on">Wys 9 programme op die tuisskerm</string>
+    <string name="big_folder_small_nine_off">Wys 4 programme</string>
+    <string name="folder_resized">Vouer se grootte verander na breedte %1$d hoogte %2$d</string>
+    <string name="folder_frame_name">Verander grootte van vouer %1$s</string>
+    <string name="icon_frame_name">Verander grootte van ikoon %1$s</string>
+    <string name="icon_resized">Ikoon se grootte verander</string>
+    <string name="increase_icon_size">Vergroot ikoongrootte</string>
+    <string name="decrease_icon_size">Verklein ikoongrootte</string>
+    <string name="reset_icon_size">Stel ikoongrootte terug</string>
 </resources>

@@ -3,4 +3,19 @@
     <string name="drawer_open_keyboard_title">Eslizar p\'aniciar la busca</string>
     <string name="drawer_open_keyboard_summary">Abre\'l tecláu siempre que\'l caxón d\'aplicaciones seya visible</string>
     <string name="pref_recents_style_title">Elementos de recién</string>
+    <string name="big_folder_rename">Renomar</string>
+    <string name="big_folder_style">Estilu</string>
+    <string name="big_folder_layout_circle">Iconu circular</string>
+    <string name="big_folder_style_reset">Reafitar</string>
+    <string name="big_folder_style_color_theme">Estilu</string>
+    <string name="big_folder_style_color_white">Blancu</string>
+    <string name="big_folder_style_color_black">Prietu</string>
+    <string name="big_folder_style_color_blue">Azul</string>
+    <string name="big_folder_style_color_green">Verde</string>
+    <string name="big_folder_style_color_pink">Rosa</string>
+    <string name="big_folder_style_image">Imaxe</string>
+    <string name="big_folder_style_name">Nome de la carpeta</string>
+    <string name="big_folder_style_badges">Puntos d\'avisu</string>
+    <string name="big_folder_style_badges_follow">Por defeutu</string>
+    <string name="big_folder_style_badges_none">Non</string>
 </resources>

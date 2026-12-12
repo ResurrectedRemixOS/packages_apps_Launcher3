@@ -36,4 +36,82 @@
     <string name="neon_folders_title">Anche le cartelle</string>
     <string name="glance_flatline_vitals">Parametri vitali</string>
     <string name="glance_flatline_alarm">Sveglia <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">Invia al workbench</string>
+    <string name="glance_flatline_rest_title">Flatline a riposo</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>Punto di scansione</item>
+        <item>Pulsazione a riposo</item>
+        <item>Battito continuo</item>
+    </string-array>
+    <string name="quickspace_scores_title">Punteggi in tempo reale</string>
+    <string name="quickspace_scores_summary">Partite delle squadre che segui nell\'app Google</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> contro <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">LIVE</string>
+    <string name="glance_score_game">PARTITA</string>
+    <string name="glance_a11y_open_game">Apri partita</string>
+    <string name="big_folder_enlarge">Ingrandisci cartella</string>
+    <string name="big_folder_shrink">Riduci cartella</string>
+    <string name="big_folder_open">Apri cartella</string>
+    <string name="big_folder_rename">"Rinomina"</string>
+    <string name="big_folder_style">"Stile"</string>
+    <string name="big_folder_ungroup">Separa</string>
+    <string name="big_folder_lock">Blocca cartella</string>
+    <string name="big_folder_unlock">Sblocca cartella</string>
+    <string name="big_folder_unlock_title">Sblocca \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"</string>
+    <string name="big_folder_lock_needs_screen_lock">Imposta un blocco schermo per bloccare le cartelle</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, cartella bloccata</string>
+    <string name="big_folder_ungroup_title">Separare le app da \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"?</string>
+    <string name="big_folder_ungroup_message">Le app nella cartella verranno spostate nella schermata Home.</string>
+    <string name="big_folder_ungroup_confirm">Separa</string>
+    <string name="big_folder_layout_grid">3 per 3</string>
+    <string name="big_folder_layout_large">2 per 2</string>
+    <string name="big_folder_layout_hierarchical">Una grande app</string>
+    <string name="big_folder_layout_circle">"Cerchio"</string>
+    <string name="big_folder_layout_list">Elenco</string>
+    <string name="big_folder_style_title">Stile cartella</string>
+    <string name="big_folder_style_reset">"Reimposta"</string>
+    <string name="big_folder_style_color">"Colore"</string>
+    <string name="big_folder_style_color_theme">"Tema"</string>
+    <string name="big_folder_style_color_white">"Bianco"</string>
+    <string name="big_folder_style_color_black">"Nero"</string>
+    <string name="big_folder_style_color_accent">Accento</string>
+    <string name="big_folder_style_color_tertiary">Accento morbido</string>
+    <string name="big_folder_style_color_blue">"Blu"</string>
+    <string name="big_folder_style_color_green">"Verde"</string>
+    <string name="big_folder_style_color_pink">"Rosa"</string>
+    <string name="big_folder_style_image">"Immagine"</string>
+    <string name="big_folder_style_image_choose">Scegli immagine</string>
+    <string name="big_folder_style_glass">Vetro</string>
+    <string name="big_folder_style_glass_follow">Segui Liquid Glass</string>
+    <string name="big_folder_style_glass_on">Vetro</string>
+    <string name="big_folder_style_glass_off">Semplice</string>
+    <string name="big_folder_style_opacity">Opacità</string>
+    <string name="big_folder_style_opacity_clear">Cancella</string>
+    <string name="big_folder_style_opacity_solid">Pieno</string>
+    <string name="big_folder_style_corners">Angoli</string>
+    <string name="big_folder_style_icon_size">Dimensione icona</string>
+    <string name="big_folder_style_border">Bordo</string>
+    <string name="big_folder_style_app_names">Nomi delle app nella cartella</string>
+    <string name="big_folder_style_name">"Nome cartella"</string>
+    <string name="big_folder_style_name_shadow">Ombra del nome</string>
+    <string name="big_folder_style_badges">"Indicatori di notifica"</string>
+    <string name="big_folder_style_badges_follow">"Predefinito"</string>
+    <string name="big_folder_style_badges_dots">Puntini</string>
+    <string name="big_folder_style_badges_counts">Contatori</string>
+    <string name="big_folder_style_badges_none">Disattivato</string>
+    <string name="big_folder_style_tap">Il tocco apre la cartella</string>
+    <string name="big_folder_style_tap_summary">Disattivato: toccando un\'app, si apre l\'app</string>
+    <string name="big_folder_category_title">Cartelle</string>
+    <string name="big_folder_start_big_title">Le nuove cartelle iniziano grandi</string>
+    <string name="big_folder_start_big_summary">Quando trascini un\'app su un\'altra, la nuova cartella occupa 2×2 se la pagina ha spazio</string>
+    <string name="big_folder_small_nine_title">Cartelle piccole</string>
+    <string name="big_folder_small_nine_on">Mostra 9 app nella schermata Home</string>
+    <string name="big_folder_small_nine_off">Mostra 4 app</string>
+    <string name="folder_resized">Cartella ridimensionata a larghezza %1$d altezza %2$d</string>
+    <string name="folder_frame_name">Ridimensiona cartella %1$s</string>
+    <string name="icon_frame_name">Ridimensiona icona %1$s</string>
+    <string name="icon_resized">Icona ridimensionata</string>
+    <string name="increase_icon_size">Aumenta dimensione icona</string>
+    <string name="decrease_icon_size">Riduci dimensione icona</string>
+    <string name="reset_icon_size">Ripristina dimensione icona</string>
 </resources>

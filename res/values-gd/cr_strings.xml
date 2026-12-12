@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="color_picker_hue">Tuar</string>
+    <string name="color_picker_saturation">Sàthachd</string>
+    <string name="color_picker_brightness">Soilleireachd</string>
+    <string name="color_picker_red">Dearg</string>
+    <string name="color_picker_green">Uaine</string>
+    <string name="color_picker_blue">Gorm</string>
+    <string name="label_search">Lorg</string>
+    <string name="label_voice_search">Lorg gutha</string>
+    <string name="rename_app_reset">Ath-shuidhich</string>
+    <string name="resize_icon_label">Ath-mheudaich</string>
+    <string name="others_category_label">Eile</string>
+    <string name="productivity_category_label">Dèanadas</string>
+    <string name="news_category_label">Naidheachdan</string>
+    <string name="audio_category_label">Fuaimean</string>
+    <string name="image_category_label">Dealbh</string>
+    <string name="drawer_list_title">Co-dhealbhachd</string>
+    <string name="feed_default">Bun-roghainn</string>
+    <string name="recents_task_corner_radius_default">Bun-roghainn</string>
+    <string name="lock_task_in_recents">Glas</string>
+    <string name="unlock_task_from_recents">Neo-ghlais</string>
+    <string name="recents_gestures_category_title">Gluasadan</string>
+    <string name="recents_share_title">Co-roinn</string>
+</resources>

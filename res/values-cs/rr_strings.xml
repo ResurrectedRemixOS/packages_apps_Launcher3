@@ -36,4 +36,82 @@
     <string name="neon_folders_title">Včetně složek</string>
     <string name="glance_flatline_vitals">Vitální funkce</string>
     <string name="glance_flatline_alarm">Budík <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">Odeslat na pracovní plochu</string>
+    <string name="glance_flatline_rest_title">Flatline v klidu</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>Tečka skenování</item>
+        <item>Klidový pulz</item>
+        <item>Neustále tepe</item>
+    </string-array>
+    <string name="quickspace_scores_title">Živé výsledky</string>
+    <string name="quickspace_scores_summary">Zápasy týmů, které sledujete v aplikaci Google</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> proti <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">ŽIVĚ</string>
+    <string name="glance_score_game">ZÁPAS</string>
+    <string name="glance_a11y_open_game">Otevřít zápas</string>
+    <string name="big_folder_enlarge">Zvětšit složku</string>
+    <string name="big_folder_shrink">Zmenšit složku</string>
+    <string name="big_folder_open">Otevřít složku</string>
+    <string name="big_folder_rename">"Přejmenovat"</string>
+    <string name="big_folder_style">"Styl"</string>
+    <string name="big_folder_ungroup">Rozdělit</string>
+    <string name="big_folder_lock">Zamknout složku</string>
+    <string name="big_folder_unlock">Odemknout složku</string>
+    <string name="big_folder_unlock_title">Odemknout „<xliff:g id="name" example="Games">%1$s</xliff:g>“</string>
+    <string name="big_folder_lock_needs_screen_lock">Pro zamknutí složek nastavte zámek obrazovky</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, zamknutá složka</string>
+    <string name="big_folder_ungroup_title">Rozdělit aplikace ze složky „<xliff:g id="name" example="Games">%1$s</xliff:g>“?</string>
+    <string name="big_folder_ungroup_message">Aplikace ve složce budou přesunuty na plochu.</string>
+    <string name="big_folder_ungroup_confirm">Rozdělit</string>
+    <string name="big_folder_layout_grid">3 × 3</string>
+    <string name="big_folder_layout_large">2 na 2</string>
+    <string name="big_folder_layout_hierarchical">Jedna velká aplikace</string>
+    <string name="big_folder_layout_circle">"Kruh"</string>
+    <string name="big_folder_layout_list">Seznam</string>
+    <string name="big_folder_style_title">Styl složky</string>
+    <string name="big_folder_style_reset">"Resetovat"</string>
+    <string name="big_folder_style_color">"Barva"</string>
+    <string name="big_folder_style_color_theme">"Motiv"</string>
+    <string name="big_folder_style_color_white">"Bílá"</string>
+    <string name="big_folder_style_color_black">"Černá"</string>
+    <string name="big_folder_style_color_accent">Akcent</string>
+    <string name="big_folder_style_color_tertiary">Jemný akcent</string>
+    <string name="big_folder_style_color_blue">"Modrá"</string>
+    <string name="big_folder_style_color_green">"Zelená"</string>
+    <string name="big_folder_style_color_pink">"Růžová"</string>
+    <string name="big_folder_style_image">"Obrázek"</string>
+    <string name="big_folder_style_image_choose">Vybrat obrázek</string>
+    <string name="big_folder_style_glass">Sklo</string>
+    <string name="big_folder_style_glass_follow">Podle Liquid Glass</string>
+    <string name="big_folder_style_glass_on">Sklo</string>
+    <string name="big_folder_style_glass_off">Prostý</string>
+    <string name="big_folder_style_opacity">Krytí</string>
+    <string name="big_folder_style_opacity_clear">Vymazat</string>
+    <string name="big_folder_style_opacity_solid">Plné</string>
+    <string name="big_folder_style_corners">Rohy</string>
+    <string name="big_folder_style_icon_size">Velikost ikony</string>
+    <string name="big_folder_style_border">Ohraničení</string>
+    <string name="big_folder_style_app_names">Názvy aplikací ve složce</string>
+    <string name="big_folder_style_name">"Název složky"</string>
+    <string name="big_folder_style_name_shadow">Stín názvu</string>
+    <string name="big_folder_style_badges">"Puntíky s oznámením"</string>
+    <string name="big_folder_style_badges_follow">"Výchozí"</string>
+    <string name="big_folder_style_badges_dots">Tečky</string>
+    <string name="big_folder_style_badges_counts">Počty</string>
+    <string name="big_folder_style_badges_none">"Vypnuto"</string>
+    <string name="big_folder_style_tap">Klepnutí otevře složku</string>
+    <string name="big_folder_style_tap_summary">Vypnuto: klepnutí otevře aplikaci</string>
+    <string name="big_folder_category_title">Složky</string>
+    <string name="big_folder_start_big_title">Nové složky začínají velké</string>
+    <string name="big_folder_start_big_summary">Když přetáhnete jednu aplikaci na druhou, nová složka zabere 2×2, pokud je na stránce místo</string>
+    <string name="big_folder_small_nine_title">Malé složky</string>
+    <string name="big_folder_small_nine_on">Zobrazit 9 aplikací na ploše</string>
+    <string name="big_folder_small_nine_off">Zobrazit 4 aplikace</string>
+    <string name="folder_resized">Složka změněna na šířku %1$d a výšku %2$d</string>
+    <string name="folder_frame_name">Změnit velikost složky %1$s</string>
+    <string name="icon_frame_name">Změnit velikost ikony %1$s</string>
+    <string name="icon_resized">Velikost ikony změněna</string>
+    <string name="increase_icon_size">Zvětšit velikost ikon</string>
+    <string name="decrease_icon_size">Zmenšit velikost ikon</string>
+    <string name="reset_icon_size">Obnovit velikost ikon</string>
 </resources>

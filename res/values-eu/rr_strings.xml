@@ -36,4 +36,82 @@
     <string name="neon_folders_title">Karpetak ere bai</string>
     <string name="glance_flatline_vitals">Bizi-seinaleak</string>
     <string name="glance_flatline_alarm">Alarma <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">Bidali lan-mahaira</string>
+    <string name="glance_flatline_rest_title">Flatline atseden hartzean</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>Eskaneatze-puntua</item>
+        <item>Atseden-pultsua</item>
+        <item>Beti taupadaka</item>
+    </string-array>
+    <string name="quickspace_scores_title">Zuzeneko emaitzak</string>
+    <string name="quickspace_scores_summary">Google aplikazioan jarraitzen dituzun taldeen partidak</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> vs <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">ZUZENEAN</string>
+    <string name="glance_score_game">PARTIDA</string>
+    <string name="glance_a11y_open_game">Ireki partida</string>
+    <string name="big_folder_enlarge">Handitu karpeta</string>
+    <string name="big_folder_shrink">Txikitu karpeta</string>
+    <string name="big_folder_open">Ireki karpeta</string>
+    <string name="big_folder_rename">"Aldatu izena"</string>
+    <string name="big_folder_style">"Estiloa"</string>
+    <string name="big_folder_ungroup">Desegin</string>
+    <string name="big_folder_lock">Blokeatu karpeta</string>
+    <string name="big_folder_unlock">Desblokeatu karpeta</string>
+    <string name="big_folder_unlock_title">Desblokeatu \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"</string>
+    <string name="big_folder_lock_needs_screen_lock">Ezarri pantaila-blokeoa karpetak blokeatzeko</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, karpeta blokeatua</string>
+    <string name="big_folder_ungroup_title">Aplikazioak \"<xliff:g id="name" example="Games">%1$s</xliff:g>\" karpetatik desegin?</string>
+    <string name="big_folder_ungroup_message">Karpetako aplikazioak Orri nagusira eramango dira.</string>
+    <string name="big_folder_ungroup_confirm">Desegin</string>
+    <string name="big_folder_layout_grid">3 x 3</string>
+    <string name="big_folder_layout_large">2 x 2</string>
+    <string name="big_folder_layout_hierarchical">Aplikazio handi bat</string>
+    <string name="big_folder_layout_circle">"Zirkulua"</string>
+    <string name="big_folder_layout_list">Zerrenda</string>
+    <string name="big_folder_style_title">Karpetaren estiloa</string>
+    <string name="big_folder_style_reset">"Berrezarri"</string>
+    <string name="big_folder_style_color">"Kolorea"</string>
+    <string name="big_folder_style_color_theme">"Gaia"</string>
+    <string name="big_folder_style_color_white">"Zuria"</string>
+    <string name="big_folder_style_color_black">"Beltza"</string>
+    <string name="big_folder_style_color_accent">Azentua</string>
+    <string name="big_folder_style_color_tertiary">Azentu leuna</string>
+    <string name="big_folder_style_color_blue">"Urdina"</string>
+    <string name="big_folder_style_color_green">"Berdea"</string>
+    <string name="big_folder_style_color_pink">"Arrosa"</string>
+    <string name="big_folder_style_image">"Irudia"</string>
+    <string name="big_folder_style_image_choose">Aukeratu irudia</string>
+    <string name="big_folder_style_glass">Kristala</string>
+    <string name="big_folder_style_glass_follow">Jarraitu Liquid Glass</string>
+    <string name="big_folder_style_glass_on">Kristala</string>
+    <string name="big_folder_style_glass_off">Arrunta</string>
+    <string name="big_folder_style_opacity">Opakutasuna</string>
+    <string name="big_folder_style_opacity_clear">Garbitu</string>
+    <string name="big_folder_style_opacity_solid">Solidoa</string>
+    <string name="big_folder_style_corners">Ertzak</string>
+    <string name="big_folder_style_icon_size">Ikonoaren tamaina</string>
+    <string name="big_folder_style_border">Ertza</string>
+    <string name="big_folder_style_app_names">Karpetako aplikazioen izenak</string>
+    <string name="big_folder_style_name">"Karpetaren izena"</string>
+    <string name="big_folder_style_name_shadow">Izenaren itzala</string>
+    <string name="big_folder_style_badges">"Jakinarazpen-biribiltxoak"</string>
+    <string name="big_folder_style_badges_follow">"Lehenetsia"</string>
+    <string name="big_folder_style_badges_dots">Puntuak</string>
+    <string name="big_folder_style_badges_counts">Zenbaketak</string>
+    <string name="big_folder_style_badges_none">"Desaktibatuta"</string>
+    <string name="big_folder_style_tap">Sakatzean karpeta irekitzen da</string>
+    <string name="big_folder_style_tap_summary">Desaktibatuta: aplikazio bat sakatzean aplikazioa irekitzen da</string>
+    <string name="big_folder_category_title">Karpetak</string>
+    <string name="big_folder_start_big_title">Karpeta berriak handi hasten dira</string>
+    <string name="big_folder_start_big_summary">Aplikazio bat beste baten gainean jartzean, orrialdean tokia badago, karpeta berriak 2×2 hartuko du</string>
+    <string name="big_folder_small_nine_title">Karpeta txikiak</string>
+    <string name="big_folder_small_nine_on">Erakutsi 9 aplikazio orri nagusian</string>
+    <string name="big_folder_small_nine_off">Erakutsi 4 aplikazio</string>
+    <string name="folder_resized">Karpeta %1$d zabalera eta %2$d altuera izateko aldatu da</string>
+    <string name="folder_frame_name">Aldatu %1$s karpetaren tamaina</string>
+    <string name="icon_frame_name">Aldatu %1$s ikonoaren tamaina</string>
+    <string name="icon_resized">Ikonoaren tamaina aldatu da</string>
+    <string name="increase_icon_size">Handitu ikonoaren tamaina</string>
+    <string name="decrease_icon_size">Txikitu ikonoaren tamaina</string>
+    <string name="reset_icon_size">Berrezarri ikonoaren tamaina</string>
 </resources>

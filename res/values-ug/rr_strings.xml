@@ -2,4 +2,16 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="drawer_open_keyboard_title">سىيرىلسا ئىزدەشنى باشلايدۇ</string>
     <string name="drawer_open_keyboard_summary">ئەپ تارتمىسى كۆرۈنسە ھەرپتاختىنى ئاچىدۇ</string>
+    <string name="big_folder_rename">ئات ئۆزگەرت</string>
+    <string name="big_folder_style">ئۇسلۇب</string>
+    <string name="big_folder_layout_circle">چەمبەر</string>
+    <string name="big_folder_style_reset">ئەسلىگە قايتۇر</string>
+    <string name="big_folder_style_color">رەڭ</string>
+    <string name="big_folder_style_color_theme">ئۆرنەك</string>
+    <string name="big_folder_style_color_white">ئاق</string>
+    <string name="big_folder_style_color_black">قارا</string>
+    <string name="big_folder_style_color_blue">كۆك</string>
+    <string name="big_folder_style_color_green">يېشىل</string>
+    <string name="big_folder_style_badges_follow">كۆڭۈلدىكى</string>
+    <string name="big_folder_style_badges_none">تاقاق</string>
 </resources>

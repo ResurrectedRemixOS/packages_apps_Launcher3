@@ -36,4 +36,82 @@
     <string name="neon_folders_title">საქაღალდეებიც</string>
     <string name="glance_flatline_vitals">ვიტალები</string>
     <string name="glance_flatline_alarm">მაღვიძარა <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">გაგზავნა სამუშაო მაგიდაზე</string>
+    <string name="glance_flatline_rest_title">Flatline მდგომარეობაში</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>სკანირების წერტილი</item>
+        <item>მოსვენებითი პულსი</item>
+        <item>მუდმივად ცემს</item>
+    </string-array>
+    <string name="quickspace_scores_title">ცოცხალი ანგარიშები</string>
+    <string name="quickspace_scores_summary">გუნდების თამაშები, რომელსაც Google აპში მიჰყვებით</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> vs <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">პირდაპირი</string>
+    <string name="glance_score_game">თამაში</string>
+    <string name="glance_a11y_open_game">თამაშის გახსნა</string>
+    <string name="big_folder_enlarge">საქაღალდის გადიდება</string>
+    <string name="big_folder_shrink">საქაღალდის შემცირება</string>
+    <string name="big_folder_open">საქაღალდის გახსნა</string>
+    <string name="big_folder_rename">"გადარქმევა"</string>
+    <string name="big_folder_style">"სტილი"</string>
+    <string name="big_folder_ungroup">დაჯგუფების მოხსნა</string>
+    <string name="big_folder_lock">საქაღალდის ჩაკეტვა</string>
+    <string name="big_folder_unlock">საქაღალდის განბლოკვა</string>
+    <string name="big_folder_unlock_title">\"<xliff:g id="name" example="Games">%1$s</xliff:g>\"-ის განბლოკვა</string>
+    <string name="big_folder_lock_needs_screen_lock">საქაღალდეების ჩასაკეტად ეკრანის დაცვა დააყენეთ</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, ჩაკეტილი საქაღალდე</string>
+    <string name="big_folder_ungroup_title">მოიხსნას დაჯგუფება \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"-იდან?</string>
+    <string name="big_folder_ungroup_message">საქაღალდეში არსებული აპები მთავარ ეკრანზე გადავა.</string>
+    <string name="big_folder_ungroup_confirm">დაჯგუფების მოხსნა</string>
+    <string name="big_folder_layout_grid">3×3</string>
+    <string name="big_folder_layout_large">2×2</string>
+    <string name="big_folder_layout_hierarchical">ერთი დიდი აპი</string>
+    <string name="big_folder_layout_circle">"წრე"</string>
+    <string name="big_folder_layout_list">სია</string>
+    <string name="big_folder_style_title">საქაღალდის სტილი</string>
+    <string name="big_folder_style_reset">"გადაყენება"</string>
+    <string name="big_folder_style_color">"ფერი"</string>
+    <string name="big_folder_style_color_theme">"თემა"</string>
+    <string name="big_folder_style_color_white">"თეთრი"</string>
+    <string name="big_folder_style_color_black">"შავი"</string>
+    <string name="big_folder_style_color_accent">აქცენტი</string>
+    <string name="big_folder_style_color_tertiary">რბილი აქცენტი</string>
+    <string name="big_folder_style_color_blue">"ლურჯი"</string>
+    <string name="big_folder_style_color_green">"მწვანე"</string>
+    <string name="big_folder_style_color_pink">"ვარდისფერი"</string>
+    <string name="big_folder_style_image">"სურათი"</string>
+    <string name="big_folder_style_image_choose">სურათის არჩევა</string>
+    <string name="big_folder_style_glass">მინა</string>
+    <string name="big_folder_style_glass_follow">Liquid Glass-ის მიყოლა</string>
+    <string name="big_folder_style_glass_on">მინა</string>
+    <string name="big_folder_style_glass_off">უბრალო</string>
+    <string name="big_folder_style_opacity">გამჭვირვალობა</string>
+    <string name="big_folder_style_opacity_clear">გასუფთავება</string>
+    <string name="big_folder_style_opacity_solid">მყარი</string>
+    <string name="big_folder_style_corners">კუთხეები</string>
+    <string name="big_folder_style_icon_size">ხატულის ზომა</string>
+    <string name="big_folder_style_border">ჩარჩო</string>
+    <string name="big_folder_style_app_names">აპების სახელები საქაღალდეში</string>
+    <string name="big_folder_style_name">"საქაღალდის სახელი"</string>
+    <string name="big_folder_style_name_shadow">სახელის ჩრდილი</string>
+    <string name="big_folder_style_badges">"შეტყობინების ნიშნულები"</string>
+    <string name="big_folder_style_badges_follow">"ნაგულისხმევი"</string>
+    <string name="big_folder_style_badges_dots">წერტილები</string>
+    <string name="big_folder_style_badges_counts">რაოდენობა</string>
+    <string name="big_folder_style_badges_none">"გამორთული"</string>
+    <string name="big_folder_style_tap">შეხება ხსნის საქაღალდეს</string>
+    <string name="big_folder_style_tap_summary">გამორთულია: აპზე შეხებით აპი იხსნება</string>
+    <string name="big_folder_category_title">საქაღალდეები</string>
+    <string name="big_folder_start_big_title">ახალი საქაღალდეები დიდი იწყება</string>
+    <string name="big_folder_start_big_summary">როცა ერთ აპს მეორეზე გადათრევ, ახალი საქაღალდე 2×2-ს დაიკავებს, თუ გვერდზე ადგილია</string>
+    <string name="big_folder_small_nine_title">პატარა საქაღალდეები</string>
+    <string name="big_folder_small_nine_on">მთავარ ეკრანზე 9 აპის ჩვენება</string>
+    <string name="big_folder_small_nine_off">4 აპის ჩვენება</string>
+    <string name="folder_resized">საქაღალდის ზომა შეიცვალა: სიგანე %1$d, სიმაღლე %2$d</string>
+    <string name="folder_frame_name">საქაღალდის ზომის შეცვლა: %1$s</string>
+    <string name="icon_frame_name">ხატულის ზომის შეცვლა: %1$s</string>
+    <string name="icon_resized">ხატულის ზომა შეიცვალა</string>
+    <string name="increase_icon_size">ხატულის ზომის გაზრდა</string>
+    <string name="decrease_icon_size">ხატულის ზომის შემცირება</string>
+    <string name="reset_icon_size">ხატულის ზომის საწყისზე დაბრუნება</string>
 </resources>

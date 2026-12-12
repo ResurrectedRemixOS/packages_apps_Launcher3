@@ -36,4 +36,80 @@
     <string name="neon_folders_title">資料夾也應用程式</string>
     <string name="glance_flatline_vitals">狀態</string>
     <string name="glance_flatline_alarm">鬧鐘 <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">傳送到工作臺</string>
+    <string name="glance_flatline_rest_title">靜止時顯示 Flatline</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>掃描點</item>
+        <item>靜止脈衝</item>
+        <item>持續跳動</item>
+    </string-array>
+    <string name="quickspace_scores_title">實時比分</string>
+    <string name="quickspace_scores_summary">你在 Google 應用程式中關注的球隊的比賽</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> 對 <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_game">比賽</string>
+    <string name="glance_a11y_open_game">開啟比賽</string>
+    <string name="big_folder_enlarge">放大資料夾</string>
+    <string name="big_folder_shrink">縮小資料夾</string>
+    <string name="big_folder_open">開啟資料夾</string>
+    <string name="big_folder_rename">"重新命名"</string>
+    <string name="big_folder_style">"樣式"</string>
+    <string name="big_folder_ungroup">取消分組</string>
+    <string name="big_folder_lock">鎖定資料夾</string>
+    <string name="big_folder_unlock">解鎖資料夾</string>
+    <string name="big_folder_unlock_title">解鎖“<xliff:g id="name" example="Games">%1$s</xliff:g>”</string>
+    <string name="big_folder_lock_needs_screen_lock">設定螢幕鎖以鎖定資料夾</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>，已鎖定的資料夾</string>
+    <string name="big_folder_ungroup_title">要將應用程式從“<xliff:g id="name" example="Games">%1$s</xliff:g>”中取消分組嗎？</string>
+    <string name="big_folder_ungroup_message">資料夾中的應用程式將移至主螢幕。</string>
+    <string name="big_folder_ungroup_confirm">取消分組</string>
+    <string name="big_folder_layout_grid">3 × 3</string>
+    <string name="big_folder_layout_large">2 × 2</string>
+    <string name="big_folder_layout_hierarchical">一個大圖示應用程式</string>
+    <string name="big_folder_layout_circle">"圓形"</string>
+    <string name="big_folder_layout_list">清單</string>
+    <string name="big_folder_style_title">資料夾樣式</string>
+    <string name="big_folder_style_reset">"重設"</string>
+    <string name="big_folder_style_color">"顏色"</string>
+    <string name="big_folder_style_color_theme">"主題"</string>
+    <string name="big_folder_style_color_white">"白色"</string>
+    <string name="big_folder_style_color_black">"黑色"</string>
+    <string name="big_folder_style_color_accent">強調色</string>
+    <string name="big_folder_style_color_tertiary">柔和強調色</string>
+    <string name="big_folder_style_color_blue">"藍色"</string>
+    <string name="big_folder_style_color_green">"綠色"</string>
+    <string name="big_folder_style_color_pink">"粉紅色"</string>
+    <string name="big_folder_style_image">"圖片"</string>
+    <string name="big_folder_style_image_choose">選擇圖片</string>
+    <string name="big_folder_style_glass">玻璃</string>
+    <string name="big_folder_style_glass_on">玻璃</string>
+    <string name="big_folder_style_glass_off">樸素</string>
+    <string name="big_folder_style_opacity">不透明度</string>
+    <string name="big_folder_style_opacity_clear">清除</string>
+    <string name="big_folder_style_opacity_solid">純色</string>
+    <string name="big_folder_style_corners">圓角</string>
+    <string name="big_folder_style_icon_size">圖示大小</string>
+    <string name="big_folder_style_border">邊框</string>
+    <string name="big_folder_style_app_names">資料夾中的應用程式名稱</string>
+    <string name="big_folder_style_name">"資料夾名稱"</string>
+    <string name="big_folder_style_name_shadow">名稱陰影</string>
+    <string name="big_folder_style_badges">"通知圓點"</string>
+    <string name="big_folder_style_badges_follow">"預設"</string>
+    <string name="big_folder_style_badges_dots">圓點</string>
+    <string name="big_folder_style_badges_counts">計數</string>
+    <string name="big_folder_style_badges_none">"關閉"</string>
+    <string name="big_folder_style_tap">點按開啟資料夾</string>
+    <string name="big_folder_style_tap_summary">關閉時：點按應用程式即開啟該應用程式</string>
+    <string name="big_folder_category_title">資料夾</string>
+    <string name="big_folder_start_big_title">新資料夾預設較大</string>
+    <string name="big_folder_start_big_summary">將一個應用程式拖到另一個應用程式上時，若頁面有空間，新資料夾將佔 2×2 格</string>
+    <string name="big_folder_small_nine_title">小資料夾</string>
+    <string name="big_folder_small_nine_on">在主螢幕上顯示 9 個應用程式</string>
+    <string name="big_folder_small_nine_off">顯示 4 個應用程式</string>
+    <string name="folder_resized">資料夾已調整為寬 %1$d、高 %2$d</string>
+    <string name="folder_frame_name">調整資料夾 %1$s 大小</string>
+    <string name="icon_frame_name">調整圖示 %1$s 大小</string>
+    <string name="icon_resized">圖示已調整大小</string>
+    <string name="increase_icon_size">增大圖示尺寸</string>
+    <string name="decrease_icon_size">減小圖示尺寸</string>
+    <string name="reset_icon_size">重置圖示尺寸</string>
 </resources>

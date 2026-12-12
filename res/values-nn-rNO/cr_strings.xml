@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="color_picker_hue">Fargetone</string>
+    <string name="color_picker_saturation">Fargemetning</string>
+    <string name="color_picker_brightness">Lysstyrke</string>
+    <string name="color_picker_red">Raud</string>
+    <string name="color_picker_green">Grøn</string>
+    <string name="color_picker_blue">Blå</string>
+    <string name="label_search">Søk</string>
+    <string name="label_voice_search">Talesøk</string>
+    <string name="dock_theme_title">Ikon med tema</string>
+    <string name="rename_app_reset">Nullstill</string>
+    <string name="app_info_custom_icon_title">Eige ikon</string>
+    <string name="resize_icon_label">Endra storleik</string>
+    <string name="others_category_label">Andre</string>
+    <string name="productivity_category_label">Arbeid og nytte</string>
+    <string name="news_category_label">Nyhende</string>
+    <string name="social_category_label">Sosialt</string>
+    <string name="audio_category_label">Lyd</string>
+    <string name="image_category_label">Bilete</string>
+    <string name="drawer_list_title">Oppsett</string>
+    <string name="feed_default">Standard</string>
+    <string name="recents_task_corner_radius_default">Standard</string>
+    <string name="lock_task_in_recents">Lås</string>
+    <string name="unlock_task_from_recents">Lås opp</string>
+    <string name="recents_gestures_category_title">Rørsler</string>
+    <string name="recents_share_title">Del</string>
+</resources>

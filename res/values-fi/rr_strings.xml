@@ -36,4 +36,82 @@
     <string name="neon_folders_title">Myös kansiot</string>
     <string name="glance_flatline_vitals">Vitaalitiedot</string>
     <string name="glance_flatline_alarm">Herätys <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">Lähetä työtilaan</string>
+    <string name="glance_flatline_rest_title">Flatline levossa</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>Skannauspiste</item>
+        <item>Leposyke</item>
+        <item>Lyö aina</item>
+    </string-array>
+    <string name="quickspace_scores_title">Live-tulokset</string>
+    <string name="quickspace_scores_summary">Seuraamiesi joukkueiden pelit Google-sovelluksessa</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> vs <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">LIVE</string>
+    <string name="glance_score_game">PELI</string>
+    <string name="glance_a11y_open_game">Avaa peli</string>
+    <string name="big_folder_enlarge">Laajenna kansio</string>
+    <string name="big_folder_shrink">Pienennä kansio</string>
+    <string name="big_folder_open">Avaa kansio</string>
+    <string name="big_folder_rename">"Nimeä uudelleen"</string>
+    <string name="big_folder_style">"Tyyli"</string>
+    <string name="big_folder_ungroup">Pura ryhmitys</string>
+    <string name="big_folder_lock">Lukitse kansio</string>
+    <string name="big_folder_unlock">Poista kansion lukitus</string>
+    <string name="big_folder_unlock_title">Avaa \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"</string>
+    <string name="big_folder_lock_needs_screen_lock">Aseta näytön lukitus kansioiden lukitsemiseksi</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, lukittu kansio</string>
+    <string name="big_folder_ungroup_title">Puretaanko sovellusten ryhmitys kohteesta \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"?</string>
+    <string name="big_folder_ungroup_message">Kansion sovellukset siirretään aloitusnäytölle.</string>
+    <string name="big_folder_ungroup_confirm">Pura ryhmitys</string>
+    <string name="big_folder_layout_grid">3 x 3</string>
+    <string name="big_folder_layout_large">2 x 2</string>
+    <string name="big_folder_layout_hierarchical">Yksi iso sovellus</string>
+    <string name="big_folder_layout_circle">"Piiri"</string>
+    <string name="big_folder_layout_list">Luettelo</string>
+    <string name="big_folder_style_title">Kansion tyyli</string>
+    <string name="big_folder_style_reset">"Nollaa"</string>
+    <string name="big_folder_style_color">"Väri"</string>
+    <string name="big_folder_style_color_theme">"Teema"</string>
+    <string name="big_folder_style_color_white">"Valkoinen"</string>
+    <string name="big_folder_style_color_black">"Musta"</string>
+    <string name="big_folder_style_color_accent">Korostusväri</string>
+    <string name="big_folder_style_color_tertiary">Pehmeä korostus</string>
+    <string name="big_folder_style_color_blue">"Sininen"</string>
+    <string name="big_folder_style_color_green">"Vihreä"</string>
+    <string name="big_folder_style_color_pink">"Pinkki"</string>
+    <string name="big_folder_style_image">"Kuva"</string>
+    <string name="big_folder_style_image_choose">Valitse kuva</string>
+    <string name="big_folder_style_glass">Lasi</string>
+    <string name="big_folder_style_glass_follow">Seuraa Liquid Glassia</string>
+    <string name="big_folder_style_glass_on">Lasi</string>
+    <string name="big_folder_style_glass_off">Tavallinen</string>
+    <string name="big_folder_style_opacity">Läpinäkyvyys</string>
+    <string name="big_folder_style_opacity_clear">Tyhjennä</string>
+    <string name="big_folder_style_opacity_solid">Yksivärinen</string>
+    <string name="big_folder_style_corners">Kulmat</string>
+    <string name="big_folder_style_icon_size">Kuvakkeen koko</string>
+    <string name="big_folder_style_border">Reunus</string>
+    <string name="big_folder_style_app_names">Sovellusten nimet kansiossa</string>
+    <string name="big_folder_style_name">"Kansion nimi"</string>
+    <string name="big_folder_style_name_shadow">Nimen varjo</string>
+    <string name="big_folder_style_badges">"Pistemerkit"</string>
+    <string name="big_folder_style_badges_follow">"Oletus"</string>
+    <string name="big_folder_style_badges_dots">Pisteet</string>
+    <string name="big_folder_style_badges_counts">Määrät</string>
+    <string name="big_folder_style_badges_none">"Pois päältä"</string>
+    <string name="big_folder_style_tap">Napautus avaa kansion</string>
+    <string name="big_folder_style_tap_summary">Pois: napauttaminen avaa sovelluksen</string>
+    <string name="big_folder_category_title">Kansiot</string>
+    <string name="big_folder_start_big_title">Uudet kansiot alkavat isoina</string>
+    <string name="big_folder_start_big_summary">Kun pudotat yhden sovelluksen toisen päälle, uusi kansio saa koon 2×2, jos sivulla on tilaa</string>
+    <string name="big_folder_small_nine_title">Pienet kansiot</string>
+    <string name="big_folder_small_nine_on">Näytä 9 sovellusta aloitusnäytöllä</string>
+    <string name="big_folder_small_nine_off">Näytä 4 sovellusta</string>
+    <string name="folder_resized">Kansion koko muutettu: leveys %1$d, korkeus %2$d</string>
+    <string name="folder_frame_name">Muuta kansion %1$s kokoa</string>
+    <string name="icon_frame_name">Muuta kuvakkeen %1$s kokoa</string>
+    <string name="icon_resized">Kuvakkeen koko muutettu</string>
+    <string name="increase_icon_size">Suurenna kuvaketta</string>
+    <string name="decrease_icon_size">Pienennä kuvaketta</string>
+    <string name="reset_icon_size">Palauta kuvakkeen koko</string>
 </resources>

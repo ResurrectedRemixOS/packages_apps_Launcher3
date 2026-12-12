@@ -36,4 +36,82 @@
     <string name="neon_folders_title">Ka kaustad</string>
     <string name="glance_flatline_vitals">Vitaalsed näitajad</string>
     <string name="glance_flatline_alarm">Äratus <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">Saada tööpinkale</string>
+    <string name="glance_flatline_rest_title">Flatline puhkeasendis</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>Skanneri punkt</item>
+        <item>Puhkepulss</item>
+        <item>Alati pulseeriv</item>
+    </string-array>
+    <string name="quickspace_scores_title">Reaalajas tulemused</string>
+    <string name="quickspace_scores_summary">Google\'i rakenduses jälgitavate meeskondade mängud</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> vs <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">OTSE</string>
+    <string name="glance_score_game">MÄNG</string>
+    <string name="glance_a11y_open_game">Ava mäng</string>
+    <string name="big_folder_enlarge">Suurenda kausta</string>
+    <string name="big_folder_shrink">Vähenda kausta</string>
+    <string name="big_folder_open">Ava kaust</string>
+    <string name="big_folder_rename">"Nimeta ümber"</string>
+    <string name="big_folder_style">"Stiil"</string>
+    <string name="big_folder_ungroup">Eemalda grupeerimine</string>
+    <string name="big_folder_lock">Lukusta kaust</string>
+    <string name="big_folder_unlock">Ava kaust</string>
+    <string name="big_folder_unlock_title">Ava „<xliff:g id="name" example="Games">%1$s</xliff:g>“</string>
+    <string name="big_folder_lock_needs_screen_lock">Kaustade lukustamiseks sea ekraanilukk</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, lukustatud kaust</string>
+    <string name="big_folder_ungroup_title">Kas eemaldada rakendused kaustast „<xliff:g id="name" example="Games">%1$s</xliff:g>“?</string>
+    <string name="big_folder_ungroup_message">Kaustas olevad rakendused teisaldatakse avakuvale.</string>
+    <string name="big_folder_ungroup_confirm">Eemalda grupeerimine</string>
+    <string name="big_folder_layout_grid">3 x 3</string>
+    <string name="big_folder_layout_large">2 x 2</string>
+    <string name="big_folder_layout_hierarchical">Üks suur rakendus</string>
+    <string name="big_folder_layout_circle">"Ring"</string>
+    <string name="big_folder_layout_list">Loend</string>
+    <string name="big_folder_style_title">Kaustastiil</string>
+    <string name="big_folder_style_reset">"Lähtesta"</string>
+    <string name="big_folder_style_color">"Värv"</string>
+    <string name="big_folder_style_color_theme">"Teema"</string>
+    <string name="big_folder_style_color_white">"Valge"</string>
+    <string name="big_folder_style_color_black">"Must"</string>
+    <string name="big_folder_style_color_accent">Aktsent</string>
+    <string name="big_folder_style_color_tertiary">Pehme aktsent</string>
+    <string name="big_folder_style_color_blue">"Sinine"</string>
+    <string name="big_folder_style_color_green">"Roheline"</string>
+    <string name="big_folder_style_color_pink">"Roosa"</string>
+    <string name="big_folder_style_image">"Pilt"</string>
+    <string name="big_folder_style_image_choose">Vali pilt</string>
+    <string name="big_folder_style_glass">Klaas</string>
+    <string name="big_folder_style_glass_follow">Järgi Liquid Glassi</string>
+    <string name="big_folder_style_glass_on">Klaas</string>
+    <string name="big_folder_style_glass_off">Lihtne</string>
+    <string name="big_folder_style_opacity">Läbipaistmatus</string>
+    <string name="big_folder_style_opacity_clear">Tühjenda</string>
+    <string name="big_folder_style_opacity_solid">Ühtlane</string>
+    <string name="big_folder_style_corners">Nurgad</string>
+    <string name="big_folder_style_icon_size">Ikooni suurus</string>
+    <string name="big_folder_style_border">Ääris</string>
+    <string name="big_folder_style_app_names">Rakenduste nimed kaustas</string>
+    <string name="big_folder_style_name">"Kausta nimi"</string>
+    <string name="big_folder_style_name_shadow">Nime vari</string>
+    <string name="big_folder_style_badges">"Märguandetäpid"</string>
+    <string name="big_folder_style_badges_follow">"Vaikeseade"</string>
+    <string name="big_folder_style_badges_dots">Punktid</string>
+    <string name="big_folder_style_badges_counts">Loendurid</string>
+    <string name="big_folder_style_badges_none">"Väljas"</string>
+    <string name="big_folder_style_tap">Puudutus avab kausta</string>
+    <string name="big_folder_style_tap_summary">Väljas: rakenduse puudutamine avab rakenduse</string>
+    <string name="big_folder_category_title">Kaustad</string>
+    <string name="big_folder_start_big_title">Uued kaustad algavad suurena</string>
+    <string name="big_folder_start_big_summary">Kui lohistad ühe rakenduse teise peale, võtab uus kaust suuruse 2 x 2, kui lehel on ruumi</string>
+    <string name="big_folder_small_nine_title">Väikesed kaustad</string>
+    <string name="big_folder_small_nine_on">Näita avakuval 9 rakendust</string>
+    <string name="big_folder_small_nine_off">Näita 4 rakendust</string>
+    <string name="folder_resized">Kausta laiuseks seatud %1$d, kõrguseks %2$d</string>
+    <string name="folder_frame_name">Muuda kausta suurust: %1$s</string>
+    <string name="icon_frame_name">Muuda ikooni suurust: %1$s</string>
+    <string name="icon_resized">Ikooni suurus muudetud</string>
+    <string name="increase_icon_size">Suurenda ikooni suurust</string>
+    <string name="decrease_icon_size">Vähenda ikooni suurust</string>
+    <string name="reset_icon_size">Lähtesta ikooni suurus</string>
 </resources>

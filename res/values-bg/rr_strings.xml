@@ -36,4 +36,82 @@
     <string name="neon_folders_title">Включи и папките</string>
     <string name="glance_flatline_vitals">Жизнени показатели</string>
     <string name="glance_flatline_alarm">Аларма <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">Изпращане към работната маса</string>
+    <string name="glance_flatline_rest_title">Flatline в покой</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>Точка за сканиране</item>
+        <item>Пулс в покой</item>
+        <item>Винаги пулсира</item>
+    </string-array>
+    <string name="quickspace_scores_title">Резултати на живо</string>
+    <string name="quickspace_scores_summary">Мачове на отборите, които следвате в приложението Google</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> срещу <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">НА ЖИВО</string>
+    <string name="glance_score_game">МАЧ</string>
+    <string name="glance_a11y_open_game">Отваряне на мача</string>
+    <string name="big_folder_enlarge">Увеличаване на папката</string>
+    <string name="big_folder_shrink">Намаляване на папката</string>
+    <string name="big_folder_open">Отваряне на папката</string>
+    <string name="big_folder_rename">"Преименуване"</string>
+    <string name="big_folder_style">"Стил"</string>
+    <string name="big_folder_ungroup">Разгрупиране</string>
+    <string name="big_folder_lock">Заключване на папката</string>
+    <string name="big_folder_unlock">Отключване на папката</string>
+    <string name="big_folder_unlock_title">Отключване на „<xliff:g id="name" example="Games">%1$s</xliff:g>“</string>
+    <string name="big_folder_lock_needs_screen_lock">Задайте заключване на екрана, за да заключвате папки</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, заключена папка</string>
+    <string name="big_folder_ungroup_title">Да се разгрупират приложенията от „<xliff:g id="name" example="Games">%1$s</xliff:g>“?</string>
+    <string name="big_folder_ungroup_message">Приложенията в папката ще бъдат преместени на началния екран.</string>
+    <string name="big_folder_ungroup_confirm">Разгрупиране</string>
+    <string name="big_folder_layout_grid">3 на 3</string>
+    <string name="big_folder_layout_large">2 на 2</string>
+    <string name="big_folder_layout_hierarchical">Голямо приложение</string>
+    <string name="big_folder_layout_circle">"Кръг"</string>
+    <string name="big_folder_layout_list">Списък</string>
+    <string name="big_folder_style_title">Стил на папката</string>
+    <string name="big_folder_style_reset">"Нулиране"</string>
+    <string name="big_folder_style_color">"Цвят"</string>
+    <string name="big_folder_style_color_theme">"Тема"</string>
+    <string name="big_folder_style_color_white">"Бял"</string>
+    <string name="big_folder_style_color_black">"Черен"</string>
+    <string name="big_folder_style_color_accent">Акцент</string>
+    <string name="big_folder_style_color_tertiary">Мек акцент</string>
+    <string name="big_folder_style_color_blue">"Синьо"</string>
+    <string name="big_folder_style_color_green">"зелено"</string>
+    <string name="big_folder_style_color_pink">"розово"</string>
+    <string name="big_folder_style_image">"Изображение"</string>
+    <string name="big_folder_style_image_choose">Избери изображение</string>
+    <string name="big_folder_style_glass">Стъкло</string>
+    <string name="big_folder_style_glass_follow">Следвай Liquid Glass</string>
+    <string name="big_folder_style_glass_on">Стъкло</string>
+    <string name="big_folder_style_glass_off">Просто</string>
+    <string name="big_folder_style_opacity">Непрозрачност</string>
+    <string name="big_folder_style_opacity_clear">Изчистване</string>
+    <string name="big_folder_style_opacity_solid">Плътен</string>
+    <string name="big_folder_style_corners">Закръгляне на ъгли</string>
+    <string name="big_folder_style_icon_size">Размер на иконата</string>
+    <string name="big_folder_style_border">Рамка</string>
+    <string name="big_folder_style_app_names">Имена на приложенията в папката</string>
+    <string name="big_folder_style_name">"Име на папката"</string>
+    <string name="big_folder_style_name_shadow">Сянка на името</string>
+    <string name="big_folder_style_badges">"Точки за известия"</string>
+    <string name="big_folder_style_badges_follow">"По подразбиране"</string>
+    <string name="big_folder_style_badges_dots">Точки</string>
+    <string name="big_folder_style_badges_counts">Брояч</string>
+    <string name="big_folder_style_badges_none">"Изкл."</string>
+    <string name="big_folder_style_tap">Докосване отваря папката</string>
+    <string name="big_folder_style_tap_summary">Изкл.: докосването отваря приложението</string>
+    <string name="big_folder_category_title">Папки</string>
+    <string name="big_folder_start_big_title">Новите папки започват големи</string>
+    <string name="big_folder_start_big_summary">Когато пуснеш едно приложение върху друго, новата папка заема 2×2, ако има място на страницата</string>
+    <string name="big_folder_small_nine_title">Малки папки</string>
+    <string name="big_folder_small_nine_on">Показване на 9 приложения на началния екран</string>
+    <string name="big_folder_small_nine_off">Показване на 4 приложения</string>
+    <string name="folder_resized">Папката е преоразмерена: ширина %1$d, височина %2$d</string>
+    <string name="folder_frame_name">Преоразмеряване на папка %1$s</string>
+    <string name="icon_frame_name">Преоразмеряване на икона %1$s</string>
+    <string name="icon_resized">Размерът на иконата е променен</string>
+    <string name="increase_icon_size">Увеличаване на размера на иконата</string>
+    <string name="decrease_icon_size">Намаляване на размера на иконата</string>
+    <string name="reset_icon_size">Възстановяване на размера на иконата</string>
 </resources>

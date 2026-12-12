@@ -36,4 +36,82 @@
     <string name="neon_folders_title">پوشه‌ها هم</string>
     <string name="glance_flatline_vitals">شاخص‌های حیاتی</string>
     <string name="glance_flatline_alarm">آلارم <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">فرستادن به میز کار</string>
+    <string name="glance_flatline_rest_title">Flatline در حالت سکون</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>نقطه اسکن</item>
+        <item>ضربان در حالت استراحت</item>
+        <item>همیشه در حال ضربان</item>
+    </string-array>
+    <string name="quickspace_scores_title">نتایج زنده</string>
+    <string name="quickspace_scores_summary">بازی‌های تیم‌هایی که در برنامه Google دنبال می‌کنید</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> در برابر <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">زنده</string>
+    <string name="glance_score_game">بازی</string>
+    <string name="glance_a11y_open_game">باز کردن بازی</string>
+    <string name="big_folder_enlarge">بزرگ‌کردن پوشه</string>
+    <string name="big_folder_shrink">کوچک‌کردن پوشه</string>
+    <string name="big_folder_open">باز کردن پوشه</string>
+    <string name="big_folder_rename">"تغییر نام"</string>
+    <string name="big_folder_style">"سبک"</string>
+    <string name="big_folder_ungroup">جدا کردن</string>
+    <string name="big_folder_lock">قفل کردن پوشه</string>
+    <string name="big_folder_unlock">باز کردن قفل پوشه</string>
+    <string name="big_folder_unlock_title">باز کردن قفل \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"</string>
+    <string name="big_folder_lock_needs_screen_lock">برای قفل کردن پوشه‌ها، قفل صفحه تنظیم کنید</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>، پوشه قفل‌شده</string>
+    <string name="big_folder_ungroup_title">برنامه‌ها از \"<xliff:g id="name" example="Games">%1$s</xliff:g>\" جدا شوند؟</string>
+    <string name="big_folder_ungroup_message">برنامه‌های داخل پوشه به صفحه اصلی منتقل می‌شوند.</string>
+    <string name="big_folder_ungroup_confirm">جدا کردن</string>
+    <string name="big_folder_layout_grid">۳ در ۳</string>
+    <string name="big_folder_layout_large">۲ در ۲</string>
+    <string name="big_folder_layout_hierarchical">یک برنامه بزرگ</string>
+    <string name="big_folder_layout_circle">"دایره"</string>
+    <string name="big_folder_layout_list">فهرست</string>
+    <string name="big_folder_style_title">سبک پوشه</string>
+    <string name="big_folder_style_reset">"بازنشانی"</string>
+    <string name="big_folder_style_color">"رنگ"</string>
+    <string name="big_folder_style_color_theme">"زمینه"</string>
+    <string name="big_folder_style_color_white">"سفید"</string>
+    <string name="big_folder_style_color_black">"سياه"</string>
+    <string name="big_folder_style_color_accent">لهجه</string>
+    <string name="big_folder_style_color_tertiary">تأکید ملایم</string>
+    <string name="big_folder_style_color_blue">"آبی"</string>
+    <string name="big_folder_style_color_green">"سبز"</string>
+    <string name="big_folder_style_color_pink">"صورتی"</string>
+    <string name="big_folder_style_image">"تصویر"</string>
+    <string name="big_folder_style_image_choose">انتخاب تصویر</string>
+    <string name="big_folder_style_glass">شیشه‌ای</string>
+    <string name="big_folder_style_glass_follow">پیروی از Liquid Glass</string>
+    <string name="big_folder_style_glass_on">شیشه‌ای</string>
+    <string name="big_folder_style_glass_off">ساده</string>
+    <string name="big_folder_style_opacity">کدورت</string>
+    <string name="big_folder_style_opacity_clear">پاک کردن</string>
+    <string name="big_folder_style_opacity_solid">توپر</string>
+    <string name="big_folder_style_corners">گوشه‌ها</string>
+    <string name="big_folder_style_icon_size">اندازه آیکن</string>
+    <string name="big_folder_style_border">حاشیه</string>
+    <string name="big_folder_style_app_names">نام برنامه‌ها در پوشه</string>
+    <string name="big_folder_style_name">"نام پوشه"</string>
+    <string name="big_folder_style_name_shadow">سایه نام</string>
+    <string name="big_folder_style_badges">"نقطه‌های اعلان"</string>
+    <string name="big_folder_style_badges_follow">"پیش‌فرض"</string>
+    <string name="big_folder_style_badges_dots">نقطه‌ها</string>
+    <string name="big_folder_style_badges_counts">شمارش</string>
+    <string name="big_folder_style_badges_none">"خاموش"</string>
+    <string name="big_folder_style_tap">ضربه، پوشه را باز می‌کند</string>
+    <string name="big_folder_style_tap_summary">خاموش: ضربه روی برنامه، آن را باز می‌کند</string>
+    <string name="big_folder_category_title">پوشه‌ها</string>
+    <string name="big_folder_start_big_title">پوشه‌های جدید بزرگ شروع شوند</string>
+    <string name="big_folder_start_big_summary">وقتی برنامه‌ای را روی برنامهٔ دیگر می‌اندازید، اگر جای کافی باشد پوشه جدید ۲×۲ می‌شود</string>
+    <string name="big_folder_small_nine_title">پوشه‌های کوچک</string>
+    <string name="big_folder_small_nine_on">نمایش ۹ برنامه در صفحه اصلی</string>
+    <string name="big_folder_small_nine_off">نمایش ۴ برنامه</string>
+    <string name="folder_resized">اندازه پوشه به عرض %1$d و ارتفاع %2$d تغییر کرد</string>
+    <string name="folder_frame_name">تغییر اندازه پوشه %1$s</string>
+    <string name="icon_frame_name">تغییر اندازه نماد %1$s</string>
+    <string name="icon_resized">اندازه نماد تغییر کرد</string>
+    <string name="increase_icon_size">افزایش اندازه نماد</string>
+    <string name="decrease_icon_size">کاهش اندازه نماد</string>
+    <string name="reset_icon_size">بازنشانی اندازه نماد</string>
 </resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="big_folder_style">Stilo</string>
+    <string name="big_folder_style_reset">Restarigi</string>
+    <string name="big_folder_style_color">Koloro</string>
+    <string name="big_folder_style_color_theme">Etoso</string>
+    <string name="big_folder_style_color_black">Nigra</string>
+    <string name="big_folder_style_badges_follow">Defaŭlte</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="color_picker_saturation">Saturación</string>
+    <string name="color_picker_brightness">Brillu</string>
+    <string name="color_picker_red">Coloráu</string>
+    <string name="color_picker_green">Verde</string>
+    <string name="color_picker_blue">Azul</string>
+    <string name="label_search">Buscar</string>
+    <string name="label_voice_search">Busca per voz</string>
+    <string name="dock_theme_title">Iconos temáticos</string>
+    <string name="rename_app_reset">Reafitar</string>
+    <string name="app_info_custom_icon_title">Iconu personalizáu</string>
+    <string name="resize_icon_label">Redimensionar</string>
+    <string name="productivity_category_label">Productividá</string>
+    <string name="news_category_label">Noticies</string>
+    <string name="audio_category_label">Audiu</string>
+    <string name="image_category_label">Imaxe</string>
+    <string name="drawer_list_title">Distribución</string>
+    <string name="feed_default">Por defeutu</string>
+    <string name="recents_task_corner_radius_default">Por defeutu</string>
+    <string name="lock_task_in_recents">Bloquéu</string>
+    <string name="unlock_task_from_recents">Desbloquiar</string>
+    <string name="recents_gestures_category_title">Xestos</string>
+    <string name="recents_share_title">Compartir</string>
+</resources>

@@ -36,4 +36,82 @@
     <string name="neon_folders_title">Նաև թղթապանակները</string>
     <string name="glance_flatline_vitals">Կենսական ցուցանիշներ</string>
     <string name="glance_flatline_alarm">Զարթուցիչ <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">Ուղարկել աշխատանքային սեղան</string>
+    <string name="glance_flatline_rest_title">Հանգիստ վիճակում՝ Flatline</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>Սկանավորման կետ</item>
+        <item>Հանգստի զարկերակ</item>
+        <item>Միշտ բաբախող</item>
+    </string-array>
+    <string name="quickspace_scores_title">Կենդանի արդյունքներ</string>
+    <string name="quickspace_scores_summary">Google հավելվածում հետևած թիմերի խաղերը</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> ընդդեմ <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">ՈՒՂԻՂ</string>
+    <string name="glance_score_game">ԽԱՂ</string>
+    <string name="glance_a11y_open_game">Բացել խաղը</string>
+    <string name="big_folder_enlarge">Մեծացնել թղթապանակը</string>
+    <string name="big_folder_shrink">Փոքրացնել թղթապանակը</string>
+    <string name="big_folder_open">Բացել թղթապանակը</string>
+    <string name="big_folder_rename">"Վերանվանել"</string>
+    <string name="big_folder_style">"Ոճ"</string>
+    <string name="big_folder_ungroup">Տարանջատել</string>
+    <string name="big_folder_lock">Կողպել թղթապանակը</string>
+    <string name="big_folder_unlock">Ապակողպել թղթապանակը</string>
+    <string name="big_folder_unlock_title">Ապակողպել «<xliff:g id="name" example="Games">%1$s</xliff:g>»-ը</string>
+    <string name="big_folder_lock_needs_screen_lock">Սահմանեք էկրանի կողպում թղթապանակները կողպելու համար</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, կողպված թղթապանակ</string>
+    <string name="big_folder_ungroup_title">Տարանջատե՞լ հավելվածները «<xliff:g id="name" example="Games">%1$s</xliff:g>»-ից</string>
+    <string name="big_folder_ungroup_message">Թղթապանակի հավելվածները կտեղափոխվեն հիմնական էկրան։</string>
+    <string name="big_folder_ungroup_confirm">Տարանջատել</string>
+    <string name="big_folder_layout_grid">3 x 3</string>
+    <string name="big_folder_layout_large">2 x 2</string>
+    <string name="big_folder_layout_hierarchical">Մեկ մեծ հավելված</string>
+    <string name="big_folder_layout_circle">"Օղակ"</string>
+    <string name="big_folder_layout_list">Ցուցակ</string>
+    <string name="big_folder_style_title">Թղթապանակի ոճ</string>
+    <string name="big_folder_style_reset">"Զրոյացնել"</string>
+    <string name="big_folder_style_color">"Գույն"</string>
+    <string name="big_folder_style_color_theme">"Թեմա"</string>
+    <string name="big_folder_style_color_white">"Սպիտակ"</string>
+    <string name="big_folder_style_color_black">"Սև"</string>
+    <string name="big_folder_style_color_accent">Շեշտ</string>
+    <string name="big_folder_style_color_tertiary">Փափուկ շեշտադրում</string>
+    <string name="big_folder_style_color_blue">"Կապույտ"</string>
+    <string name="big_folder_style_color_green">"Կանաչ"</string>
+    <string name="big_folder_style_color_pink">"Վարդագույն"</string>
+    <string name="big_folder_style_image">"Պատկեր"</string>
+    <string name="big_folder_style_image_choose">Ընտրել պատկեր</string>
+    <string name="big_folder_style_glass">Ապակե</string>
+    <string name="big_folder_style_glass_follow">Հետևել Liquid Glass-ին</string>
+    <string name="big_folder_style_glass_on">Ապակե</string>
+    <string name="big_folder_style_glass_off">Պարզ</string>
+    <string name="big_folder_style_opacity">Անթափանցություն</string>
+    <string name="big_folder_style_opacity_clear">Մաքրել</string>
+    <string name="big_folder_style_opacity_solid">Ամուր</string>
+    <string name="big_folder_style_corners">Անկյուններ</string>
+    <string name="big_folder_style_icon_size">Պատկերակի չափը</string>
+    <string name="big_folder_style_border">Եզր</string>
+    <string name="big_folder_style_app_names">Հավելվածների անունները թղթապանակում</string>
+    <string name="big_folder_style_name">"Պանակի անունը"</string>
+    <string name="big_folder_style_name_shadow">Անվան ստվեր</string>
+    <string name="big_folder_style_badges">"Ծանուցումների կետիկներ"</string>
+    <string name="big_folder_style_badges_follow">"Կանխադրված"</string>
+    <string name="big_folder_style_badges_dots">Կետեր</string>
+    <string name="big_folder_style_badges_counts">Հաշվիչներ</string>
+    <string name="big_folder_style_badges_none">"Անջատված է"</string>
+    <string name="big_folder_style_tap">Հպումը բացում է թղթապանակը</string>
+    <string name="big_folder_style_tap_summary">Անջատված. հպելիս հավելվածը բացվում է</string>
+    <string name="big_folder_category_title">Թղթապանակներ</string>
+    <string name="big_folder_start_big_title">Նոր թղթապանակները սկզբում մեծ են</string>
+    <string name="big_folder_start_big_summary">Երբ մեկ հավելված գցում եք մյուսի վրա, նոր թղթապանակը զբաղեցնում է 2 x 2, եթե էջում տեղ կա</string>
+    <string name="big_folder_small_nine_title">Փոքր թղթապանակներ</string>
+    <string name="big_folder_small_nine_on">Ցուցադրել 9 հավելված հիմնական էկրանին</string>
+    <string name="big_folder_small_nine_off">Ցուցադրել 4 հավելված</string>
+    <string name="folder_resized">Թղթապանակի չափը՝ լայնություն %1$d, բարձրություն %2$d</string>
+    <string name="folder_frame_name">Փոխել %1$s թղթապանակի չափը</string>
+    <string name="icon_frame_name">Փոխել %1$s պատկերակի չափը</string>
+    <string name="icon_resized">Պատկերակի չափը փոխվեց</string>
+    <string name="increase_icon_size">Մեծացնել պատկերակի չափը</string>
+    <string name="decrease_icon_size">Փոքրացնել պատկերակի չափը</string>
+    <string name="reset_icon_size">Վերականգնել պատկերակի չափը</string>
 </resources>

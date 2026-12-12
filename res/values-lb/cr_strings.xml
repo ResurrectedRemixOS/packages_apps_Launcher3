@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="color_picker_hue">Faarftoun</string>
+    <string name="color_picker_saturation">Sättegung</string>
+    <string name="color_picker_brightness">Hellegkeet</string>
+    <string name="color_picker_red">Rout</string>
+    <string name="color_picker_green">Gréng</string>
+    <string name="color_picker_blue">Blo</string>
+    <string name="label_search">Sichen</string>
+    <string name="label_voice_search">Stëmmsich</string>
+    <string name="rename_app_reset">Zrécksetzen</string>
+    <string name="news_category_label">Neiegkeeten</string>
+    <string name="audio_category_label">Toun</string>
+    <string name="drawer_list_title">Layout</string>
+    <string name="feed_default">Standard</string>
+    <string name="recents_task_corner_radius_default">Standard</string>
+    <string name="lock_task_in_recents">Schlass</string>
+    <string name="unlock_task_from_recents">Entspären</string>
+    <string name="recents_gestures_category_title">Gesten</string>
+    <string name="recents_share_title">Deelen</string>
+</resources>

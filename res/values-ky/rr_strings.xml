@@ -36,4 +36,82 @@
     <string name="neon_folders_title">Папкалар да</string>
     <string name="glance_flatline_vitals">Көрсөткүчтөр</string>
     <string name="glance_flatline_alarm">Ойготкуч <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">Иш тактасына жөнөтүү</string>
+    <string name="glance_flatline_rest_title">Тынч абалда Flatline</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>Скандоо чекити</item>
+        <item>Тынч абалдагы пульс</item>
+        <item>Ар дайым согуп турат</item>
+    </string-array>
+    <string name="quickspace_scores_title">Жандуу упайлар</string>
+    <string name="quickspace_scores_summary">Google колдонмосунда жазылган командалардын оюндары</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> жана <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">ТҮЗ ЭФИР</string>
+    <string name="glance_score_game">ОЮН</string>
+    <string name="glance_a11y_open_game">Оюнду ачуу</string>
+    <string name="big_folder_enlarge">Папканы чоңойтуу</string>
+    <string name="big_folder_shrink">Папканы кичирейтүү</string>
+    <string name="big_folder_open">Папканы ачуу</string>
+    <string name="big_folder_rename">"Аталышын өзгөртүү"</string>
+    <string name="big_folder_style">"Стиль"</string>
+    <string name="big_folder_ungroup">Папканы бөлүү</string>
+    <string name="big_folder_lock">Папканы кулпулоо</string>
+    <string name="big_folder_unlock">Папканы ачуу</string>
+    <string name="big_folder_unlock_title">\"<xliff:g id="name" example="Games">%1$s</xliff:g>\" ачуу</string>
+    <string name="big_folder_lock_needs_screen_lock">Папкаларды кулпулоо үчүн экранды кулпулаңыз</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, кулпуланган папка</string>
+    <string name="big_folder_ungroup_title">\"<xliff:g id="name" example="Games">%1$s</xliff:g>\" папкасынан колдонмолор бөлүнсүнбү?</string>
+    <string name="big_folder_ungroup_message">Папкадагы колдонмолор Башкы экранга көчүрүлөт.</string>
+    <string name="big_folder_ungroup_confirm">Папканы бөлүү</string>
+    <string name="big_folder_layout_grid">3 × 3</string>
+    <string name="big_folder_layout_large">2 × 2</string>
+    <string name="big_folder_layout_hierarchical">Бир чоң колдонмо</string>
+    <string name="big_folder_layout_circle">"Тегерек"</string>
+    <string name="big_folder_layout_list">Тизме</string>
+    <string name="big_folder_style_title">Папканын стили</string>
+    <string name="big_folder_style_reset">"Баштапкы абалга келтирүү"</string>
+    <string name="big_folder_style_color">"Түс"</string>
+    <string name="big_folder_style_color_theme">"Тема"</string>
+    <string name="big_folder_style_color_white">"Ак"</string>
+    <string name="big_folder_style_color_black">"Кара"</string>
+    <string name="big_folder_style_color_accent">Акцент</string>
+    <string name="big_folder_style_color_tertiary">Жумшак акцент</string>
+    <string name="big_folder_style_color_blue">"Көк"</string>
+    <string name="big_folder_style_color_green">"Жашыл"</string>
+    <string name="big_folder_style_color_pink">"Кызгылтым"</string>
+    <string name="big_folder_style_image">"Сүрөт"</string>
+    <string name="big_folder_style_image_choose">Сүрөт тандоо</string>
+    <string name="big_folder_style_glass">Айнек</string>
+    <string name="big_folder_style_glass_follow">Liquid Glass менен бирдей</string>
+    <string name="big_folder_style_glass_on">Айнек</string>
+    <string name="big_folder_style_glass_off">Жөнөкөй</string>
+    <string name="big_folder_style_opacity">Мөлдүрлүгү</string>
+    <string name="big_folder_style_opacity_clear">Тазалоо</string>
+    <string name="big_folder_style_opacity_solid">Бир түстүү</string>
+    <string name="big_folder_style_corners">Бурчтар</string>
+    <string name="big_folder_style_icon_size">Белгиче өлчөмү</string>
+    <string name="big_folder_style_border">Чек ара</string>
+    <string name="big_folder_style_app_names">Папкадагы колдонмонун аттары</string>
+    <string name="big_folder_style_name">"Папканын аталышы"</string>
+    <string name="big_folder_style_name_shadow">Аттын көлөкөсү</string>
+    <string name="big_folder_style_badges">"Билдирмелер белгилери"</string>
+    <string name="big_folder_style_badges_follow">"Демейки"</string>
+    <string name="big_folder_style_badges_dots">Чекиттер</string>
+    <string name="big_folder_style_badges_counts">Санактар</string>
+    <string name="big_folder_style_badges_none">"Өчүк"</string>
+    <string name="big_folder_style_tap">Басканда папка ачылат</string>
+    <string name="big_folder_style_tap_summary">Өчүк: колдонмону басканда, колдонмо ачылат</string>
+    <string name="big_folder_category_title">Папкалар</string>
+    <string name="big_folder_start_big_title">Жаңы папкалар чоң башталат</string>
+    <string name="big_folder_start_big_summary">Бир колдонмону экинчисинин үстүнө таштаганда, бетте орун болсо, жаңы папка 2 × 2 болот</string>
+    <string name="big_folder_small_nine_title">Кичине папкалар</string>
+    <string name="big_folder_small_nine_on">Башкы экранда 9 колдонмо көрсөтүлсүн</string>
+    <string name="big_folder_small_nine_off">4 колдонмо көрсөтүлсүн</string>
+    <string name="folder_resized">Папканын өлчөмү туурасы %1$d, бийиктиги %2$d болуп өзгөрдү</string>
+    <string name="folder_frame_name">%1$s папкасынын өлчөмүн өзгөртүү</string>
+    <string name="icon_frame_name">%1$s сүрөтчөсүнүн өлчөмүн өзгөртүү</string>
+    <string name="icon_resized">Сүрөтчөнүн өлчөмү өзгөрдү</string>
+    <string name="increase_icon_size">Сүрөтчөнүн өлчөмүн чоңойтуу</string>
+    <string name="decrease_icon_size">Сүрөтчөнүн өлчөмүн кичирейтүү</string>
+    <string name="reset_icon_size">Сүрөтчөнүн өлчөмүн баштапкы абалга келтирүү</string>
 </resources>

@@ -36,4 +36,82 @@
     <string name="neon_folders_title">Ir aplankai</string>
     <string name="glance_flatline_vitals">Gyvybiniai rodikliai</string>
     <string name="glance_flatline_alarm">Signalas <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">Siųsti į darbastalį</string>
+    <string name="glance_flatline_rest_title">Flatline ramybės būsenoje</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>Skenavimo taškas</item>
+        <item>Ramus pulsas</item>
+        <item>Visada plakantis</item>
+    </string-array>
+    <string name="quickspace_scores_title">Tiesioginiai rezultatai</string>
+    <string name="quickspace_scores_summary">Komandų, kurias sekate Google programėlėje, rungtynės</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> prieš <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">TIESIOGIAI</string>
+    <string name="glance_score_game">RUNGTYNĖS</string>
+    <string name="glance_a11y_open_game">Atidaryti rungtynes</string>
+    <string name="big_folder_enlarge">Padidinti aplanką</string>
+    <string name="big_folder_shrink">Sumažinti aplanką</string>
+    <string name="big_folder_open">Atidaryti aplanką</string>
+    <string name="big_folder_rename">"Pervardyti"</string>
+    <string name="big_folder_style">"Stilius"</string>
+    <string name="big_folder_ungroup">Išskaidyti</string>
+    <string name="big_folder_lock">Užrakinti aplanką</string>
+    <string name="big_folder_unlock">Atrakinti aplanką</string>
+    <string name="big_folder_unlock_title">Atrakinti „<xliff:g id="name" example="Games">%1$s</xliff:g>“</string>
+    <string name="big_folder_lock_needs_screen_lock">Nustatykite ekrano užraktą, kad galėtumėte užrakinti aplankus</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, užrakintas aplankas</string>
+    <string name="big_folder_ungroup_title">Išskaidyti programas iš „<xliff:g id="name" example="Games">%1$s</xliff:g>“?</string>
+    <string name="big_folder_ungroup_message">Aplanke esančios programos bus perkeltos į pagrindinį ekraną.</string>
+    <string name="big_folder_ungroup_confirm">Išskaidyti</string>
+    <string name="big_folder_layout_grid">3 × 3</string>
+    <string name="big_folder_layout_large">2 × 2</string>
+    <string name="big_folder_layout_hierarchical">Viena didelė programa</string>
+    <string name="big_folder_layout_circle">"Draugų ratas"</string>
+    <string name="big_folder_layout_list">Sąrašas</string>
+    <string name="big_folder_style_title">Aplankalo stilius</string>
+    <string name="big_folder_style_reset">"Nustatyti iš naujo"</string>
+    <string name="big_folder_style_color">"Spalva"</string>
+    <string name="big_folder_style_color_theme">"Tema"</string>
+    <string name="big_folder_style_color_white">"Balta"</string>
+    <string name="big_folder_style_color_black">"Juoda"</string>
+    <string name="big_folder_style_color_accent">Akcentas</string>
+    <string name="big_folder_style_color_tertiary">Švelnus akcentas</string>
+    <string name="big_folder_style_color_blue">"Mėlyna"</string>
+    <string name="big_folder_style_color_green">"Žalia"</string>
+    <string name="big_folder_style_color_pink">"Rožinė"</string>
+    <string name="big_folder_style_image">"Vaizdas"</string>
+    <string name="big_folder_style_image_choose">Pasirinkti vaizdą</string>
+    <string name="big_folder_style_glass">Stiklas</string>
+    <string name="big_folder_style_glass_follow">Sekti Liquid Glass</string>
+    <string name="big_folder_style_glass_on">Stiklas</string>
+    <string name="big_folder_style_glass_off">Paprastas</string>
+    <string name="big_folder_style_opacity">Nepermatomumas</string>
+    <string name="big_folder_style_opacity_clear">Išvalyti</string>
+    <string name="big_folder_style_opacity_solid">Vientisa</string>
+    <string name="big_folder_style_corners">Kampai</string>
+    <string name="big_folder_style_icon_size">Piktogramos dydis</string>
+    <string name="big_folder_style_border">Kraštinė</string>
+    <string name="big_folder_style_app_names">Programų pavadinimai aplanke</string>
+    <string name="big_folder_style_name">"Aplanko pavadinimas"</string>
+    <string name="big_folder_style_name_shadow">Pavadinimo šešėlis</string>
+    <string name="big_folder_style_badges">"Pranešimų taškai"</string>
+    <string name="big_folder_style_badges_follow">"Numatytasis"</string>
+    <string name="big_folder_style_badges_dots">Taškai</string>
+    <string name="big_folder_style_badges_counts">Skaičiai</string>
+    <string name="big_folder_style_badges_none">"Išjungta"</string>
+    <string name="big_folder_style_tap">Bakstelėjimas atidaro aplanką</string>
+    <string name="big_folder_style_tap_summary">Išjungta: bakstelėjus programą, atidaroma programa</string>
+    <string name="big_folder_category_title">Aplankai</string>
+    <string name="big_folder_start_big_title">Nauji aplankai pradedami dideli</string>
+    <string name="big_folder_start_big_summary">Kai vieną programą užvedate ant kitos, naujas aplankas užima 2 × 2, jei puslapyje yra vietos</string>
+    <string name="big_folder_small_nine_title">Maži aplankai</string>
+    <string name="big_folder_small_nine_on">Pagrindiniame ekrane rodyti 9 programas</string>
+    <string name="big_folder_small_nine_off">Rodyti 4 programas</string>
+    <string name="folder_resized">Aplankas pakeistas: plotis %1$d, aukštis %2$d</string>
+    <string name="folder_frame_name">Keisti %1$s aplanko dydį</string>
+    <string name="icon_frame_name">Keisti %1$s piktogramos dydį</string>
+    <string name="icon_resized">Piktogramos dydis pakeistas</string>
+    <string name="increase_icon_size">Padidinti piktogramos dydį</string>
+    <string name="decrease_icon_size">Sumažinti piktogramos dydį</string>
+    <string name="reset_icon_size">Atstatyti piktogramos dydį</string>
 </resources>

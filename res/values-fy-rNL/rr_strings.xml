@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="big_folder_rename">Omneame</string>
+    <string name="big_folder_layout_circle">Sirkel</string>
+    <string name="big_folder_style_reset">Opnij ynstelle</string>
+    <string name="big_folder_style_color_blue">Blau</string>
+    <string name="big_folder_style_color_green">Grien</string>
+    <string name="big_folder_style_badges_follow">Standert</string>
+    <string name="big_folder_style_badges_none">Ut</string>
+</resources>

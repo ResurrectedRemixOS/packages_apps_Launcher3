@@ -36,4 +36,82 @@
     <string name="neon_folders_title">Edhe dosjet</string>
     <string name="glance_flatline_vitals">Shenjat jetësore</string>
     <string name="glance_flatline_alarm">Alarmi <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">Dërgo te tavolina e punës</string>
+    <string name="glance_flatline_rest_title">Flatline në gjendje pushimi</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>Pika skanuese</item>
+        <item>Pulsi në pushim</item>
+        <item>Gjithmonë duke rrahur</item>
+    </string-array>
+    <string name="quickspace_scores_title">Rezultatet live</string>
+    <string name="quickspace_scores_summary">Ndeshjet e ekipeve që ndjek në aplikacionin Google</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> kundër <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">DRJETPËRDREJT</string>
+    <string name="glance_score_game">LOJË</string>
+    <string name="glance_a11y_open_game">Hap ndeshjen</string>
+    <string name="big_folder_enlarge">Zmadho dosjen</string>
+    <string name="big_folder_shrink">Zvogëlo dosjen</string>
+    <string name="big_folder_open">Hap dosjen</string>
+    <string name="big_folder_rename">"Riemërto"</string>
+    <string name="big_folder_style">"Stili"</string>
+    <string name="big_folder_ungroup">Çgrupo</string>
+    <string name="big_folder_lock">Kyç dosjen</string>
+    <string name="big_folder_unlock">Zhbllokoje dosjen</string>
+    <string name="big_folder_unlock_title">Zhbllokoje \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"</string>
+    <string name="big_folder_lock_needs_screen_lock">Vendos një kyçje ekrani për të kyçur dosjet</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, dosje e kyçur</string>
+    <string name="big_folder_ungroup_title">Të çgrupohen aplikacionet nga \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"?</string>
+    <string name="big_folder_ungroup_message">Aplikacionet në dosje do të zhvendosen në ekranin bazë.</string>
+    <string name="big_folder_ungroup_confirm">Çgrupo</string>
+    <string name="big_folder_layout_grid">3 me 3</string>
+    <string name="big_folder_layout_large">2 me 2</string>
+    <string name="big_folder_layout_hierarchical">Një aplikacion i madh</string>
+    <string name="big_folder_layout_circle">"Rrethi"</string>
+    <string name="big_folder_layout_list">Listë</string>
+    <string name="big_folder_style_title">Stili i dosjes</string>
+    <string name="big_folder_style_reset">"Rivendos"</string>
+    <string name="big_folder_style_color">"Ngjyra"</string>
+    <string name="big_folder_style_color_theme">"Tema"</string>
+    <string name="big_folder_style_color_white">"E bardhë"</string>
+    <string name="big_folder_style_color_black">"E zezë"</string>
+    <string name="big_folder_style_color_accent">Theksi</string>
+    <string name="big_folder_style_color_tertiary">Theks i butë</string>
+    <string name="big_folder_style_color_blue">"Blu"</string>
+    <string name="big_folder_style_color_green">"E gjelbër"</string>
+    <string name="big_folder_style_color_pink">"Rozë"</string>
+    <string name="big_folder_style_image">"Imazh"</string>
+    <string name="big_folder_style_image_choose">Zgjidh imazhin</string>
+    <string name="big_folder_style_glass">Xham</string>
+    <string name="big_folder_style_glass_follow">Ndiq Liquid Glass</string>
+    <string name="big_folder_style_glass_on">Xham</string>
+    <string name="big_folder_style_glass_off">E thjeshtë</string>
+    <string name="big_folder_style_opacity">Opacitet</string>
+    <string name="big_folder_style_opacity_clear">Pastro</string>
+    <string name="big_folder_style_opacity_solid">Solid</string>
+    <string name="big_folder_style_corners">Qoshet</string>
+    <string name="big_folder_style_icon_size">Madhësia e ikonës</string>
+    <string name="big_folder_style_border">Kornizë</string>
+    <string name="big_folder_style_app_names">Emrat e aplikacioneve në dosje</string>
+    <string name="big_folder_style_name">"Emri i dosjes"</string>
+    <string name="big_folder_style_name_shadow">Hija e emrit</string>
+    <string name="big_folder_style_badges">"Pikat e njoftimeve"</string>
+    <string name="big_folder_style_badges_follow">"E parazgjedhur"</string>
+    <string name="big_folder_style_badges_dots">Pika</string>
+    <string name="big_folder_style_badges_counts">Numërimi</string>
+    <string name="big_folder_style_badges_none">"Joaktiv"</string>
+    <string name="big_folder_style_tap">Prekja hap dosjen</string>
+    <string name="big_folder_style_tap_summary">Joaktiv: prekja e aplikacionit e hap aplikacionin</string>
+    <string name="big_folder_category_title">Dosjet</string>
+    <string name="big_folder_start_big_title">Dosjet e reja fillojnë të mëdha</string>
+    <string name="big_folder_start_big_summary">Kur lë një aplikacion mbi një tjetër, dosja e re zë 2×2 nëse faqja ka vend</string>
+    <string name="big_folder_small_nine_title">Dosje të vogla</string>
+    <string name="big_folder_small_nine_on">Shfaq 9 aplikacione në ekranin bazë</string>
+    <string name="big_folder_small_nine_off">Shfaq 4 aplikacione</string>
+    <string name="folder_resized">Dosja u ndryshua në gjerësi %1$d dhe lartësi %2$d</string>
+    <string name="folder_frame_name">Ndrysho madhësinë e dosjes %1$s</string>
+    <string name="icon_frame_name">Ndrysho madhësinë e ikonës %1$s</string>
+    <string name="icon_resized">Madhësia e ikonës u ndryshua</string>
+    <string name="increase_icon_size">Rrit madhësinë e ikonës</string>
+    <string name="decrease_icon_size">Zvogëlo madhësinë e ikonës</string>
+    <string name="reset_icon_size">Rivendos madhësinë e ikonës</string>
 </resources>

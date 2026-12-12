@@ -3,4 +3,20 @@
     <string name="drawer_open_keyboard_title">خلیسکاندن بۆ دەستپێکردنی گەڕان[cite: 13]</string>
     <string name="drawer_open_keyboard_summary">کردنەوەی تەختەکلیل هەرکاتێک لیستی بەرنامەکان دەردەکەوێت[cite: 13]</string>
     <string name="pref_recents_style_title">دوایینەکان</string>
+    <string name="big_folder_rename">ناولێنانەوە</string>
+    <string name="big_folder_style">شێواز</string>
+    <string name="big_folder_layout_circle">بازنەیی</string>
+    <string name="big_folder_style_reset">ڕێکخستنەوە</string>
+    <string name="big_folder_style_color">ڕەنگ</string>
+    <string name="big_folder_style_color_theme">ڕوکار</string>
+    <string name="big_folder_style_color_white">سپی</string>
+    <string name="big_folder_style_color_black">ڕەش</string>
+    <string name="big_folder_style_color_blue">شین</string>
+    <string name="big_folder_style_color_green">سەوز</string>
+    <string name="big_folder_style_color_pink">پەمەیی</string>
+    <string name="big_folder_style_image">وێنە</string>
+    <string name="big_folder_style_name">ناوی بوخچە</string>
+    <string name="big_folder_style_badges">خاڵەکانی ئاگادارکردنەوە</string>
+    <string name="big_folder_style_badges_follow">بنەڕەتی</string>
+    <string name="big_folder_style_badges_none">ناچالاک</string>
 </resources>

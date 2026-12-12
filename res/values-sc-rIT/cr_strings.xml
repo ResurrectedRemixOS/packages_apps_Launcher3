@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="color_picker_hue">Tonalidade</string>
+    <string name="color_picker_saturation">Saturatzione</string>
+    <string name="color_picker_brightness">Lugore</string>
+    <string name="color_picker_red">Ruju</string>
+    <string name="color_picker_green">Birde</string>
+    <string name="color_picker_blue">Biaitu</string>
+    <string name="label_search">Chirca</string>
+    <string name="label_voice_search">Chirca de boghe</string>
+    <string name="rename_app_reset">Torra a impostare</string>
+    <string name="resize_icon_label">Torra a cunfigurare sa mannària</string>
+    <string name="others_category_label">Àteros</string>
+    <string name="productivity_category_label">Produtividade</string>
+    <string name="news_category_label">Noas</string>
+    <string name="social_category_label">Sotziale</string>
+    <string name="audio_category_label">Àudio</string>
+    <string name="image_category_label">Immàgine</string>
+    <string name="drawer_list_title">Dispositzione</string>
+    <string name="feed_default">Predefinidu</string>
+    <string name="recents_task_corner_radius_default">Predefinidu</string>
+    <string name="lock_task_in_recents">Bloca</string>
+    <string name="unlock_task_from_recents">Isbloca</string>
+    <string name="recents_gestures_category_title">Gestos</string>
+    <string name="recents_share_title">Cumpartzi</string>
+</resources>

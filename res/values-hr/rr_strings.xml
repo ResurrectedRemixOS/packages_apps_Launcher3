@@ -36,4 +36,82 @@
     <string name="neon_folders_title">Mape također</string>
     <string name="glance_flatline_vitals">Vitalni podaci</string>
     <string name="glance_flatline_alarm">Alarm <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">Pošalji na radni stol</string>
+    <string name="glance_flatline_rest_title">Flatline u mirovanju</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>Točka skeniranja</item>
+        <item>Puls u mirovanju</item>
+        <item>Uvijek kuca</item>
+    </string-array>
+    <string name="quickspace_scores_title">Rezultati uživo</string>
+    <string name="quickspace_scores_summary">Utakmice timova koje pratite u Google aplikaciji</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> protiv <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">UŽIVO</string>
+    <string name="glance_score_game">UTAKMICA</string>
+    <string name="glance_a11y_open_game">Otvori utakmicu</string>
+    <string name="big_folder_enlarge">Povećaj mapu</string>
+    <string name="big_folder_shrink">Smanji mapu</string>
+    <string name="big_folder_open">Otvori mapu</string>
+    <string name="big_folder_rename">"Preimenuj"</string>
+    <string name="big_folder_style">"Stil"</string>
+    <string name="big_folder_ungroup">Razdvoji</string>
+    <string name="big_folder_lock">Zaključaj mapu</string>
+    <string name="big_folder_unlock">Otključaj mapu</string>
+    <string name="big_folder_unlock_title">Otključaj \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"</string>
+    <string name="big_folder_lock_needs_screen_lock">Postavite zaključavanje zaslona za zaključavanje mapa</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, zaključana mapa</string>
+    <string name="big_folder_ungroup_title">Razdvojiti aplikacije iz \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"?</string>
+    <string name="big_folder_ungroup_message">Aplikacije u mapi bit će premještene na početni zaslon.</string>
+    <string name="big_folder_ungroup_confirm">Razdvoji</string>
+    <string name="big_folder_layout_grid">3 x 3</string>
+    <string name="big_folder_layout_large">2 x 2</string>
+    <string name="big_folder_layout_hierarchical">Jedna velika aplikacija</string>
+    <string name="big_folder_layout_circle">"Krug"</string>
+    <string name="big_folder_layout_list">Popis</string>
+    <string name="big_folder_style_title">Stil mape</string>
+    <string name="big_folder_style_reset">"Poništi"</string>
+    <string name="big_folder_style_color">"Boja"</string>
+    <string name="big_folder_style_color_theme">"Tema"</string>
+    <string name="big_folder_style_color_white">"Bijela"</string>
+    <string name="big_folder_style_color_black">"Crna"</string>
+    <string name="big_folder_style_color_accent">Naglasak</string>
+    <string name="big_folder_style_color_tertiary">Meka naglašena boja</string>
+    <string name="big_folder_style_color_blue">"Plava"</string>
+    <string name="big_folder_style_color_green">"Zelena"</string>
+    <string name="big_folder_style_color_pink">"Ružičasta"</string>
+    <string name="big_folder_style_image">"Slika"</string>
+    <string name="big_folder_style_image_choose">Odaberite sliku</string>
+    <string name="big_folder_style_glass">Staklo</string>
+    <string name="big_folder_style_glass_follow">Prati Liquid Glass</string>
+    <string name="big_folder_style_glass_on">Staklo</string>
+    <string name="big_folder_style_glass_off">Obično</string>
+    <string name="big_folder_style_opacity">Neprozirnost</string>
+    <string name="big_folder_style_opacity_clear">Očisti</string>
+    <string name="big_folder_style_opacity_solid">Puno</string>
+    <string name="big_folder_style_corners">Kutovi</string>
+    <string name="big_folder_style_icon_size">Veličina ikone</string>
+    <string name="big_folder_style_border">Obrub</string>
+    <string name="big_folder_style_app_names">Nazivi aplikacija u mapi</string>
+    <string name="big_folder_style_name">"Naziv mape"</string>
+    <string name="big_folder_style_name_shadow">Sjena naziva</string>
+    <string name="big_folder_style_badges">"Točke obavijesti"</string>
+    <string name="big_folder_style_badges_follow">"Zadano"</string>
+    <string name="big_folder_style_badges_dots">Točkice</string>
+    <string name="big_folder_style_badges_counts">Brojevi</string>
+    <string name="big_folder_style_badges_none">"Isključeno"</string>
+    <string name="big_folder_style_tap">Dodir otvara mapu</string>
+    <string name="big_folder_style_tap_summary">Isključeno: dodirom na aplikaciju otvara se aplikacija</string>
+    <string name="big_folder_category_title">Mape</string>
+    <string name="big_folder_start_big_title">Nove mape počinju velike</string>
+    <string name="big_folder_start_big_summary">Kad jednu aplikaciju povučete na drugu, nova mapa zauzima 2 x 2 ako na stranici ima mjesta</string>
+    <string name="big_folder_small_nine_title">Male mape</string>
+    <string name="big_folder_small_nine_on">Prikaži 9 aplikacija na početnom zaslonu</string>
+    <string name="big_folder_small_nine_off">Prikaži 4 aplikacije</string>
+    <string name="folder_resized">Mapa promijenjena na širinu %1$d i visinu %2$d</string>
+    <string name="folder_frame_name">Promijeni veličinu mape %1$s</string>
+    <string name="icon_frame_name">Promijeni veličinu ikone %1$s</string>
+    <string name="icon_resized">Veličina ikone promijenjena</string>
+    <string name="increase_icon_size">Povećaj veličinu ikone</string>
+    <string name="decrease_icon_size">Smanji veličinu ikone</string>
+    <string name="reset_icon_size">Vrati veličinu ikone</string>
 </resources>

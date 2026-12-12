@@ -36,4 +36,82 @@
     <string name="neon_folders_title">Pastas também</string>
     <string name="glance_flatline_vitals">Status</string>
     <string name="glance_flatline_alarm">Alarme <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">Enviar para a bancada</string>
+    <string name="glance_flatline_rest_title">Flatline em repouso</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>Ponto de varredura</item>
+        <item>Pulso em repouso</item>
+        <item>Sempre a pulsar</item>
+    </string-array>
+    <string name="quickspace_scores_title">Resultados ao vivo</string>
+    <string name="quickspace_scores_summary">Jogos das equipes que você segue no app Google</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> x <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">AO VIVO</string>
+    <string name="glance_score_game">JOGO</string>
+    <string name="glance_a11y_open_game">Abrir jogo</string>
+    <string name="big_folder_enlarge">Ampliar pasta</string>
+    <string name="big_folder_shrink">Reduzir pasta</string>
+    <string name="big_folder_open">Abrir pasta</string>
+    <string name="big_folder_rename">"Mudar o nome"</string>
+    <string name="big_folder_style">"Estilo"</string>
+    <string name="big_folder_ungroup">Desagrupar</string>
+    <string name="big_folder_lock">Bloquear pasta</string>
+    <string name="big_folder_unlock">Desbloquear pasta</string>
+    <string name="big_folder_unlock_title">Desbloquear \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"</string>
+    <string name="big_folder_lock_needs_screen_lock">Defina um bloqueio de ecrã para bloquear pastas</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, pasta bloqueada</string>
+    <string name="big_folder_ungroup_title">Desagrupar apps de \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"?</string>
+    <string name="big_folder_ungroup_message">Os apps da pasta serão movidos para o ecrã inicial.</string>
+    <string name="big_folder_ungroup_confirm">Desagrupar</string>
+    <string name="big_folder_layout_grid">3 por 3</string>
+    <string name="big_folder_layout_large">2 por 2</string>
+    <string name="big_folder_layout_hierarchical">Um app grande</string>
+    <string name="big_folder_layout_circle">"Círculo"</string>
+    <string name="big_folder_layout_list">Lista</string>
+    <string name="big_folder_style_title">Estilo da pasta</string>
+    <string name="big_folder_style_reset">"Repor"</string>
+    <string name="big_folder_style_color">"Cor"</string>
+    <string name="big_folder_style_color_theme">"Tema"</string>
+    <string name="big_folder_style_color_white">"Branco"</string>
+    <string name="big_folder_style_color_black">"Preto"</string>
+    <string name="big_folder_style_color_accent">Destaque</string>
+    <string name="big_folder_style_color_tertiary">Destaque suave</string>
+    <string name="big_folder_style_color_blue">"Azul"</string>
+    <string name="big_folder_style_color_green">"Verde"</string>
+    <string name="big_folder_style_color_pink">"Cor-de-rosa"</string>
+    <string name="big_folder_style_image">"Imagem"</string>
+    <string name="big_folder_style_image_choose">Escolher imagem</string>
+    <string name="big_folder_style_glass">Vidro</string>
+    <string name="big_folder_style_glass_follow">Seguir Liquid Glass</string>
+    <string name="big_folder_style_glass_on">Vidro</string>
+    <string name="big_folder_style_glass_off">Simples</string>
+    <string name="big_folder_style_opacity">Opacidade</string>
+    <string name="big_folder_style_opacity_clear">Limpar</string>
+    <string name="big_folder_style_opacity_solid">Sólido</string>
+    <string name="big_folder_style_corners">Cantos</string>
+    <string name="big_folder_style_icon_size">Tamanho do ícone</string>
+    <string name="big_folder_style_border">Borda</string>
+    <string name="big_folder_style_app_names">Nomes dos apps na pasta</string>
+    <string name="big_folder_style_name">"Nome da pasta"</string>
+    <string name="big_folder_style_name_shadow">Sombra do nome</string>
+    <string name="big_folder_style_badges">"Pontos de notificação"</string>
+    <string name="big_folder_style_badges_follow">"Predefinição"</string>
+    <string name="big_folder_style_badges_dots">Pontos</string>
+    <string name="big_folder_style_badges_counts">Contadores</string>
+    <string name="big_folder_style_badges_none">"Desativado"</string>
+    <string name="big_folder_style_tap">Toque abre a pasta</string>
+    <string name="big_folder_style_tap_summary">Desativado: tocar em um app abre o app</string>
+    <string name="big_folder_category_title">Pastas</string>
+    <string name="big_folder_start_big_title">Novas pastas começam grandes</string>
+    <string name="big_folder_start_big_summary">Ao soltar um app sobre outro, a nova pasta ocupa 2×2 se a página tiver espaço</string>
+    <string name="big_folder_small_nine_title">Pastas pequenas</string>
+    <string name="big_folder_small_nine_on">Mostrar 9 apps no ecrã inicial</string>
+    <string name="big_folder_small_nine_off">Mostrar 4 apps</string>
+    <string name="folder_resized">Pasta redimensionada para largura %1$d altura %2$d</string>
+    <string name="folder_frame_name">Redimensionar pasta %1$s</string>
+    <string name="icon_frame_name">Redimensionar ícone %1$s</string>
+    <string name="icon_resized">Ícone redimensionado</string>
+    <string name="increase_icon_size">Aumentar tamanho do ícone</string>
+    <string name="decrease_icon_size">Diminuir tamanho do ícone</string>
+    <string name="reset_icon_size">Repor tamanho do ícone</string>
 </resources>

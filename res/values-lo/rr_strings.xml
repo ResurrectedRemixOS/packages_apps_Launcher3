@@ -36,4 +36,82 @@
     <string name="neon_folders_title">ລວມເຖິງໂຟລເດີ</string>
     <string name="glance_flatline_vitals">ສຸຂະພາບ</string>
     <string name="glance_flatline_alarm">ປຸກ <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">ສົ່ງໄປພື້ນທີ່ເຮັດວຽກ</string>
+    <string name="glance_flatline_rest_title">Flatline ຕອນພັກ</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>ຈຸດສະແກນ</item>
+        <item>ການເຕັ້ນພັກ</item>
+        <item>ເຕັ້ນຢູ່ສະເໝີ</item>
+    </string-array>
+    <string name="quickspace_scores_title">ຄະແນນສົດ</string>
+    <string name="quickspace_scores_summary">ເກມຂອງທີມທີ່ທ່ານຕິດຕາມໃນແອັບ Google</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> ພົບ <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">ສົດ</string>
+    <string name="glance_score_game">ເກມ</string>
+    <string name="glance_a11y_open_game">ເປີດເກມ</string>
+    <string name="big_folder_enlarge">ຂະຫຍາຍໂຟນເດີ</string>
+    <string name="big_folder_shrink">ຫຍໍ້ໂຟນເດີ</string>
+    <string name="big_folder_open">ເປີດໂຟນເດີ</string>
+    <string name="big_folder_rename">"ປ່ຽນຊື່"</string>
+    <string name="big_folder_style">"ຮູບແບບ"</string>
+    <string name="big_folder_ungroup">ແຍກອອກ</string>
+    <string name="big_folder_lock">ລັອກໂຟນເດີ</string>
+    <string name="big_folder_unlock">ປົດລັອກໂຟນເດີ</string>
+    <string name="big_folder_unlock_title">ປົດລັອກ \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"</string>
+    <string name="big_folder_lock_needs_screen_lock">ຕັ້ງການລັອກໜ້າຈໍເພື່ອລັອກໂຟນເດີ</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, ໂຟນເດີທີ່ລັອກແລ້ວ</string>
+    <string name="big_folder_ungroup_title">ຍົກເລີກການຈັດກຸ່ມແອັບຈາກ \"<xliff:g id="name" example="Games">%1$s</xliff:g>\" ບໍ?</string>
+    <string name="big_folder_ungroup_message">ແອັບໃນໂຟນເດີຈະຖືກຍ້າຍໄປທີ່ໂຮມສະກຣີນ.</string>
+    <string name="big_folder_ungroup_confirm">ແຍກອອກ</string>
+    <string name="big_folder_layout_grid">3 ຕໍ່ 3</string>
+    <string name="big_folder_layout_large">2 ຕໍ່ 2</string>
+    <string name="big_folder_layout_hierarchical">ແອັບໃຫຍ່ໜຶ່ງ</string>
+    <string name="big_folder_layout_circle">"ວົງມົນ"</string>
+    <string name="big_folder_layout_list">ລາຍການ</string>
+    <string name="big_folder_style_title">ຮູບແບບໂຟນເດີ</string>
+    <string name="big_folder_style_reset">"ຣີເຊັດ"</string>
+    <string name="big_folder_style_color">"ສີ"</string>
+    <string name="big_folder_style_color_theme">"ຮູບແບບສີສັນ"</string>
+    <string name="big_folder_style_color_white">"ຂາວ"</string>
+    <string name="big_folder_style_color_black">"ດຳ"</string>
+    <string name="big_folder_style_color_accent">ສີເນັ້ນ</string>
+    <string name="big_folder_style_color_tertiary">ສີເນັ້ນອ່ອນ</string>
+    <string name="big_folder_style_color_blue">"ສີຟ້າ"</string>
+    <string name="big_folder_style_color_green">"ສີຂຽວ"</string>
+    <string name="big_folder_style_color_pink">"ສີບົວ"</string>
+    <string name="big_folder_style_image">"ຮູບພາບ"</string>
+    <string name="big_folder_style_image_choose">ເລືອກຮູບ</string>
+    <string name="big_folder_style_glass">ແກ້ວ</string>
+    <string name="big_folder_style_glass_follow">ຕາມ Liquid Glass</string>
+    <string name="big_folder_style_glass_on">ແກ້ວ</string>
+    <string name="big_folder_style_glass_off">ທຳມະດາ</string>
+    <string name="big_folder_style_opacity">ຄວາມໂປ່ງໃສ</string>
+    <string name="big_folder_style_opacity_clear">ລ້າງ</string>
+    <string name="big_folder_style_opacity_solid">ທຶບ</string>
+    <string name="big_folder_style_corners">ມຸມ</string>
+    <string name="big_folder_style_icon_size">ຂະໜາດໄອຄອນ</string>
+    <string name="big_folder_style_border">ຂອບ</string>
+    <string name="big_folder_style_app_names">ຊື່ແອັບໃນໂຟນເດີ</string>
+    <string name="big_folder_style_name">"ຊື່ໂຟນເດີ"</string>
+    <string name="big_folder_style_name_shadow">ເງົາຊື່</string>
+    <string name="big_folder_style_badges">"ຈຸດການແຈ້ງເຕືອນ"</string>
+    <string name="big_folder_style_badges_follow">"ຄ່າເລີ່ມຕົ້ນ"</string>
+    <string name="big_folder_style_badges_dots">ຈຸດ</string>
+    <string name="big_folder_style_badges_counts">ຈຳນວນ</string>
+    <string name="big_folder_style_badges_none">"ປິດ"</string>
+    <string name="big_folder_style_tap">ແຕະເພື່ອເປີດໂຟນເດີ</string>
+    <string name="big_folder_style_tap_summary">ປິດ: ແຕະແອັບເພື່ອເປີດແອັບ</string>
+    <string name="big_folder_category_title">ໂຟນເດີ</string>
+    <string name="big_folder_start_big_title">ໂຟນເດີໃໝ່ເລີ່ມໃຫຍ່</string>
+    <string name="big_folder_start_big_summary">ເມື່ອລາກແອັບໜຶ່ງໄປວາງທັບອີກແອັບ ໂຟນເດີໃໝ່ຈະໃຊ້ 2×2 ຖ້າໜ້ານັ້ນມີບ່ອນພໍ</string>
+    <string name="big_folder_small_nine_title">ໂຟນເດີນ້ອຍ</string>
+    <string name="big_folder_small_nine_on">ສະແດງ 9 ແອັບເທິງໂຮມສະກຣີນ</string>
+    <string name="big_folder_small_nine_off">ສະແດງ 4 ແອັບ</string>
+    <string name="folder_resized">ປັບຂະໜາດໂຟລເດີເປັນຄວາມກວ້າງ %1$d ຄວາມສູງ %2$d</string>
+    <string name="folder_frame_name">ປັບຂະໜາດໂຟນເດີ %1$s</string>
+    <string name="icon_frame_name">ປັບຂະໜາດໄອຄອນ %1$s</string>
+    <string name="icon_resized">ປັບຂະໜາດໄອຄອນແລ້ວ</string>
+    <string name="increase_icon_size">ເພີ່ມຂະໜາດໄອຄອນ</string>
+    <string name="decrease_icon_size">ຫຼຸດຂະໜາດໄອຄອນ</string>
+    <string name="reset_icon_size">ຣີເຊັດຂະໜາດໄອຄອນ</string>
 </resources>

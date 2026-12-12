@@ -3,4 +3,20 @@
     <string name="drawer_open_keyboard_title">Sveip for å søkja</string>
     <string name="drawer_open_keyboard_summary">Opna tastaturet når app-skuffa vert synleg</string>
     <string name="pref_recents_style_title">Nylege</string>
+    <string name="big_folder_rename">Gje nytt namn</string>
+    <string name="big_folder_style">Stil</string>
+    <string name="big_folder_layout_circle">Sirkel</string>
+    <string name="big_folder_style_reset">Nullstill</string>
+    <string name="big_folder_style_color">Farge</string>
+    <string name="big_folder_style_color_theme">Tema</string>
+    <string name="big_folder_style_color_white">Kvit</string>
+    <string name="big_folder_style_color_black">Svart</string>
+    <string name="big_folder_style_color_blue">Blå</string>
+    <string name="big_folder_style_color_green">Grøn</string>
+    <string name="big_folder_style_color_pink">Rosa</string>
+    <string name="big_folder_style_image">Bilete</string>
+    <string name="big_folder_style_name">Mappenamn</string>
+    <string name="big_folder_style_badges">Varselpunkt</string>
+    <string name="big_folder_style_badges_follow">Standard</string>
+    <string name="big_folder_style_badges_none">Av</string>
 </resources>

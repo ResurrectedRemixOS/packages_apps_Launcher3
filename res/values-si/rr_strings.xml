@@ -36,4 +36,82 @@
     <string name="neon_folders_title">ෆෝල්ඩර ද</string>
     <string name="glance_flatline_vitals">සජීවී දත්ත</string>
     <string name="glance_flatline_alarm">එලාරමය <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">වැඩපොළට යවන්න</string>
+    <string name="glance_flatline_rest_title">නිශ්චල වෙලාවේ Flatline</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>ස්කෑන් තිත</item>
+        <item>විවේක ස්පන්දනය</item>
+        <item>සැමවිටම ස්පන්දනය වෙමින්</item>
+    </string-array>
+    <string name="quickspace_scores_title">සජීවී ලකුණු</string>
+    <string name="quickspace_scores_summary">Google යෙදුමේ ඔබ අනුගමනය කරන කණ්ඩායම්වල තරග</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> එදිරිව <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">සජීවී</string>
+    <string name="glance_score_game">තරගය</string>
+    <string name="glance_a11y_open_game">තරගය විවෘත කරන්න</string>
+    <string name="big_folder_enlarge">ෆෝල්ඩරය විශාල කරන්න</string>
+    <string name="big_folder_shrink">ෆෝල්ඩරය කුඩා කරන්න</string>
+    <string name="big_folder_open">ෆෝල්ඩරය විවෘත කරන්න</string>
+    <string name="big_folder_rename">"යළි නම් කරන්න"</string>
+    <string name="big_folder_style">"විලාසය"</string>
+    <string name="big_folder_ungroup">වෙන් කරන්න</string>
+    <string name="big_folder_lock">ෆෝල්ඩරය අගුලු දමන්න</string>
+    <string name="big_folder_unlock">ෆෝල්ඩරයේ අගුල ඉවත් කරන්න</string>
+    <string name="big_folder_unlock_title">\"<xliff:g id="name" example="Games">%1$s</xliff:g>\" අගුලු ඇරීමට</string>
+    <string name="big_folder_lock_needs_screen_lock">ෆෝල්ඩර අගුලු දැමීමට තිර අගුලක් සකසන්න</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, අගුලු දැමූ ෆෝල්ඩරය</string>
+    <string name="big_folder_ungroup_title">\"<xliff:g id="name" example="Games">%1$s</xliff:g>\" වෙතින් යෙදුම් වෙන් කරන්නද?</string>
+    <string name="big_folder_ungroup_message">ෆෝල්ඩරයේ ඇති යෙදුම් මුල් පිටු තිරයට ගෙන යනු ලැබේ.</string>
+    <string name="big_folder_ungroup_confirm">වෙන් කරන්න</string>
+    <string name="big_folder_layout_grid">3 x 3</string>
+    <string name="big_folder_layout_large">2 x 2</string>
+    <string name="big_folder_layout_hierarchical">එක් විශාල යෙදුමක්</string>
+    <string name="big_folder_layout_circle">"කවය"</string>
+    <string name="big_folder_layout_list">ලැයිස්තුව</string>
+    <string name="big_folder_style_title">ෆෝල්ඩර මෝස්තරය</string>
+    <string name="big_folder_style_reset">"යළි සකසන්න"</string>
+    <string name="big_folder_style_color">"වර්ණය"</string>
+    <string name="big_folder_style_color_theme">"තේමාව"</string>
+    <string name="big_folder_style_color_white">"සුදු"</string>
+    <string name="big_folder_style_color_black">"කළු"</string>
+    <string name="big_folder_style_color_accent">උච්චාරණ</string>
+    <string name="big_folder_style_color_tertiary">මෘදු උච්චාරණය</string>
+    <string name="big_folder_style_color_blue">"නිල්"</string>
+    <string name="big_folder_style_color_green">"කොළ"</string>
+    <string name="big_folder_style_color_pink">"රෝස"</string>
+    <string name="big_folder_style_image">"රූපය"</string>
+    <string name="big_folder_style_image_choose">රූපයක් තෝරන්න</string>
+    <string name="big_folder_style_glass">වීදුරු</string>
+    <string name="big_folder_style_glass_follow">Liquid Glass අනුගමනය කරන්න</string>
+    <string name="big_folder_style_glass_on">වීදුරු</string>
+    <string name="big_folder_style_glass_off">සරල</string>
+    <string name="big_folder_style_opacity">අපාරදෘශ්‍යතාව</string>
+    <string name="big_folder_style_opacity_clear">හිස් කරන්න</string>
+    <string name="big_folder_style_opacity_solid">ඝන</string>
+    <string name="big_folder_style_corners">මුල්ලි</string>
+    <string name="big_folder_style_icon_size">නිරූපක ප්‍රමාණය</string>
+    <string name="big_folder_style_border">දාරය</string>
+    <string name="big_folder_style_app_names">ෆෝල්ඩරයේ යෙදුම් නම්</string>
+    <string name="big_folder_style_name">"ෆෝල්ඩරයේ නම"</string>
+    <string name="big_folder_style_name_shadow">නම් සෙවනැල්ල</string>
+    <string name="big_folder_style_badges">"දැනුම්දීම් තිත්"</string>
+    <string name="big_folder_style_badges_follow">"පෙරනිමි"</string>
+    <string name="big_folder_style_badges_dots">තිත්</string>
+    <string name="big_folder_style_badges_counts">ගණන්</string>
+    <string name="big_folder_style_badges_none">"ක්‍රියාවිරහිතයි"</string>
+    <string name="big_folder_style_tap">තට්ටු කිරීම ෆෝල්ඩරය විවෘත කරයි</string>
+    <string name="big_folder_style_tap_summary">අක්‍රියයි: තට්ටු කිරීම යෙදුම විවෘත කරයි</string>
+    <string name="big_folder_category_title">ෆෝල්ඩර</string>
+    <string name="big_folder_start_big_title">නව ෆෝල්ඩර විශාලව ආරම්භ වේ</string>
+    <string name="big_folder_start_big_summary">එක් යෙදුමක් තවත් එකක් මතට දමන විට, පිටුවට ඉඩ ඇත්නම් නව ෆෝල්ඩරය 2×2 ගනී</string>
+    <string name="big_folder_small_nine_title">කුඩා ෆෝල්ඩර</string>
+    <string name="big_folder_small_nine_on">මුල් පිටු තිරයේ යෙදුම් 9ක් පෙන්වන්න</string>
+    <string name="big_folder_small_nine_off">යෙදුම් 4ක් පෙන්වන්න</string>
+    <string name="folder_resized">බහලුම් පළල %1$d උස %2$d දක්වා ප්‍රතිප්‍රමාණ කරන ලදී</string>
+    <string name="folder_frame_name">බහලුම %1$s ප්‍රතිප්‍රමාණ කරන්න</string>
+    <string name="icon_frame_name">නිරූපකය %1$s ප්‍රතිප්‍රමාණ කරන්න</string>
+    <string name="icon_resized">නිරූපකය ප්‍රමාණ වෙනස් කරන ලදී</string>
+    <string name="increase_icon_size">නිරූපක ප්‍රමාණය වැඩි කරන්න</string>
+    <string name="decrease_icon_size">නිරූපක ප්‍රමාණය අඩු කරන්න</string>
+    <string name="reset_icon_size">නිරූපක ප්‍රමාණය යළි සකසන්න</string>
 </resources>

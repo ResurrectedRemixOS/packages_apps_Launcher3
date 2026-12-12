@@ -47,4 +47,6 @@
     <string name="rounded_rect_shape_title">Avrunda rektangel</string>
     <string name="heart_shape_title">Hjarta</string>
     <string name="scroll_shape_title">Rull</string>
+    <string name="pref_show_hotseat_qsb_title">Vis søkjelinje</string>
+    <string name="pref_show_hotseat_qsb_summary">Nedst på startskjermen</string>
 </resources>

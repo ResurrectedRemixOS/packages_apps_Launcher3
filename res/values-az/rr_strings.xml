@@ -36,4 +36,82 @@
     <string name="neon_folders_title">Qovluqlar da daxil olmaqla</string>
     <string name="glance_flatline_vitals">Göstəricilər</string>
     <string name="glance_flatline_alarm">Həyəcan <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">İş masasına göndərin</string>
+    <string name="glance_flatline_rest_title">Dayanıqlı vəziyyətdə Flatline</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>Skan nöqtəsi</item>
+        <item>İstirahət impulsu</item>
+        <item>Həmişə döyünən</item>
+    </string-array>
+    <string name="quickspace_scores_title">Canlı hesablar</string>
+    <string name="quickspace_scores_summary">Google tətbiqində izlədiyiniz komandaların oyunları</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> - <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">CANLI</string>
+    <string name="glance_score_game">OYUN</string>
+    <string name="glance_a11y_open_game">Oyunu açın</string>
+    <string name="big_folder_enlarge">Qovluğu böyüdün</string>
+    <string name="big_folder_shrink">Qovluğu kiçildin</string>
+    <string name="big_folder_open">Qovluğu açın</string>
+    <string name="big_folder_rename">Yenidən adlandır</string>
+    <string name="big_folder_style">"Üslub"</string>
+    <string name="big_folder_ungroup">Qrupu dağıdın</string>
+    <string name="big_folder_lock">Qovluğu kilidləyin</string>
+    <string name="big_folder_unlock">Qovluğun kilidini açın</string>
+    <string name="big_folder_unlock_title">\"<xliff:g id="name" example="Games">%1$s</xliff:g>\" kilidini açın</string>
+    <string name="big_folder_lock_needs_screen_lock">Qovluqları kilidləmək üçün ekran kilidi təyin edin</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, kilidli qovluq</string>
+    <string name="big_folder_ungroup_title">\"<xliff:g id="name" example="Games">%1$s</xliff:g>\" tətbiqlərini qruplaşdırmaq dayandırılsın?</string>
+    <string name="big_folder_ungroup_message">Qovluqdakı tətbiqlər əsas ekrana köçürüləcək.</string>
+    <string name="big_folder_ungroup_confirm">Qrupu dağıdın</string>
+    <string name="big_folder_layout_grid">3 x 3</string>
+    <string name="big_folder_layout_large">2 ilə 2</string>
+    <string name="big_folder_layout_hierarchical">Bir böyük tətbiq</string>
+    <string name="big_folder_layout_circle">"Çevrə"</string>
+    <string name="big_folder_layout_list">Siyahı</string>
+    <string name="big_folder_style_title">Qovluq üslubu</string>
+    <string name="big_folder_style_reset">"Sıfırlayın"</string>
+    <string name="big_folder_style_color">"Rəng"</string>
+    <string name="big_folder_style_color_theme">"Tema"</string>
+    <string name="big_folder_style_color_white">"Ağ"</string>
+    <string name="big_folder_style_color_black">"Qara"</string>
+    <string name="big_folder_style_color_accent">Vurğu</string>
+    <string name="big_folder_style_color_tertiary">Yumşaq vurğu</string>
+    <string name="big_folder_style_color_blue">"Göy"</string>
+    <string name="big_folder_style_color_green">"Yaşıl"</string>
+    <string name="big_folder_style_color_pink">"Çəhrayı"</string>
+    <string name="big_folder_style_image">"Şəkil"</string>
+    <string name="big_folder_style_image_choose">Şəkil seçin</string>
+    <string name="big_folder_style_glass">Şüşə</string>
+    <string name="big_folder_style_glass_follow">Liquid Glass-a uyğunlaşdır</string>
+    <string name="big_folder_style_glass_on">Şüşə</string>
+    <string name="big_folder_style_glass_off">Sadə</string>
+    <string name="big_folder_style_opacity">Şəffaflıq</string>
+    <string name="big_folder_style_opacity_clear">Təmizlə</string>
+    <string name="big_folder_style_opacity_solid">Bərk</string>
+    <string name="big_folder_style_corners">Künclər</string>
+    <string name="big_folder_style_icon_size">İkonka ölçüsü</string>
+    <string name="big_folder_style_border">Çərçivə</string>
+    <string name="big_folder_style_app_names">Qovluqdakı tətbiq adları</string>
+    <string name="big_folder_style_name">"Qovluq adı"</string>
+    <string name="big_folder_style_name_shadow">Ad kölgəsi</string>
+    <string name="big_folder_style_badges">"Bildiriş nöqtələri"</string>
+    <string name="big_folder_style_badges_follow">"Defolt"</string>
+    <string name="big_folder_style_badges_dots">Nöqtələr</string>
+    <string name="big_folder_style_badges_counts">Saylar</string>
+    <string name="big_folder_style_badges_none">"Deaktiv"</string>
+    <string name="big_folder_style_tap">Toxunduqda qovluq açılır</string>
+    <string name="big_folder_style_tap_summary">Söndürülüb: tətbiqə toxunduqda tətbiq açılır</string>
+    <string name="big_folder_category_title">Qovluqlar</string>
+    <string name="big_folder_start_big_title">Yeni qovluqlar böyük başlayır</string>
+    <string name="big_folder_start_big_summary">Bir tətbiqi digərinin üzərinə atdıqda, səhifədə yer varsa, yeni qovluq 2×2 olur</string>
+    <string name="big_folder_small_nine_title">Kiçik qovluqlar</string>
+    <string name="big_folder_small_nine_on">Əsas ekranda 9 tətbiq göstərin</string>
+    <string name="big_folder_small_nine_off">4 tətbiq göstərin</string>
+    <string name="folder_resized">Qovluq eni %1$d, hündürlüyü %2$d olaraq dəyişdirildi</string>
+    <string name="folder_frame_name">%1$s qovluğunun ölçüsünü dəyişdirin</string>
+    <string name="icon_frame_name">%1$s ikonunun ölçüsünü dəyişdirin</string>
+    <string name="icon_resized">İkonanın ölçüsü dəyişdirildi</string>
+    <string name="increase_icon_size">İkonanın ölçüsünü artırın</string>
+    <string name="decrease_icon_size">İkonanın ölçüsünü azaldın</string>
+    <string name="reset_icon_size">İkon ölçüsünü sıfırlayın</string>
 </resources>

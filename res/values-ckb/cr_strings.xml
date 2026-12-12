@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="color_picker_hue">ڕه‌نگ</string>
+    <string name="color_picker_saturation">تێریی ڕەنگ</string>
+    <string name="color_picker_brightness">ڕووناکی</string>
+    <string name="color_picker_red">سوور</string>
+    <string name="color_picker_green">سەوز</string>
+    <string name="color_picker_blue">شین</string>
+    <string name="label_search">گەڕان</string>
+    <string name="label_voice_search">گەڕانی دەنگی</string>
+    <string name="dock_theme_title">وێنۆچکە ڕووکاردارەکان</string>
+    <string name="rename_app_reset">ڕێکخستنەوە</string>
+    <string name="app_info_custom_icon_title">وێنۆچکەی دڵخواز</string>
+    <string name="resize_icon_label">گۆڕینی قەبارە</string>
+    <string name="others_category_label">کەسانی تر</string>
+    <string name="productivity_category_label">بەرهەمداری</string>
+    <string name="news_category_label">هەواڵ</string>
+    <string name="social_category_label">کۆمەڵایەتی</string>
+    <string name="audio_category_label">دەنگ</string>
+    <string name="image_category_label">وێنە</string>
+    <string name="drawer_list_title">شێوازی دوگمەکان</string>
+    <string name="feed_default">بنەڕەتی</string>
+    <string name="recents_task_corner_radius_default">بنەڕەتی</string>
+    <string name="lock_task_in_recents">قوفڵ</string>
+    <string name="unlock_task_from_recents">کردنەوەی قوفڵ</string>
+    <string name="recents_gestures_category_title">جوڵەکان</string>
+    <string name="recents_share_title">هاوبەشکردن</string>
+</resources>

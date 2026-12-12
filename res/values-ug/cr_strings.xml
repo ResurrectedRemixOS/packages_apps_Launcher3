@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="color_picker_hue">رەڭگى</string>
+    <string name="color_picker_saturation">تويۇنۇش</string>
+    <string name="color_picker_brightness">يورۇقلۇق</string>
+    <string name="color_picker_red">قىزىل</string>
+    <string name="color_picker_green">يېشىل</string>
+    <string name="color_picker_blue">كۆك</string>
+    <string name="label_search">ئىزدە</string>
+    <string name="label_voice_search">تاۋۇش ئىزدەش</string>
+    <string name="rename_app_reset">ئەسلىگە قايتۇر</string>
+    <string name="news_category_label">خەۋەرلەر</string>
+    <string name="audio_category_label">ئۈن</string>
+    <string name="drawer_list_title">جايلاشتۇرۇش</string>
+    <string name="feed_default">كۆڭۈلدىكى</string>
+    <string name="recents_task_corner_radius_default">كۆڭۈلدىكى</string>
+    <string name="unlock_task_from_recents">قۇلۇپ ئاچ</string>
+    <string name="recents_gestures_category_title">قول ئىشارەت</string>
+    <string name="recents_share_title">ھەمبەھىر</string>
+</resources>

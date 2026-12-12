@@ -36,4 +36,82 @@
     <string name="neon_folders_title">ថតផងដែរ</string>
     <string name="glance_flatline_vitals">សញ្ញាជីវិត</string>
     <string name="glance_flatline_alarm">ម៉ោងរោទ៍ <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">ផ្ញើទៅ Workbench</string>
+    <string name="glance_flatline_rest_title">Flatline ពេលសម្រាក</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>ចំណុចស្កេន</item>
+        <item>ជីពចរពេលសម្រាក</item>
+        <item>លោតជានិច្ច</item>
+    </string-array>
+    <string name="quickspace_scores_title">ពិន្ទុផ្ទាល់</string>
+    <string name="quickspace_scores_summary">ហ្គេមរបស់ក្រុមដែលអ្នកតាមដានក្នុងកម្មវិធី Google</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> vs <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">ផ្ទាល់</string>
+    <string name="glance_score_game">ហ្គេម</string>
+    <string name="glance_a11y_open_game">បើកហ្គេម</string>
+    <string name="big_folder_enlarge">ពង្រីកថតឯកសារ</string>
+    <string name="big_folder_shrink">បង្រួមថតឯកសារ</string>
+    <string name="big_folder_open">បើកថត</string>
+    <string name="big_folder_rename">"ប្ដូរ​ឈ្មោះ"</string>
+    <string name="big_folder_style">"រចនាប័ទ្ម"</string>
+    <string name="big_folder_ungroup">បំបែកក្រុម</string>
+    <string name="big_folder_lock">ចាក់សោថត</string>
+    <string name="big_folder_unlock">ដោះសោថត</string>
+    <string name="big_folder_unlock_title">ដោះសោ \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"</string>
+    <string name="big_folder_lock_needs_screen_lock">កំណត់ការចាក់សោអេក្រង់ដើម្បីចាក់សោថត</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g> ថតដែលបានចាក់សោ</string>
+    <string name="big_folder_ungroup_title">បំបែកកម្មវិធីចេញពី \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"?</string>
+    <string name="big_folder_ungroup_message">កម្មវិធីក្នុងថតនឹងត្រូវផ្លាស់ទៅអេក្រង់ដើម។</string>
+    <string name="big_folder_ungroup_confirm">បំបែកក្រុម</string>
+    <string name="big_folder_layout_grid">3 គុណ 3</string>
+    <string name="big_folder_layout_large">2 គុណ 2</string>
+    <string name="big_folder_layout_hierarchical">កម្មវិធីធំមួយ</string>
+    <string name="big_folder_layout_circle">"រង្វង់"</string>
+    <string name="big_folder_layout_list">បញ្ជី</string>
+    <string name="big_folder_style_title">រចនាប័ទ្មថត</string>
+    <string name="big_folder_style_reset">"កំណត់​ឡើងវិញ"</string>
+    <string name="big_folder_style_color">"ពណ៌"</string>
+    <string name="big_folder_style_color_theme">"ទម្រង់រចនា"</string>
+    <string name="big_folder_style_color_white">"ស"</string>
+    <string name="big_folder_style_color_black">"ខ្មៅ"</string>
+    <string name="big_folder_style_color_accent">ពណ៌សំខាន់</string>
+    <string name="big_folder_style_color_tertiary">ពណ៌ដៃទន់</string>
+    <string name="big_folder_style_color_blue">"ខៀវ"</string>
+    <string name="big_folder_style_color_green">"បៃតង"</string>
+    <string name="big_folder_style_color_pink">"ផ្កាឈូក"</string>
+    <string name="big_folder_style_image">"រូបភាព"</string>
+    <string name="big_folder_style_image_choose">ជ្រើសរើសរូបភាព</string>
+    <string name="big_folder_style_glass">កញ្ចក់</string>
+    <string name="big_folder_style_glass_follow">ធ្វើតាម Liquid Glass</string>
+    <string name="big_folder_style_glass_on">កញ្ចក់</string>
+    <string name="big_folder_style_glass_off">ធម្មតា</string>
+    <string name="big_folder_style_opacity">ភាពថ្លា</string>
+    <string name="big_folder_style_opacity_clear">សម្អាត</string>
+    <string name="big_folder_style_opacity_solid">ពណ៌តែមួយ</string>
+    <string name="big_folder_style_corners">ជ្រុង</string>
+    <string name="big_folder_style_icon_size">ទំហំរូបតំណាង</string>
+    <string name="big_folder_style_border">ស៊ុម</string>
+    <string name="big_folder_style_app_names">ឈ្មោះកម្មវិធីក្នុងថតឯកសារ</string>
+    <string name="big_folder_style_name">"ឈ្មោះ​ថត"</string>
+    <string name="big_folder_style_name_shadow">ស្រមោលឈ្មោះ</string>
+    <string name="big_folder_style_badges">"ស្លាកជូនដំណឹង"</string>
+    <string name="big_folder_style_badges_follow">"លំនាំដើម"</string>
+    <string name="big_folder_style_badges_dots">ចំណុច</string>
+    <string name="big_folder_style_badges_counts">ចំនួន</string>
+    <string name="big_folder_style_badges_none">"បិទ"</string>
+    <string name="big_folder_style_tap">ចុចដើម្បីបើកថតឯកសារ</string>
+    <string name="big_folder_style_tap_summary">បិទ៖ ចុចកម្មវិធីដើម្បីបើកកម្មវិធីនោះ</string>
+    <string name="big_folder_category_title">ថតឯកសារ</string>
+    <string name="big_folder_start_big_title">ថតឯកសារថ្មីចាប់ផ្តើមធំ</string>
+    <string name="big_folder_start_big_summary">នៅពេលអ្នកទម្លាក់កម្មវិធីមួយទៅលើមួយទៀត ថតឯកសារថ្មីនឹងយក ២×២ ប្រសិនបើទំព័រមានកន្លែង</string>
+    <string name="big_folder_small_nine_title">ថតឯកសារតូច</string>
+    <string name="big_folder_small_nine_on">បង្ហាញកម្មវិធី ៩ នៅលើអេក្រង់ដើម</string>
+    <string name="big_folder_small_nine_off">បង្ហាញកម្មវិធី ៤</string>
+    <string name="folder_resized">ថតត្រូវបានប្ដូរទំហំទៅទទឹង %1$d កម្ពស់ %2$d</string>
+    <string name="folder_frame_name">ប្ដូរទំហំថត %1$s</string>
+    <string name="icon_frame_name">ប្ដូរទំហំរូបតំណាង %1$s</string>
+    <string name="icon_resized">បានប្ដូរទំហំរូបតំណាង</string>
+    <string name="increase_icon_size">បង្កើនទំហំរូបតំណាង</string>
+    <string name="decrease_icon_size">បន្ថយទំហំរូបតំណាង</string>
+    <string name="reset_icon_size">កំណត់ទំហំរូបតំណាងឡើងវិញ</string>
 </resources>

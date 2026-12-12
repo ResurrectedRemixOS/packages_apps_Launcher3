@@ -3,4 +3,19 @@
     <string name="drawer_open_keyboard_title">Iscurre pro cumintzare sa chirca</string>
     <string name="drawer_open_keyboard_summary">Aberi su tecladu semper chi su calàsciu de aplicatziones siat visìbile</string>
     <string name="pref_recents_style_title">Reghentes</string>
+    <string name="big_folder_rename">Torra a nominare</string>
+    <string name="big_folder_style">Istile</string>
+    <string name="big_folder_layout_circle">Tzìrculu</string>
+    <string name="big_folder_style_reset">Torra a impostare</string>
+    <string name="big_folder_style_color">Colore</string>
+    <string name="big_folder_style_color_theme">Tema</string>
+    <string name="big_folder_style_color_white">Biancu</string>
+    <string name="big_folder_style_color_black">Nieddu</string>
+    <string name="big_folder_style_color_blue">Biaitu</string>
+    <string name="big_folder_style_color_green">Birde</string>
+    <string name="big_folder_style_color_pink">Rosa</string>
+    <string name="big_folder_style_image">Immàgine</string>
+    <string name="big_folder_style_badges">Puntos de notìfica</string>
+    <string name="big_folder_style_badges_follow">Predefinidu</string>
+    <string name="big_folder_style_badges_none">Istudadu</string>
 </resources>

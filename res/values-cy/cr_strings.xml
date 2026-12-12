@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="color_picker_hue">Gwawr</string>
+    <string name="color_picker_saturation">Dyfnder Lliw</string>
+    <string name="color_picker_brightness">Disgleirdeb</string>
+    <string name="color_picker_red">Coch</string>
+    <string name="color_picker_green">Gwyrdd</string>
+    <string name="color_picker_blue">Glas</string>
+    <string name="label_search">Chwilio</string>
+    <string name="label_voice_search">Chwilio â llais</string>
+    <string name="dock_theme_title">Eiconau themâu</string>
+    <string name="rename_app_reset">Ailosod</string>
+    <string name="app_info_custom_icon_title">Eicon addasu</string>
+    <string name="resize_icon_label">Ailfeintio</string>
+    <string name="others_category_label">Eraill</string>
+    <string name="productivity_category_label">Cynhyrchaeth</string>
+    <string name="news_category_label">Newyddion</string>
+    <string name="social_category_label">Cymdeithasol</string>
+    <string name="audio_category_label">Sain</string>
+    <string name="image_category_label">Delwedd</string>
+    <string name="drawer_list_title">Gosodiad</string>
+    <string name="feed_default">Rhagosodiad</string>
+    <string name="recents_task_corner_radius_default">Rhagosodiad</string>
+    <string name="lock_task_in_recents">Clo</string>
+    <string name="unlock_task_from_recents">Datgloi</string>
+    <string name="recents_gestures_category_title">Ystumiau</string>
+    <string name="recents_share_title">Rhannu</string>
+</resources>

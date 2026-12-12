@@ -1,4 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="pref_recents_style_title">Rezent</string>
+    <string name="big_folder_rename">Ëmbenennen</string>
+    <string name="big_folder_style">Stil</string>
+    <string name="big_folder_style_reset">Zrécksetzen</string>
+    <string name="big_folder_style_color">Faarf</string>
+    <string name="big_folder_style_color_theme">Design</string>
+    <string name="big_folder_style_color_white">Wäiss</string>
+    <string name="big_folder_style_color_black">Schwaarz</string>
+    <string name="big_folder_style_color_blue">Blo</string>
+    <string name="big_folder_style_color_green">Gréng</string>
+    <string name="big_folder_style_color_pink">Rosa</string>
+    <string name="big_folder_style_badges_follow">Standard</string>
+    <string name="big_folder_style_badges_none">Aus</string>
 </resources>

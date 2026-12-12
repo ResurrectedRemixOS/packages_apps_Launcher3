@@ -36,4 +36,82 @@
     <string name="neon_folders_title">फोल्डरहरू पनि</string>
     <string name="glance_flatline_vitals">भाइटल्स</string>
     <string name="glance_flatline_alarm">अलार्म <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">वर्कबेन्चमा पठाउनुहोस्</string>
+    <string name="glance_flatline_rest_title">आराममा Flatline</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>स्क्यान बिन्दु</item>
+        <item>आरामको धड्कन</item>
+        <item>सधैँ धड्किरहेको</item>
+    </string-array>
+    <string name="quickspace_scores_title">लाइभ स्कोर</string>
+    <string name="quickspace_scores_summary">गुगल एपमा तपाईंले पछ्याउने टोलीहरूका खेलहरू</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> vs <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">LIVE</string>
+    <string name="glance_score_game">GAME</string>
+    <string name="glance_a11y_open_game">खेल खोल्नुहोस्</string>
+    <string name="big_folder_enlarge">फोल्डर ठूलो बनाउनुहोस्</string>
+    <string name="big_folder_shrink">फोल्डर सानो बनाउनुहोस्</string>
+    <string name="big_folder_open">फोल्डर खोल्नुहोस्</string>
+    <string name="big_folder_rename">"नाम बदल्नुहोस्"</string>
+    <string name="big_folder_style">"शैली"</string>
+    <string name="big_folder_ungroup">समूह हटाउनुहोस्</string>
+    <string name="big_folder_lock">फोल्डर लक गर्नुहोस्</string>
+    <string name="big_folder_unlock">फोल्डर अनलक गर्नुहोस्</string>
+    <string name="big_folder_unlock_title">\"<xliff:g id="name" example="Games">%1$s</xliff:g>\" अनलक गर्नुहोस्</string>
+    <string name="big_folder_lock_needs_screen_lock">फोल्डर लक गर्न स्क्रिन लक सेट गर्नुहोस्</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, लक गरिएको फोल्डर</string>
+    <string name="big_folder_ungroup_title">\"<xliff:g id="name" example="Games">%1$s</xliff:g>\" बाट एपहरूको समूह हटाउने हो?</string>
+    <string name="big_folder_ungroup_message">फोल्डरका एपहरू होम स्क्रिनमा सारिनेछन्।</string>
+    <string name="big_folder_ungroup_confirm">समूह हटाउनुहोस्</string>
+    <string name="big_folder_layout_grid">3 by 3</string>
+    <string name="big_folder_layout_large">2 by 2</string>
+    <string name="big_folder_layout_hierarchical">एउटा ठूलो एप</string>
+    <string name="big_folder_layout_circle">"सर्कल"</string>
+    <string name="big_folder_layout_list">सूची</string>
+    <string name="big_folder_style_title">फोल्डरको शैली</string>
+    <string name="big_folder_style_reset">"रिसेट गर्नुहोस्"</string>
+    <string name="big_folder_style_color">"रङ्ग"</string>
+    <string name="big_folder_style_color_theme">"थिम"</string>
+    <string name="big_folder_style_color_white">"सेतो"</string>
+    <string name="big_folder_style_color_black">"कालो"</string>
+    <string name="big_folder_style_color_accent">एक्सेन्ट</string>
+    <string name="big_folder_style_color_tertiary">नरम एक्सेन्ट</string>
+    <string name="big_folder_style_color_blue">"निलो"</string>
+    <string name="big_folder_style_color_green">"हरियो"</string>
+    <string name="big_folder_style_color_pink">"गुलाबी"</string>
+    <string name="big_folder_style_image">"फोटो"</string>
+    <string name="big_folder_style_image_choose">तस्बिर छान्नुहोस्</string>
+    <string name="big_folder_style_glass">Glass</string>
+    <string name="big_folder_style_glass_follow">Liquid Glass पछ्याउनुहोस्</string>
+    <string name="big_folder_style_glass_on">Glass</string>
+    <string name="big_folder_style_glass_off">सादा</string>
+    <string name="big_folder_style_opacity">अपारदर्शिता</string>
+    <string name="big_folder_style_opacity_clear">खाली गर्नुहोस्</string>
+    <string name="big_folder_style_opacity_solid">ठोस</string>
+    <string name="big_folder_style_corners">कुनाहरू</string>
+    <string name="big_folder_style_icon_size">आइकनको आकार</string>
+    <string name="big_folder_style_border">किनारा</string>
+    <string name="big_folder_style_app_names">फोल्डरमा एपका नामहरू</string>
+    <string name="big_folder_style_name">"फोल्डरको नाम"</string>
+    <string name="big_folder_style_name_shadow">नामको छाया</string>
+    <string name="big_folder_style_badges">"नोटिफिकेसन डट"</string>
+    <string name="big_folder_style_badges_follow">"डिफल्ट"</string>
+    <string name="big_folder_style_badges_dots">बिन्दुहरू</string>
+    <string name="big_folder_style_badges_counts">गन्तीहरू</string>
+    <string name="big_folder_style_badges_none">"अफ छ"</string>
+    <string name="big_folder_style_tap">ट्याप गर्दा फोल्डर खुल्छ</string>
+    <string name="big_folder_style_tap_summary">बन्द: ट्याप गर्दा एप खुल्छ</string>
+    <string name="big_folder_category_title">फोल्डरहरू</string>
+    <string name="big_folder_start_big_title">नयाँ फोल्डरहरू ठूला सुरु हुन्छन्</string>
+    <string name="big_folder_start_big_summary">एउटा एप अर्कोमाथि छोड्दा, पृष्ठमा ठाउँ भए नयाँ फोल्डर २×२ हुन्छ</string>
+    <string name="big_folder_small_nine_title">साना फोल्डरहरू</string>
+    <string name="big_folder_small_nine_on">होम स्क्रिनमा ९ वटा एप देखाउनुहोस्</string>
+    <string name="big_folder_small_nine_off">४ वटा एप देखाउनुहोस्</string>
+    <string name="folder_resized">फोल्डर चौडाइ %1$d र उचाइ %2$d मा परिवर्तन गरियो</string>
+    <string name="folder_frame_name">फोल्डर %1$s को आकार परिवर्तन गर्नुहोस्</string>
+    <string name="icon_frame_name">आइकन %1$s को आकार परिवर्तन गर्नुहोस्</string>
+    <string name="icon_resized">आइकनको आकार परिवर्तन गरियो</string>
+    <string name="increase_icon_size">आइकनको आकार बढाउनुहोस्</string>
+    <string name="decrease_icon_size">आइकनको आकार घटाउनुहोस्</string>
+    <string name="reset_icon_size">आइकनको आकार रिसेट गर्नुहोस्</string>
 </resources>

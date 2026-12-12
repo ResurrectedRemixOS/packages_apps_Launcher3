@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="color_picker_hue">Tiɣmi</string>
+    <string name="color_picker_saturation">Tawant</string>
+    <string name="color_picker_brightness">Abruṛeq</string>
+    <string name="color_picker_red">Azeggaɣ</string>
+    <string name="color_picker_green">Adal</string>
+    <string name="color_picker_blue">Azegzaw</string>
+    <string name="label_search">Nadi</string>
+    <string name="label_voice_search">Anadi aɣectan</string>
+    <string name="rename_app_reset">Wennez</string>
+    <string name="news_category_label">Timirin</string>
+    <string name="audio_category_label">Imesli</string>
+    <string name="image_category_label">Tugna</string>
+    <string name="drawer_list_title">Taneɣruft</string>
+    <string name="feed_default">Akk-a kan</string>
+    <string name="recents_task_corner_radius_default">Akk-a kan</string>
+    <string name="lock_task_in_recents">Sekkeṛ</string>
+    <string name="unlock_task_from_recents">Serreḥ</string>
+    <string name="recents_gestures_category_title">Imussuten</string>
+    <string name="recents_share_title">Bḍu</string>
+</resources>

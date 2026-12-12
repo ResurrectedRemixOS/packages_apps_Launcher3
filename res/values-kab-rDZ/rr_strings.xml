@@ -1,4 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="pref_recents_style_title">Ineggura</string>
+    <string name="big_folder_rename">Snifel isem</string>
+    <string name="big_folder_style">Aɣanib</string>
+    <string name="big_folder_layout_circle">Tawinest</string>
+    <string name="big_folder_style_reset">Wennez</string>
+    <string name="big_folder_style_color">Ini</string>
+    <string name="big_folder_style_color_theme">Asentel</string>
+    <string name="big_folder_style_color_white">Amellal</string>
+    <string name="big_folder_style_color_black">Aberkan</string>
+    <string name="big_folder_style_color_blue">Azegzaw</string>
+    <string name="big_folder_style_color_green">Adal</string>
+    <string name="big_folder_style_color_pink">Axuxi</string>
+    <string name="big_folder_style_image">Tugna</string>
+    <string name="big_folder_style_name">Isem n ukaram</string>
+    <string name="big_folder_style_badges_follow">Akk-a kan</string>
+    <string name="big_folder_style_badges_none">Insa</string>
 </resources>

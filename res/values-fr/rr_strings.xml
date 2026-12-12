@@ -36,4 +36,82 @@
     <string name="neon_folders_title">Dossiers aussi</string>
     <string name="glance_flatline_vitals">État</string>
     <string name="glance_flatline_alarm">Alarme <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">Envoyer vers l\'espace de travail</string>
+    <string name="glance_flatline_rest_title">Flatline au repos</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>Point de balayage</item>
+        <item>Pulsation au repos</item>
+        <item>Battement permanent</item>
+    </string-array>
+    <string name="quickspace_scores_title">Scores en direct</string>
+    <string name="quickspace_scores_summary">Matchs des équipes que vous suivez dans l\'application Google</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> contre <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">EN DIRECT</string>
+    <string name="glance_score_game">MATCH</string>
+    <string name="glance_a11y_open_game">Ouvrir le match</string>
+    <string name="big_folder_enlarge">Agrandir le dossier</string>
+    <string name="big_folder_shrink">Réduire le dossier</string>
+    <string name="big_folder_open">Ouvrir le dossier</string>
+    <string name="big_folder_rename">"Renommer"</string>
+    <string name="big_folder_style">Style</string>
+    <string name="big_folder_ungroup">Dissocier</string>
+    <string name="big_folder_lock">Verrouiller le dossier</string>
+    <string name="big_folder_unlock">Déverrouiller le dossier</string>
+    <string name="big_folder_unlock_title">Déverrouiller « <xliff:g id="name" example="Games">%1$s</xliff:g> »</string>
+    <string name="big_folder_lock_needs_screen_lock">Définissez un verrou d\'écran pour verrouiller les dossiers</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, dossier verrouillé</string>
+    <string name="big_folder_ungroup_title">Dissocier les applications de « <xliff:g id="name" example="Games">%1$s</xliff:g> » ?</string>
+    <string name="big_folder_ungroup_message">Les applications du dossier seront déplacées sur l\'écran d\'accueil.</string>
+    <string name="big_folder_ungroup_confirm">Dissocier</string>
+    <string name="big_folder_layout_grid">3 sur 3</string>
+    <string name="big_folder_layout_large">2 sur 2</string>
+    <string name="big_folder_layout_hierarchical">Une grande application</string>
+    <string name="big_folder_layout_circle">"Cercle"</string>
+    <string name="big_folder_layout_list">Liste</string>
+    <string name="big_folder_style_title">Style du dossier</string>
+    <string name="big_folder_style_reset">"Réinitialiser"</string>
+    <string name="big_folder_style_color">"Couleur"</string>
+    <string name="big_folder_style_color_theme">"Thème"</string>
+    <string name="big_folder_style_color_white">"Blanc"</string>
+    <string name="big_folder_style_color_black">"Noir"</string>
+    <string name="big_folder_style_color_accent">Accent</string>
+    <string name="big_folder_style_color_tertiary">Accent doux</string>
+    <string name="big_folder_style_color_blue">"Bleu"</string>
+    <string name="big_folder_style_color_green">"Vert"</string>
+    <string name="big_folder_style_color_pink">"Rose"</string>
+    <string name="big_folder_style_image">Image</string>
+    <string name="big_folder_style_image_choose">Choisir une image</string>
+    <string name="big_folder_style_glass">Verre</string>
+    <string name="big_folder_style_glass_follow">Suivre Liquid Glass</string>
+    <string name="big_folder_style_glass_on">Verre</string>
+    <string name="big_folder_style_glass_off">Simple</string>
+    <string name="big_folder_style_opacity">Opacité</string>
+    <string name="big_folder_style_opacity_clear">Effacer</string>
+    <string name="big_folder_style_opacity_solid">Plein</string>
+    <string name="big_folder_style_corners">Coins</string>
+    <string name="big_folder_style_icon_size">Taille de l\'icône</string>
+    <string name="big_folder_style_border">Bordure</string>
+    <string name="big_folder_style_app_names">Noms des applications dans le dossier</string>
+    <string name="big_folder_style_name">"Nom du dossier"</string>
+    <string name="big_folder_style_name_shadow">Ombre du nom</string>
+    <string name="big_folder_style_badges">"Pastilles de notification"</string>
+    <string name="big_folder_style_badges_follow">"Par défaut"</string>
+    <string name="big_folder_style_badges_dots">Points</string>
+    <string name="big_folder_style_badges_counts">Compteurs</string>
+    <string name="big_folder_style_badges_none">"Désactivé"</string>
+    <string name="big_folder_style_tap">Un appui ouvre le dossier</string>
+    <string name="big_folder_style_tap_summary">Désactivé : un appui ouvre l\'application</string>
+    <string name="big_folder_category_title">Dossiers</string>
+    <string name="big_folder_start_big_title">Les nouveaux dossiers sont grands</string>
+    <string name="big_folder_start_big_summary">Lorsque vous déposez une application sur une autre, le nouveau dossier prend 2×2 si la page a de la place</string>
+    <string name="big_folder_small_nine_title">Petits dossiers</string>
+    <string name="big_folder_small_nine_on">Afficher 9 applications sur l\'écran d\'accueil</string>
+    <string name="big_folder_small_nine_off">Afficher 4 applications</string>
+    <string name="folder_resized">Dossier redimensionné à une largeur de %1$d et une hauteur de %2$d</string>
+    <string name="folder_frame_name">Redimensionner le dossier %1$s</string>
+    <string name="icon_frame_name">Redimensionner l\'icône %1$s</string>
+    <string name="icon_resized">Icône redimensionnée</string>
+    <string name="increase_icon_size">Augmenter la taille des icônes</string>
+    <string name="decrease_icon_size">Réduire la taille des icônes</string>
+    <string name="reset_icon_size">Rétablir la taille des icônes</string>
 </resources>

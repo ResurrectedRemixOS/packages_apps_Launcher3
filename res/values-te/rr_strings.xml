@@ -36,4 +36,82 @@
     <string name="neon_folders_title">ఫోల్డర్‌లు కూడా</string>
     <string name="glance_flatline_vitals">వైటల్స్</string>
     <string name="glance_flatline_alarm">అలారం <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">వర్క్‌బెంచ్‌కు పంపండి</string>
+    <string name="glance_flatline_rest_title">విశ్రాంతిలో Flatline</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>స్కాన్ డాట్</item>
+        <item>విశ్రాంతి పల్స్</item>
+        <item>ఎల్లప్పుడూ కొట్టుకుంటూ</item>
+    </string-array>
+    <string name="quickspace_scores_title">లైవ్ స్కోర్‌లు</string>
+    <string name="quickspace_scores_summary">Google యాప్‌లో మీరు అనుసరించే జట్ల ఆటలు</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> vs <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">LIVE</string>
+    <string name="glance_score_game">GAME</string>
+    <string name="glance_a11y_open_game">ఆటను తెరవండి</string>
+    <string name="big_folder_enlarge">ఫోల్డర్‌ను పెద్దది చేయండి</string>
+    <string name="big_folder_shrink">ఫోల్డర్‌ను చిన్నది చేయండి</string>
+    <string name="big_folder_open">ఫోల్డర్‌ను తెరవండి</string>
+    <string name="big_folder_rename">"పేరు మార్చండి"</string>
+    <string name="big_folder_style">"శైలి"</string>
+    <string name="big_folder_ungroup">సమూహాన్ని తొలగించండి</string>
+    <string name="big_folder_lock">ఫోల్డర్‌ను లాక్ చేయండి</string>
+    <string name="big_folder_unlock">ఫోల్డర్ లాక్‌ను తీసివేయండి</string>
+    <string name="big_folder_unlock_title">\"<xliff:g id="name" example="Games">%1$s</xliff:g>\"ను అన్‌లాక్ చేయండి</string>
+    <string name="big_folder_lock_needs_screen_lock">ఫోల్డర్‌లను లాక్ చేయడానికి స్క్రీన్ లాక్ సెట్ చేయండి</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, లాక్ చేసిన ఫోల్డర్</string>
+    <string name="big_folder_ungroup_title">\"<xliff:g id="name" example="Games">%1$s</xliff:g>\" నుండి యాప్‌లను వేరు చేయాలా?</string>
+    <string name="big_folder_ungroup_message">ఫోల్డర్‌లోని యాప్‌లు మొదటి స్క్రీన్‌కు తరలించబడతాయి.</string>
+    <string name="big_folder_ungroup_confirm">సమూహాన్ని తొలగించండి</string>
+    <string name="big_folder_layout_grid">3 x 3</string>
+    <string name="big_folder_layout_large">2 x 2</string>
+    <string name="big_folder_layout_hierarchical">ఒక పెద్ద యాప్</string>
+    <string name="big_folder_layout_circle">"సర్కిల్"</string>
+    <string name="big_folder_layout_list">జాబితా</string>
+    <string name="big_folder_style_title">ఫోల్డర్ శైలి</string>
+    <string name="big_folder_style_reset">"రీసెట్ చేయండి"</string>
+    <string name="big_folder_style_color">"రంగు"</string>
+    <string name="big_folder_style_color_theme">"థీమ్"</string>
+    <string name="big_folder_style_color_white">"తెలుపు రంగు"</string>
+    <string name="big_folder_style_color_black">"నలుపు రంగు"</string>
+    <string name="big_folder_style_color_accent">యాక్సెంట్</string>
+    <string name="big_folder_style_color_tertiary">మృదువైన యాక్సెంట్</string>
+    <string name="big_folder_style_color_blue">"నీలి రంగు"</string>
+    <string name="big_folder_style_color_green">"ఆకుపచ్చ రంగు"</string>
+    <string name="big_folder_style_color_pink">"గులాబీ"</string>
+    <string name="big_folder_style_image">"చిత్రం"</string>
+    <string name="big_folder_style_image_choose">చిత్రాన్ని ఎంచుకోండి</string>
+    <string name="big_folder_style_glass">గ్లాస్‌</string>
+    <string name="big_folder_style_glass_follow">Liquid Glass ను అనుసరించు</string>
+    <string name="big_folder_style_glass_on">గ్లాస్‌</string>
+    <string name="big_folder_style_glass_off">సాదా</string>
+    <string name="big_folder_style_opacity">అపారదర్శకత</string>
+    <string name="big_folder_style_opacity_clear">క్లియర్</string>
+    <string name="big_folder_style_opacity_solid">సాలిడ్</string>
+    <string name="big_folder_style_corners">మూలలు</string>
+    <string name="big_folder_style_icon_size">ఐకాన్ పరిమాణం</string>
+    <string name="big_folder_style_border">సరిహద్దు</string>
+    <string name="big_folder_style_app_names">ఫోల్డర్‌లోని యాప్ పేర్లు</string>
+    <string name="big_folder_style_name">"ఫోల్డర్ పేరు"</string>
+    <string name="big_folder_style_name_shadow">పేరు నీడ</string>
+    <string name="big_folder_style_badges">"నోటిఫికేషన్ డాట్‌లు"</string>
+    <string name="big_folder_style_badges_follow">"ఆటోమేటిక్"</string>
+    <string name="big_folder_style_badges_dots">చుక్కలు</string>
+    <string name="big_folder_style_badges_counts">లెక్కలు</string>
+    <string name="big_folder_style_badges_none">"ఆఫ్‌లో ఉంది"</string>
+    <string name="big_folder_style_tap">ట్యాప్ చేస్తే ఫోల్డర్ తెరుచుకుంటుంది</string>
+    <string name="big_folder_style_tap_summary">ఆఫ్: ట్యాప్ చేస్తే యాప్ తెరుచుకుంటుంది</string>
+    <string name="big_folder_category_title">ఫోల్డర్‌లు</string>
+    <string name="big_folder_start_big_title">కొత్త ఫోల్డర్‌లు పెద్దవిగా మొదలవుతాయి</string>
+    <string name="big_folder_start_big_summary">ఒక యాప్‌ను మరొకదాని మీద వదిలినప్పుడు, పేజీలో స్థలం ఉంటే కొత్త ఫోల్డర్ 2×2 అవుతుంది</string>
+    <string name="big_folder_small_nine_title">చిన్న ఫోల్డర్‌లు</string>
+    <string name="big_folder_small_nine_on">మొదటి స్క్రీన్‌పై 9 యాప్‌లను చూపండి</string>
+    <string name="big_folder_small_nine_off">4 యాప్‌లను చూపండి</string>
+    <string name="folder_resized">ఫోల్డర్ వెడల్పు %1$d ఎత్తు %2$d గా మార్చబడింది</string>
+    <string name="folder_frame_name">ఫోల్డర్ %1$s పరిమాణం మార్చు</string>
+    <string name="icon_frame_name">ఐకాన్ %1$s పరిమాణం మార్చు</string>
+    <string name="icon_resized">ఐకాన్ పరిమాణం మార్చబడింది</string>
+    <string name="increase_icon_size">ఐకాన్ పరిమాణాన్ని పెంచు</string>
+    <string name="decrease_icon_size">ఐకాన్ పరిమాణాన్ని తగ్గించు</string>
+    <string name="reset_icon_size">ఐకాన్ పరిమాణాన్ని రీసెట్ చేయి</string>
 </resources>

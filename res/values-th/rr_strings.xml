@@ -36,4 +36,82 @@
     <string name="neon_folders_title">รวมโฟลเดอร์ด้วย</string>
     <string name="glance_flatline_vitals">ข้อมูลสำคัญ</string>
     <string name="glance_flatline_alarm">ปลุก <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">ส่งไปยังม้านั่งงาน</string>
+    <string name="glance_flatline_rest_title">Flatline ขณะพัก</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>จุดสแกน</item>
+        <item>ชีพจรขณะพัก</item>
+        <item>เต้นตลอดเวลา</item>
+    </string-array>
+    <string name="quickspace_scores_title">คะแนนสด</string>
+    <string name="quickspace_scores_summary">เกมของทีมที่คุณติดตามในแอป Google</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> พบ <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">สด</string>
+    <string name="glance_score_game">เกม</string>
+    <string name="glance_a11y_open_game">เปิดเกม</string>
+    <string name="big_folder_enlarge">ขยายโฟลเดอร์</string>
+    <string name="big_folder_shrink">ย่อโฟลเดอร์</string>
+    <string name="big_folder_open">เปิดโฟลเดอร์</string>
+    <string name="big_folder_rename">"เปลี่ยนชื่อ"</string>
+    <string name="big_folder_style">"รูปแบบ"</string>
+    <string name="big_folder_ungroup">แยกกลุ่ม</string>
+    <string name="big_folder_lock">ล็อกโฟลเดอร์</string>
+    <string name="big_folder_unlock">ปลดล็อกโฟลเดอร์</string>
+    <string name="big_folder_unlock_title">ปลดล็อก \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"</string>
+    <string name="big_folder_lock_needs_screen_lock">ตั้งการล็อกหน้าจอเพื่อล็อกโฟลเดอร์</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g> โฟลเดอร์ที่ล็อกอยู่</string>
+    <string name="big_folder_ungroup_title">แยกแอปออกจาก \"<xliff:g id="name" example="Games">%1$s</xliff:g>\" ใช่หรือไม่</string>
+    <string name="big_folder_ungroup_message">แอปในโฟลเดอร์จะถูกย้ายไปยังหน้าจอหลัก</string>
+    <string name="big_folder_ungroup_confirm">แยกกลุ่ม</string>
+    <string name="big_folder_layout_grid">3 x 3</string>
+    <string name="big_folder_layout_large">2 x 2</string>
+    <string name="big_folder_layout_hierarchical">แอปใหญ่เดียว</string>
+    <string name="big_folder_layout_circle">"แวดวง"</string>
+    <string name="big_folder_layout_list">รายการ</string>
+    <string name="big_folder_style_title">สไตล์โฟลเดอร์</string>
+    <string name="big_folder_style_reset">"รีเซ็ต"</string>
+    <string name="big_folder_style_color">"สี"</string>
+    <string name="big_folder_style_color_theme">"ธีม"</string>
+    <string name="big_folder_style_color_white">"ขาว"</string>
+    <string name="big_folder_style_color_black">"ดำ"</string>
+    <string name="big_folder_style_color_accent">สีเน้น</string>
+    <string name="big_folder_style_color_tertiary">สีเน้นแบบนุ่ม</string>
+    <string name="big_folder_style_color_blue">"น้ำเงิน"</string>
+    <string name="big_folder_style_color_green">"เขียว"</string>
+    <string name="big_folder_style_color_pink">"ชมพู"</string>
+    <string name="big_folder_style_image">"ไฟล์รูปภาพ"</string>
+    <string name="big_folder_style_image_choose">เลือกรูปภาพ</string>
+    <string name="big_folder_style_glass">กระจกใส</string>
+    <string name="big_folder_style_glass_follow">ทำตาม Liquid Glass</string>
+    <string name="big_folder_style_glass_on">กระจกใส</string>
+    <string name="big_folder_style_glass_off">ธรรมดา</string>
+    <string name="big_folder_style_opacity">ความทึบ</string>
+    <string name="big_folder_style_opacity_clear">ล้าง</string>
+    <string name="big_folder_style_opacity_solid">ทึบ</string>
+    <string name="big_folder_style_corners">มุม</string>
+    <string name="big_folder_style_icon_size">ขนาดไอคอน</string>
+    <string name="big_folder_style_border">เส้นขอบ</string>
+    <string name="big_folder_style_app_names">ชื่อแอปในโฟลเดอร์</string>
+    <string name="big_folder_style_name">"ชื่อโฟลเดอร์"</string>
+    <string name="big_folder_style_name_shadow">เงาชื่อ</string>
+    <string name="big_folder_style_badges">"เครื่องหมายจุดแสดงการแจ้งเตือน"</string>
+    <string name="big_folder_style_badges_follow">"ค่าเริ่มต้น"</string>
+    <string name="big_folder_style_badges_dots">จุด</string>
+    <string name="big_folder_style_badges_counts">จำนวน</string>
+    <string name="big_folder_style_badges_none">"ปิด"</string>
+    <string name="big_folder_style_tap">แตะเพื่อเปิดโฟลเดอร์</string>
+    <string name="big_folder_style_tap_summary">ปิด: แตะแอปเพื่อเปิดแอป</string>
+    <string name="big_folder_category_title">โฟลเดอร์</string>
+    <string name="big_folder_start_big_title">โฟลเดอร์ใหม่เริ่มแบบใหญ่</string>
+    <string name="big_folder_start_big_summary">เมื่อวางแอปหนึ่งทับอีกแอป โฟลเดอร์ใหม่จะใช้ขนาด 2×2 หากหน้ามีพื้นที่</string>
+    <string name="big_folder_small_nine_title">โฟลเดอร์ขนาดเล็ก</string>
+    <string name="big_folder_small_nine_on">แสดง 9 แอปบนหน้าจอหลัก</string>
+    <string name="big_folder_small_nine_off">แสดง 4 แอป</string>
+    <string name="folder_resized">ปรับขนาดโฟลเดอร์เป็นความกว้าง %1$d ความสูง %2$d แล้ว</string>
+    <string name="folder_frame_name">ปรับขนาดโฟลเดอร์ %1$s</string>
+    <string name="icon_frame_name">ปรับขนาดไอคอน %1$s</string>
+    <string name="icon_resized">ปรับขนาดไอคอนแล้ว</string>
+    <string name="increase_icon_size">เพิ่มขนาดไอคอน</string>
+    <string name="decrease_icon_size">ลดขนาดไอคอน</string>
+    <string name="reset_icon_size">รีเซ็ตขนาดไอคอน</string>
 </resources>

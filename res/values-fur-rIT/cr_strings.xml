@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="color_picker_hue">Tonalitât</string>
+    <string name="color_picker_saturation">Saturazion</string>
+    <string name="color_picker_brightness">Luminositât</string>
+    <string name="color_picker_red">Ros</string>
+    <string name="color_picker_green">Vert</string>
+    <string name="color_picker_blue">Blu</string>
+    <string name="label_search">Cîr</string>
+    <string name="label_voice_search">Ricercje vocâl</string>
+    <string name="dock_theme_title">Iconis a teme</string>
+    <string name="rename_app_reset">Ristabilìs</string>
+    <string name="app_info_custom_icon_title">Icone personalizade</string>
+    <string name="resize_icon_label">Ridimensione</string>
+    <string name="others_category_label">Altris</string>
+    <string name="productivity_category_label">Produtivitât</string>
+    <string name="news_category_label">Notiziis</string>
+    <string name="image_category_label">Imagjin</string>
+    <string name="drawer_list_title">Disposizion</string>
+    <string name="feed_default">Predefinide</string>
+    <string name="recents_task_corner_radius_default">Predefinide</string>
+    <string name="lock_task_in_recents">Bloche</string>
+    <string name="unlock_task_from_recents">Sbloche</string>
+    <string name="recents_gestures_category_title">Mots</string>
+    <string name="recents_share_title">Condivît</string>
+</resources>

@@ -3,4 +3,19 @@
     <string name="drawer_open_keyboard_title">Scor par scomençâ la ricercje</string>
     <string name="drawer_open_keyboard_summary">Vierç la tastiere ogni volte che il scansel des aplicazions al devente visibil</string>
     <string name="pref_recents_style_title">Resints</string>
+    <string name="big_folder_rename">Cambie non</string>
+    <string name="big_folder_style">Stîl</string>
+    <string name="big_folder_layout_circle">Cercli</string>
+    <string name="big_folder_style_reset">Ristabilìs</string>
+    <string name="big_folder_style_color">Colôr</string>
+    <string name="big_folder_style_color_theme">Teme</string>
+    <string name="big_folder_style_color_white">Blanc</string>
+    <string name="big_folder_style_color_black">Neri</string>
+    <string name="big_folder_style_color_blue">Blu</string>
+    <string name="big_folder_style_color_green">Vert</string>
+    <string name="big_folder_style_color_pink">Rose</string>
+    <string name="big_folder_style_image">Imagjin</string>
+    <string name="big_folder_style_name">Non de cartele</string>
+    <string name="big_folder_style_badges">Indicadôrs di notifiche</string>
+    <string name="big_folder_style_badges_follow">Predefinide</string>
 </resources>

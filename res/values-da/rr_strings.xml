@@ -36,4 +36,82 @@
     <string name="neon_folders_title">Mapper også</string>
     <string name="glance_flatline_vitals">Vitale</string>
     <string name="glance_flatline_alarm">Alarm <xliff:g id="time" example="6:30">%1$s</xliff:g></string>
+    <string name="recent_task_option_workbench">Send til arbejdsbord</string>
+    <string name="glance_flatline_rest_title">Flatline i hvile</string>
+    <string-array name="glance_flatline_rest_entries">
+        <item>Scanningsprik</item>
+        <item>Hvilepuls</item>
+        <item>Slår altid</item>
+    </string-array>
+    <string name="quickspace_scores_title">Liveresultater</string>
+    <string name="quickspace_scores_summary">Kampe for de hold, du følger i Google-appen</string>
+    <string name="glance_score_versus"><xliff:g id="first" example="LAL">%1$s</xliff:g> mod <xliff:g id="second" example="PHX">%2$s</xliff:g></string>
+    <string name="glance_score_live">LIVE</string>
+    <string name="glance_score_game">KAMP</string>
+    <string name="glance_a11y_open_game">Åbn kamp</string>
+    <string name="big_folder_enlarge">Udvid mappe</string>
+    <string name="big_folder_shrink">Formindsk mappe</string>
+    <string name="big_folder_open">Åbn mappe</string>
+    <string name="big_folder_rename">"Omdøb"</string>
+    <string name="big_folder_style">"Stil"</string>
+    <string name="big_folder_ungroup">Opløs</string>
+    <string name="big_folder_lock">Lås mappe</string>
+    <string name="big_folder_unlock">Lås mappen op</string>
+    <string name="big_folder_unlock_title">Lås \"<xliff:g id="name" example="Games">%1$s</xliff:g>\" op</string>
+    <string name="big_folder_lock_needs_screen_lock">Angiv en skærmlås for at låse mapper</string>
+    <string name="big_folder_locked_description"><xliff:g id="name" example="Games">%1$s</xliff:g>, låst mappe</string>
+    <string name="big_folder_ungroup_title">Opløs apps fra \"<xliff:g id="name" example="Games">%1$s</xliff:g>\"?</string>
+    <string name="big_folder_ungroup_message">Apps i mappen flyttes til startskærmen.</string>
+    <string name="big_folder_ungroup_confirm">Opløs</string>
+    <string name="big_folder_layout_grid">3 x 3</string>
+    <string name="big_folder_layout_large">2 x 2</string>
+    <string name="big_folder_layout_hierarchical">Én stor app</string>
+    <string name="big_folder_layout_circle">"Cirkel"</string>
+    <string name="big_folder_layout_list">Liste</string>
+    <string name="big_folder_style_title">Mappestil</string>
+    <string name="big_folder_style_reset">"Nulstil"</string>
+    <string name="big_folder_style_color">"Farve"</string>
+    <string name="big_folder_style_color_theme">"Tema"</string>
+    <string name="big_folder_style_color_white">"Hvid"</string>
+    <string name="big_folder_style_color_black">"Sort"</string>
+    <string name="big_folder_style_color_accent">Accent</string>
+    <string name="big_folder_style_color_tertiary">Blød accent</string>
+    <string name="big_folder_style_color_blue">"Blå"</string>
+    <string name="big_folder_style_color_green">"Grøn"</string>
+    <string name="big_folder_style_color_pink">Pink</string>
+    <string name="big_folder_style_image">"Billede"</string>
+    <string name="big_folder_style_image_choose">Vælg billede</string>
+    <string name="big_folder_style_glass">Glas</string>
+    <string name="big_folder_style_glass_follow">Følg Liquid Glass</string>
+    <string name="big_folder_style_glass_on">Glas</string>
+    <string name="big_folder_style_glass_off">Enkel</string>
+    <string name="big_folder_style_opacity">Gennemsigtighed</string>
+    <string name="big_folder_style_opacity_clear">Ryd</string>
+    <string name="big_folder_style_opacity_solid">Massiv</string>
+    <string name="big_folder_style_corners">Hjørner</string>
+    <string name="big_folder_style_icon_size">Ikonstørrelse</string>
+    <string name="big_folder_style_border">Kant</string>
+    <string name="big_folder_style_app_names">Appnavne i mappen</string>
+    <string name="big_folder_style_name">"Mappenavn"</string>
+    <string name="big_folder_style_name_shadow">Skygge til navn</string>
+    <string name="big_folder_style_badges">"Notifikationsprikker"</string>
+    <string name="big_folder_style_badges_follow">"Standard"</string>
+    <string name="big_folder_style_badges_dots">Prikker</string>
+    <string name="big_folder_style_badges_counts">Antal</string>
+    <string name="big_folder_style_badges_none">"Fra"</string>
+    <string name="big_folder_style_tap">Tryk åbner mappen</string>
+    <string name="big_folder_style_tap_summary">Fra: tryk på en app åbner appen</string>
+    <string name="big_folder_category_title">Mapper</string>
+    <string name="big_folder_start_big_title">Nye mapper starter store</string>
+    <string name="big_folder_start_big_summary">Når du slipper en app oven på en anden, får den nye mappe 2×2, hvis siden har plads</string>
+    <string name="big_folder_small_nine_title">Små mapper</string>
+    <string name="big_folder_small_nine_on">Vis 9 apps på startskærmen</string>
+    <string name="big_folder_small_nine_off">Vis 4 apps</string>
+    <string name="folder_resized">Mappe ændret til bredde %1$d højde %2$d</string>
+    <string name="folder_frame_name">Ændr størrelse på mappen %1$s</string>
+    <string name="icon_frame_name">Ændr størrelse på ikonet %1$s</string>
+    <string name="icon_resized">Ikonstørrelse ændret</string>
+    <string name="increase_icon_size">Forøg ikonstørrelse</string>
+    <string name="decrease_icon_size">Formindsk ikonstørrelse</string>
+    <string name="reset_icon_size">Nulstil ikonstørrelse</string>
 </resources>
