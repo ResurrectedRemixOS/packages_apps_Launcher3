@@ -63,6 +63,7 @@ import com.android.launcher3.testing.shared.TestProtocol;
 import com.android.quickstep.SystemUiProxy;
 import com.android.quickstep.TaskUtils;
 import com.android.quickstep.util.ContextualSearchInvoker;
+import com.android.quickstep.util.CustomRecents;
 import com.android.systemui.contextualeducation.GestureType;
 import com.android.systemui.shared.system.QuickStepContract;
 import com.android.systemui.shared.system.QuickStepContract.SystemUiStateFlags;
@@ -174,7 +175,7 @@ public class TaskbarNavButtonController implements TaskbarControllers.LoggableTa
                 logEvent(LAUNCHER_TASKBAR_OVERVIEW_BUTTON_TAP);
                 mSystemUiProxy.updateContextualEduStats(/* isTrackpadGesture= */ false,
                         GestureType.OVERVIEW);
-                navigateToOverview();
+                navigateToOverview(view);
                 break;
             case BUTTON_IME_SWITCH:
                 logEvent(LAUNCHER_TASKBAR_IME_SWITCHER_BUTTON_TAP);
@@ -373,8 +374,13 @@ public class TaskbarNavButtonController implements TaskbarControllers.LoggableTa
         mCallbacks.onNavigateHome(mDisplayId);
     }
 
-    private void navigateToOverview() {
+    private void navigateToOverview(@Nullable View view) {
         if (mScreenPinned) {
+            return;
+        }
+        if (view != null && CustomRecents.isEnabled(view.getContext())) {
+            // Slim and spin recents live in SystemUI; the recents key toggles them there.
+            mSystemUiProxy.onKeyEvent(KeyEvent.KEYCODE_APP_SWITCH, mDisplayId);
             return;
         }
         TestLogging.recordEvent(TestProtocol.SEQUENCE_MAIN, "onOverviewToggle");
