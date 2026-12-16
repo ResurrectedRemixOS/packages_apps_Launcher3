@@ -39,6 +39,7 @@ import android.os.SystemClock;
 import android.view.GestureDetector;
 import android.view.GestureDetector.SimpleOnGestureListener;
 import android.view.HapticFeedbackConstants;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
 
@@ -53,6 +54,8 @@ import com.android.quickstep.views.RecentsViewContainer;
 import com.android.systemui.shared.system.InputMonitorCompat;
 
 import java.util.function.Consumer;
+
+import lineageos.providers.LineageSettings;
 
 /**
  * Touch consumer for handling events to launch assistant from launcher
@@ -244,11 +247,23 @@ public class AssistantInputConsumer extends DelegateInputConsumer {
                 HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
         }
 
-        Bundle args = new Bundle();
-        args.putInt(OPA_BUNDLE_TRIGGER, OPA_BUNDLE_TRIGGER_DIAG_SWIPE_GESTURE);
-        args.putInt(INVOCATION_TYPE_KEY, INVOCATION_TYPE_GESTURE);
-        SystemUiProxy.INSTANCE.get(mContext).startAssistant(args);
+        if (hasCornerSwipeAction()) {
+            // The key policy runs the action picked for the corner swipe.
+            SystemUiProxy.INSTANCE.get(mContext).onLongSwipeKeyEvent(
+                    KeyEvent.KEYCODE_HOME, getDisplayId());
+        } else {
+            Bundle args = new Bundle();
+            args.putInt(OPA_BUNDLE_TRIGGER, OPA_BUNDLE_TRIGGER_DIAG_SWIPE_GESTURE);
+            args.putInt(INVOCATION_TYPE_KEY, INVOCATION_TYPE_GESTURE);
+            SystemUiProxy.INSTANCE.get(mContext).startAssistant(args);
+        }
         mLaunchedAssistant = true;
+    }
+
+    /** Whether a corner swipe action was picked; until one is, the swipe opens the assistant. */
+    private boolean hasCornerSwipeAction() {
+        return LineageSettings.System.getString(mContext.getContentResolver(),
+                LineageSettings.System.KEY_CORNER_LONG_SWIPE_ACTION) != null;
     }
 
     /**

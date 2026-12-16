@@ -283,6 +283,13 @@ constructor(
             systemUiProxy?.onKeyEvent(keycode, displayId)
         }
 
+    fun onLongSwipeKeyEvent(keycode: Int, displayId: Int) =
+        executeWithErrorLog({
+            "Failed call onLongSwipeKeyEvent ${KeyEvent.keyCodeToString(keycode)}"
+        }) {
+            systemUiProxy?.onLongSwipeKeyEvent(keycode, displayId)
+        }
+
     fun onLongPressKeyEvent(keycode: Int, displayId: Int) =
         executeWithErrorLog({
             "Failed call onLongPressKeyEvent ${KeyEvent.keyCodeToString(keycode)}"
