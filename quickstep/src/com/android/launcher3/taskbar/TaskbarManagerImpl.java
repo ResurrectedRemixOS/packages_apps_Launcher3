@@ -28,6 +28,7 @@ import static com.android.launcher3.display.LauncherDisplayInfo.getChangeFlagsSt
 import static com.android.launcher3.statehandlers.DesktopVisibilityController.INACTIVE_DESK_ID;
 import static com.android.launcher3.taskbar.growth.GrowthConstants.BROADCAST_SHOW_NUDGE;
 import static com.android.launcher3.taskbar.growth.GrowthConstants.GROWTH_NUDGE_PERMISSION;
+import static com.android.launcher3.util.Executors.MAIN_EXECUTOR;
 import static com.android.launcher3.util.Executors.UI_HELPER_EXECUTOR;
 import static com.android.launcher3.util.Executors.getTaskbarUiThread;
 import static com.android.launcher3.util.FlagDebugUtils.formatFlagChange;
@@ -435,6 +436,16 @@ public class TaskbarManagerImpl {
                 i -> destroyAllTaskbars());
         shutdownReceiver.register(actionsFilter(Intent.ACTION_SHUTDOWN));
         cleanupTasks.addCloseable(getTaskbarUiThread(), shutdownReceiver);
+
+        SimpleBroadcastReceiver overlayReceiver = new SimpleBroadcastReceiver(
+                mBaseContext,
+                UI_HELPER_EXECUTOR,
+                getTaskbarUiThread(),
+                i -> MAIN_EXECUTOR.post(
+                        () -> getTaskbarUiThread().execute(this::recreateTaskbars)));
+        overlayReceiver.register(SimpleBroadcastReceiver.packageFilter(
+                mBaseContext.getPackageName(), Intent.ACTION_OVERLAY_CHANGED), RECEIVER_EXPORTED);
+        cleanupTasks.addCloseable(getTaskbarUiThread(), overlayReceiver);
 
         if (enableGrowthNudge()) {
             // TODO: b/397739323 - Add permission to limit access to Growth Framework.
