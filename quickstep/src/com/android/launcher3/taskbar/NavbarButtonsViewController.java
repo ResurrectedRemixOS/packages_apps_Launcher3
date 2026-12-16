@@ -113,6 +113,7 @@ import com.android.launcher3.util.DimensionUtils;
 import com.android.launcher3.util.LockedUserState;
 import com.android.launcher3.util.MultiPropertyFactory.MultiProperty;
 import com.android.launcher3.util.MultiValueAlpha;
+import com.android.launcher3.util.RrNavbar;
 import com.android.launcher3.util.SafeCloseable;
 import com.android.launcher3.util.SettingsCache;
 import com.android.launcher3.util.TouchController;
@@ -208,6 +209,9 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
     private final ViewGroup mStartContextualContainer;
     private final int mLightIconColorOnWorkspace;
     private final int mDarkIconColorOnWorkspace;
+    private final int mRrTint;
+    private final int mRrAccentLight;
+    private final int mRrAccentDark;
     /** Color to use for navbar buttons, if they are on on a Taskbar surface background. */
     private final int mOnBackgroundIconColor;
     private final boolean mIsExpressiveThemeEnabled;
@@ -297,6 +301,9 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
 
         mLightIconColorOnWorkspace = context.getColor(R.color.taskbar_nav_icon_light_color_on_home);
         mDarkIconColorOnWorkspace = context.getColor(R.color.taskbar_nav_icon_dark_color_on_home);
+        mRrTint = context.isPhoneMode() ? RrNavbar.tint(context) : RrNavbar.TINT_OFF;
+        mRrAccentLight = context.getColor(android.R.color.system_accent1_200);
+        mRrAccentDark = context.getColor(android.R.color.system_accent1_400);
         mOnBackgroundIconColor = Utilities.isDarkTheme(context)
                 ? context.getColor(R.color.taskbar_nav_icon_light_color)
                 : context.getColor(R.color.taskbar_nav_icon_dark_color);
@@ -982,8 +989,13 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
      * Iteratively sets button colors for each button in {@link #mAllButtons}.
      */
     private void applyButtonColors(int iconColor) {
+        int accent = mRrTint == RrNavbar.TINT_OFF ? iconColor
+                : (int) ArgbEvaluator.getInstance().evaluate(
+                        getTaskbarNavButtonDarkIntensity().value, mRrAccentLight, mRrAccentDark);
         for (ImageView button : mAllButtons) {
-            button.setImageTintList(ColorStateList.valueOf(iconColor));
+            boolean tinted = mRrTint == RrNavbar.TINT_ALL
+                    || (mRrTint == RrNavbar.TINT_HOME && button == mHomeButton);
+            button.setImageTintList(ColorStateList.valueOf(tinted ? accent : iconColor));
             Drawable background = button.getBackground();
             if (background instanceof KeyButtonRipple) {
                 ((KeyButtonRipple) background).setDarkIntensity(
