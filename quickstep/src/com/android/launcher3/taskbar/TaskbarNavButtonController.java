@@ -38,6 +38,7 @@ import static com.android.systemui.shared.system.ActivityManagerWrapper.CLOSE_SY
 import static com.android.systemui.shared.system.QuickStepContract.SYSUI_STATE_SCREEN_PINNING;
 
 import android.app.contextualsearch.ContextualSearchConfig;
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Rect;
 import android.os.Bundle;
@@ -71,6 +72,8 @@ import com.android.systemui.shared.system.QuickStepContract.SystemUiStateFlags;
 import java.io.PrintWriter;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
+
+import lineageos.providers.LineageSettings;
 
 /**
  * Controller for 3 button mode in the taskbar.
@@ -378,14 +381,22 @@ public class TaskbarNavButtonController implements TaskbarControllers.LoggableTa
         if (mScreenPinned) {
             return;
         }
-        if (view != null && CustomRecents.isEnabled(view.getContext())) {
-            // Slim and spin recents live in SystemUI; the recents key toggles them there.
+        if (view != null && (CustomRecents.isEnabled(view.getContext())
+                || hasRecentsDoubleTap(view.getContext()))) {
+            // Slim and spin recents live in SystemUI, and the key policy tells a double tap
+            // from a tap; the recents key reaches both.
             mSystemUiProxy.onKeyEvent(KeyEvent.KEYCODE_APP_SWITCH, mDisplayId);
             return;
         }
         TestLogging.recordEvent(TestProtocol.SEQUENCE_MAIN, "onOverviewToggle");
         TaskUtils.closeSystemWindowsAsync(CLOSE_SYSTEM_WINDOWS_REASON_RECENTS);
         mCallbacks.onToggleOverview(mDisplayId);
+    }
+
+    /** Whether recents has a double tap action, which only the key policy can see. */
+    private static boolean hasRecentsDoubleTap(Context context) {
+        return LineageSettings.System.getInt(context.getContentResolver(),
+                LineageSettings.System.KEY_APP_SWITCH_DOUBLE_TAP_ACTION, 0) != 0;
     }
 
     public void hideOverview() {
