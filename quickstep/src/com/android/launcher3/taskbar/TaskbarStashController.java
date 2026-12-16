@@ -71,6 +71,7 @@ import com.android.launcher3.anim.AnimationSuccessListener;
 import com.android.launcher3.anim.AnimatorListeners;
 import com.android.launcher3.statehandlers.DesktopVisibilityController;
 import com.android.launcher3.util.MultiPropertyFactory.MultiProperty;
+import com.android.launcher3.util.RrNavbar;
 import com.android.launcher3.util.SettingsCache;
 import com.android.quickstep.SystemUiProxy;
 import com.android.quickstep.TopTaskTracker;
@@ -333,8 +334,9 @@ public class TaskbarStashController implements TaskbarControllers.LoggableTaskba
         mTaskbarBackgroundDuration = activity.getResources().getInteger(
                 R.integer.taskbar_background_duration);
         if (mActivity.isPhoneMode()) {
-            mUnstashedHeight = mActivity.getResources().getDimensionPixelSize(
-                    R.dimen.taskbar_phone_size);
+            mUnstashedHeight = mActivity.isThreeButtonNav()
+                    ? RrNavbar.buttonBarSize(mActivity.getResources())
+                    : mActivity.getResources().getDimensionPixelSize(R.dimen.taskbar_phone_size);
             mStashedHeight = SettingsCache.INSTANCE.get(mActivity).getValue(NAVIGATION_BAR_HINT_URI)
                     ? mActivity.getResources().getDimensionPixelSize(R.dimen.taskbar_stashed_size)
                     : 0;

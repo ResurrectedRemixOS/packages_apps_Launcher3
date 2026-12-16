@@ -93,6 +93,7 @@ import com.android.launcher3.util.LauncherBindableItemsContainer;
 import com.android.launcher3.util.MultiPropertyFactory;
 import com.android.launcher3.util.MultiTranslateDelegate;
 import com.android.launcher3.util.MultiValueAlpha;
+import com.android.launcher3.util.RrNavbar;
 import com.android.launcher3.util.SandboxContext;
 import com.android.quickstep.util.GroupTask;
 import com.android.quickstep.util.SingleTask;
@@ -310,7 +311,10 @@ public class TaskbarViewController implements TaskbarControllers.LoggableTaskbar
         // controllers state initialization before evaluating the feature.
         mControllers.runAfterInit(mTaskbarView::updatePinningPopupEventHandlers);
         mTaskbarView.getLayoutParams().height = mActivity.isPhoneMode()
-                ? mActivity.getResources().getDimensionPixelSize(R.dimen.taskbar_phone_size)
+                ? (mActivity.isThreeButtonNav()
+                        ? RrNavbar.buttonBarSize(mActivity.getResources())
+                        : mActivity.getResources().getDimensionPixelSize(
+                                R.dimen.taskbar_phone_size))
                 : mActivity.getDeviceProfile().getTaskbarProfile().getHeight();
         mOverflownAppsContainerController.init(viewCallbacks);
         if (enableTaskbarDragAndDrop()) {
@@ -1383,10 +1387,10 @@ public class TaskbarViewController implements TaskbarControllers.LoggableTaskbar
         }
         int taskbarWindowSize;
         if (mActivity.isPhoneMode()) {
-            taskbarWindowSize = mActivity.getResources().getDimensionPixelSize(
-                    mActivity.isThreeButtonNav()
-                            ? R.dimen.taskbar_phone_size
-                            : R.dimen.taskbar_stashed_size);
+            taskbarWindowSize = mActivity.isThreeButtonNav()
+                    ? RrNavbar.buttonBarSize(mActivity.getResources())
+                    : mActivity.getResources().getDimensionPixelSize(
+                            R.dimen.taskbar_stashed_size);
         } else {
             taskbarWindowSize = mActivity.getDefaultTaskbarWindowSize();
         }

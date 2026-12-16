@@ -11,6 +11,7 @@ public final class RrSettings {
     public static final String GESTURE_NAVBAR_LENGTH_MODE = "gesture_navbar_length_mode";
     public static final String GESTURE_NAVBAR_HEIGHT_MODE = "gesture_navbar_height_mode";
     public static final String GESTURE_NAVBAR_AUTO_HIDE = "gesture_navbar_auto_hide";
+    public static final String NAVBAR_HEIGHT = "rr_navbar_height";
     public static final String RECENTS_LOCKED_TASKS = "recents_locked_tasks";
     public static final String WORKBENCH = "rr_workbench";
     public static final String WORKBENCH_RECENTS = "rr_workbench_recents";

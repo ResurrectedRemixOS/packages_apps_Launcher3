@@ -54,12 +54,12 @@ object DimensionUtils {
             deviceProfile.deviceProperties.isDefaultLandscape ||
             !deviceProfile.deviceProperties.canNavBarMove) {
             p.x = ViewGroup.LayoutParams.MATCH_PARENT
-            p.y = res.getDimensionPixelSize(R.dimen.taskbar_phone_size)
+            p.y = RrNavbar.buttonBarSize(res)
             return p
         }
 
         // Taskbar on phone, landscape
-        p.x = res.getDimensionPixelSize(R.dimen.taskbar_phone_size)
+        p.x = RrNavbar.buttonBarSize(res)
         p.y = ViewGroup.LayoutParams.MATCH_PARENT
         return p
     }

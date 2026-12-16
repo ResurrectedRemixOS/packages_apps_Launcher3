@@ -90,6 +90,7 @@ import com.android.launcher3.util.SafeCloseable;
 import com.android.launcher3.util.SettingsCache;
 import com.android.launcher3.util.SimpleBroadcastReceiver;
 import com.android.launcher3.util.ThreadSafeRunnableList;
+import com.android.launcher3.util.RrNavbar;
 import com.android.launcher3.util.RrSettings;
 import com.android.quickstep.AllAppsActionManager;
 import com.android.quickstep.BaseContainerInterface;
@@ -162,6 +163,9 @@ public class TaskbarManagerImpl {
 
     public static final Uri NAV_BAR_LAYOUT_URI = Settings.Secure.getUriFor(
             RrSettings.NAVBAR_LAYOUT_MODE);
+
+    public static final Uri NAVBAR_HEIGHT_URI = Settings.System.getUriFor(
+            RrSettings.NAVBAR_HEIGHT);
 
     private final Context mBaseContext;
     private final int mPrimaryDisplayId;
@@ -325,6 +329,7 @@ public class TaskbarManagerImpl {
         mUnlockedIDP = unlockedIdp;
         mActivityManagerWrapper = activityManagerWrapper;
         mDesktopState = desktopState;
+        RrNavbar.readHeight(mBaseContext);
 
         // Only initialize this context when the user is truly locked. Thus, check unlock state
         // separately from mUserUnlocked, which starts at false until TIS calls onUserUnlocked().
@@ -399,6 +404,19 @@ public class TaskbarManagerImpl {
                 GESTURE_NAVBAR_AUTO_HIDE_URI, false, gestureNavbarSettingsObserver);
         cleanupTasks.addTask(getTaskbarUiThread(), () -> mBaseContext.getContentResolver()
                 .unregisterContentObserver(gestureNavbarSettingsObserver));
+
+        ContentObserver rrNavbarObserver = new ContentObserver(
+                new Handler(getTaskbarUiThread().getLooper())) {
+            @Override
+            public void onChange(boolean selfChange) {
+                RrNavbar.readHeight(mBaseContext);
+                recreateTaskbars();
+            }
+        };
+        mBaseContext.getContentResolver().registerContentObserver(
+                NAVBAR_HEIGHT_URI, false, rrNavbarObserver);
+        cleanupTasks.addTask(getTaskbarUiThread(), () -> mBaseContext.getContentResolver()
+                .unregisterContentObserver(rrNavbarObserver));
 
         SimpleBroadcastReceiver shutdownReceiver = new SimpleBroadcastReceiver(
                 mBaseContext,

@@ -180,6 +180,7 @@ import com.android.launcher3.util.FlagDebugUtils;
 import com.android.launcher3.util.LauncherBindableItemsContainer;
 import com.android.launcher3.util.MultiPropertyFactory;
 import com.android.launcher3.util.NavigationMode;
+import com.android.launcher3.util.RrNavbar;
 import com.android.launcher3.util.RunnableList;
 import com.android.launcher3.util.SettingsCache;
 import com.android.launcher3.util.SplitConfigurationOptions.SplitSelectSource;
@@ -1654,7 +1655,7 @@ public class TaskbarActivityContext extends BaseTaskbarContext {
 
         if (isPhoneMode()) {
             return isThreeButtonNav() ?
-                    resources.getDimensionPixelSize(R.dimen.taskbar_phone_size) :
+                    RrNavbar.buttonBarSize(resources) :
                     SettingsCache.INSTANCE.get(this).getValue(NAVIGATION_BAR_HINT_URI) ?
                     resources.getDimensionPixelSize(R.dimen.taskbar_stashed_size) :
                     0;
