@@ -417,6 +417,10 @@ public class TaskbarNavButtonController implements TaskbarControllers.LoggableTa
         executeBack(keyEvent);
     }
 
+    void sendRrArrowKey(int keyCode) {
+        mSystemUiProxy.onKeyEvent(keyCode, mDisplayId);
+    }
+
     private void executeBack(@Nullable KeyEvent keyEvent) {
         if (keyEvent == null || (keyEvent.getAction() == ACTION_UP && !keyEvent.isCanceled())) {
             logEvent(LAUNCHER_TASKBAR_BACK_BUTTON_TAP);

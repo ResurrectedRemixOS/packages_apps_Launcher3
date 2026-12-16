@@ -128,4 +128,8 @@
     <string name="big_folder_small_nine_title">Small folders</string>
     <string name="big_folder_small_nine_on">Show 9 apps on the home screen</string>
     <string name="big_folder_small_nine_off">Show 4 apps</string>
+
+    <!-- 3-button bar: arrow keys shown while typing -->
+    <string name="taskbar_button_rr_arrow_left">Move cursor left</string>
+    <string name="taskbar_button_rr_arrow_right">Move cursor right</string>
 </resources>

@@ -170,6 +170,9 @@ public class TaskbarManagerImpl {
     public static final Uri NAVBAR_TINT_URI = Settings.System.getUriFor(
             RrSettings.NAVBAR_TINT);
 
+    public static final Uri NAVBAR_ARROWS_URI = LineageSettings.System.getUriFor(
+            LineageSettings.System.NAVIGATION_BAR_MENU_ARROW_KEYS);
+
     private final Context mBaseContext;
     private final int mPrimaryDisplayId;
     private final TaskbarNavButtonCallbacks mNavCallbacks;
@@ -420,6 +423,8 @@ public class TaskbarManagerImpl {
                 NAVBAR_HEIGHT_URI, false, rrNavbarObserver);
         mBaseContext.getContentResolver().registerContentObserver(
                 NAVBAR_TINT_URI, false, rrNavbarObserver);
+        mBaseContext.getContentResolver().registerContentObserver(
+                NAVBAR_ARROWS_URI, false, rrNavbarObserver);
         cleanupTasks.addTask(getTaskbarUiThread(), () -> mBaseContext.getContentResolver()
                 .unregisterContentObserver(rrNavbarObserver));
 

@@ -87,6 +87,7 @@ import android.view.MotionEvent;
 import android.view.SoundEffectConstants;
 import android.view.View;
 import android.view.View.OnAttachStateChangeListener;
+import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.view.WindowManager;
@@ -109,6 +110,7 @@ import com.android.launcher3.taskbar.bubbles.BubbleBarController;
 import com.android.launcher3.taskbar.navbutton.NavButtonLayoutFactory;
 import com.android.launcher3.taskbar.navbutton.NavButtonLayoutFactory.NavButtonLayoutter;
 import com.android.launcher3.taskbar.navbutton.NearestTouchFrame;
+import com.android.launcher3.taskbar.navbutton.PhonePortraitNavLayoutter;
 import com.android.launcher3.util.DimensionUtils;
 import com.android.launcher3.util.LockedUserState;
 import com.android.launcher3.util.MultiPropertyFactory.MultiProperty;
@@ -132,6 +134,8 @@ import java.util.ArrayList;
 import java.util.StringJoiner;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.IntPredicate;
+
+import lineageos.providers.LineageSettings;
 
 /**
  * Controller for managing nav bar buttons in taskbar
@@ -212,6 +216,9 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
     private final int mRrTint;
     private final int mRrAccentLight;
     private final int mRrAccentDark;
+    private final boolean mRrArrows;
+    private ImageView mRrStartArrow;
+    private ImageView mRrEndArrow;
     /** Color to use for navbar buttons, if they are on on a Taskbar surface background. */
     private final int mOnBackgroundIconColor;
     private final boolean mIsExpressiveThemeEnabled;
@@ -304,6 +311,9 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
         mRrTint = context.isPhoneMode() ? RrNavbar.tint(context) : RrNavbar.TINT_OFF;
         mRrAccentLight = context.getColor(android.R.color.system_accent1_200);
         mRrAccentDark = context.getColor(android.R.color.system_accent1_400);
+        mRrArrows = context.isPhoneMode() && LineageSettings.System.getInt(
+                context.getContentResolver(),
+                LineageSettings.System.NAVIGATION_BAR_MENU_ARROW_KEYS, 0) == 1;
         mOnBackgroundIconColor = Utilities.isDarkTheme(context)
                 ? context.getColor(R.color.taskbar_nav_icon_light_color)
                 : context.getColor(R.color.taskbar_nav_icon_dark_color);
@@ -357,7 +367,8 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
             // A11y and IME Switcher buttons overlap on phone mode, show only a11y if both visible.
             mPropertyHolders.add(new StatePropertyHolder(mImeSwitcherButton,
                     flags -> (flags & FLAG_IME_SWITCHER_BUTTON_VISIBLE) != 0
-                            && !(isPhoneMode && (flags & FLAG_A11Y_VISIBLE) != 0)));
+                            && !(isPhoneMode && (flags & FLAG_A11Y_VISIBLE) != 0)
+                            && !isRrEndArrowShown(flags)));
         }
 
         mPropertyHolders.add(new StatePropertyHolder(
@@ -563,6 +574,8 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
                     flags -> (flags & FLAG_A11Y_VISIBLE) != 0));
         }
 
+        initRrArrows(navButtonController);
+
         mSpace = new Space(mNavButtonsView.getContext());
         mSpace.setOnClickListener(view -> navButtonController.onButtonClick(BUTTON_SPACE, view));
         mSpace.setOnLongClickListener(view ->
@@ -571,11 +584,13 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
         mSettingCacheSafeCloseable = SettingsCache.INSTANCE.get(mContext)
                 .getListenableRef(mButtonOrderChangedUri).forEach(
                         getTaskbarUiThread(), (isEnabled) -> {
-                            getLayoutterForCurrentState().layoutButtons(
+                            NavButtonLayoutter layoutter = getLayoutterForCurrentState();
+                            layoutter.layoutButtons(
                                     mContext,
                                     isA11yButtonPersistent(),
                                     isA11yButtonVisible(),
                                     isMoreOptionsButtonVisible());
+                            placeRrArrows(layoutter);
                             return null;
                         });
     }
@@ -1135,6 +1150,88 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
         return buttonView;
     }
 
+    private void initRrArrows(TaskbarNavButtonController navButtonController) {
+        if (!mRrArrows || !mContext.isPhoneButtonNavMode() || mIsImeRenderingNavButtons) {
+            return;
+        }
+        boolean rtl = Utilities.isRtl(mContext.getResources());
+        mRrStartArrow = addRrArrow(R.drawable.ic_sysbar_rr_arrow_start,
+                rtl ? KeyEvent.KEYCODE_DPAD_RIGHT : KeyEvent.KEYCODE_DPAD_LEFT,
+                navButtonController);
+        mRrEndArrow = addRrArrow(R.drawable.ic_sysbar_rr_arrow_end,
+                rtl ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT,
+                navButtonController);
+        mPropertyHolders.add(new StatePropertyHolder(mRrStartArrow,
+                flags -> (flags & FLAG_IME_VISIBLE) != 0));
+        mPropertyHolders.add(new StatePropertyHolder(mRrEndArrow, this::isRrEndArrowShown));
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
+    private ImageView addRrArrow(@DrawableRes int drawableId, int keyCode,
+            TaskbarNavButtonController navButtonController) {
+        ImageView arrow = addButton(mStartContextualContainer, View.NO_ID,
+                R.layout.taskbar_contextual_button);
+        arrow.setImageResource(drawableId);
+        arrow.setContentDescription(mContext.getString(keyCode == KeyEvent.KEYCODE_DPAD_LEFT
+                ? R.string.taskbar_button_rr_arrow_left
+                : R.string.taskbar_button_rr_arrow_right));
+        Runnable repeat = new Runnable() {
+            @Override
+            public void run() {
+                if (arrow.isShown() && arrow.isPressed()) {
+                    navButtonController.sendRrArrowKey(keyCode);
+                    mHandler.postDelayed(this, ViewConfiguration.getKeyRepeatDelay());
+                }
+            }
+        };
+        arrow.setOnClickListener(v -> navButtonController.sendRrArrowKey(keyCode));
+        arrow.setOnTouchListener((v, event) -> {
+            switch (event.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    v.setPressed(true);
+                    v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY,
+                            HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
+                    navButtonController.sendRrArrowKey(keyCode);
+                    mHandler.postDelayed(repeat, ViewConfiguration.getKeyRepeatTimeout());
+                    break;
+                case MotionEvent.ACTION_UP:
+                case MotionEvent.ACTION_CANCEL:
+                    v.setPressed(false);
+                    mHandler.removeCallbacks(repeat);
+                    break;
+            }
+            return true;
+        });
+        return arrow;
+    }
+
+    private boolean isRrEndArrowShown(int flags) {
+        return mRrEndArrow != null && mRrEndArrow.getParent() != null
+                && (flags & FLAG_IME_VISIBLE) != 0 && (flags & FLAG_A11Y_VISIBLE) == 0;
+    }
+
+    private void placeRrArrows(NavButtonLayoutter layoutter) {
+        if (mRrStartArrow == null) {
+            return;
+        }
+        boolean bottom = layoutter instanceof PhonePortraitNavLayoutter;
+        placeRrArrow(mRrStartArrow, bottom ? mStartContextualContainer : null);
+        placeRrArrow(mRrEndArrow, bottom ? mEndContextualContainer : null);
+    }
+
+    private static void placeRrArrow(ImageView arrow, @Nullable ViewGroup parent) {
+        if (arrow.getParent() == parent) {
+            return;
+        }
+        if (arrow.getParent() != null) {
+            ((ViewGroup) arrow.getParent()).removeView(arrow);
+        }
+        if (parent != null) {
+            parent.addView(arrow, new FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT,
+                    Gravity.CENTER));
+        }
+    }
+
     public boolean isEventOverAnyItem(MotionEvent ev) {
         return mFloatingRotationButtonBounds.contains((int) ev.getX(), (int) ev.getY());
     }
@@ -1189,6 +1286,7 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
 
         navButtonLayoutter.layoutButtons(mContext, isA11yButtonPersistent(),
                 isA11yButtonVisible(), isMoreOptionsButtonVisible());
+        placeRrArrows(navButtonLayoutter);
         updateButtonsBackground();
         updateNavButtonColor();
     }
