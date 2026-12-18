@@ -68,7 +68,7 @@ class TrustAppsAdapter extends RecyclerView.Adapter<TrustAppsAdapter.ViewHolder>
     public interface Listener {
         void onHiddenItemChanged(@NonNull TrustComponent component);
 
-        void onAppLockSettingsRequested();
+        void onAppLockToggleRequested(@NonNull TrustComponent component);
     }
 
     class ViewHolder extends RecyclerView.ViewHolder {
@@ -120,10 +120,7 @@ class TrustAppsAdapter extends RecyclerView.Adapter<TrustAppsAdapter.ViewHolder>
                 }
             });
 
-            mProtectedView.setOnClickListener(v -> {
-                // AppLockActivity is not exported, so its state is managed exclusively by Settings.
-                mListener.onAppLockSettingsRequested();
-            });
+            mProtectedView.setOnClickListener(v -> mListener.onAppLockToggleRequested(component));
         }
 
         private void updateHiddenList(int position, TrustComponent component) {

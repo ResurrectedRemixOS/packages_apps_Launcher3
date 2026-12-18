@@ -15,12 +15,14 @@
  */
 package com.android.launcher3.lineage.trust;
 
+import android.app.ActivityOptions;
 import android.app.AlertDialog;
-import android.content.Intent;
+import android.app.PendingIntent;
+import android.content.IntentSender;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.UserHandle;
-import android.provider.Settings;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -43,6 +45,7 @@ import com.android.launcher3.R;
 import com.android.internal.content.PackageMonitor;
 import com.android.launcher3.lineage.trust.db.TrustComponent;
 import com.android.launcher3.lineage.trust.db.TrustDatabaseHelper;
+import com.android.launcher3.util.Executors;
 
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
 
@@ -53,6 +56,7 @@ public class TrustAppsActivity extends CollapsingToolbarBaseActivity implements
         LoadTrustComponentsTask.Callback,
         UpdateItemTask.UpdateCallback {
 
+    private static final String TAG = "TrustAppsActivity";
     private static final String KEY_TRUST_ONBOARDING = "pref_trust_onboarding";
 
     private RecyclerView mRecyclerView;
@@ -136,9 +140,40 @@ public class TrustAppsActivity extends CollapsingToolbarBaseActivity implements
     }
 
     @Override
-    public void onAppLockSettingsRequested() {
-        startActivity(new Intent(Settings.ACTION_SECURITY_SETTINGS)
-                .setPackage("com.android.settings"));
+    public void onAppLockToggleRequested(@NonNull TrustComponent component) {
+        // Same system confirmation as the long-press App Lock shortcut; the Security page
+        // this used to open has no App Lock entry.
+        final String pkgName = component.getPackageName();
+        final boolean enable = !component.isAppLockEnabled();
+        Executors.THREAD_POOL_EXECUTOR.execute(() -> {
+            PendingIntent intent = null;
+            try {
+                intent = getPackageManager().getEnableAppLockIntentForPackage(pkgName, enable);
+            } catch (RuntimeException e) {
+                Log.w(TAG, "No App Lock intent for " + pkgName, e);
+            }
+            final PendingIntent appLockIntent = intent;
+            runOnUiThread(() -> sendAppLockIntent(appLockIntent));
+        });
+    }
+
+    private void sendAppLockIntent(@Nullable PendingIntent intent) {
+        if (isFinishing() || isDestroyed()) {
+            return;
+        }
+        if (intent != null) {
+            try {
+                startIntentSender(intent.getIntentSender(), null, 0, 0, 0,
+                        ActivityOptions.makeBasic().setPendingIntentBackgroundActivityStartMode(
+                                ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOW_IF_VISIBLE)
+                                .toBundle());
+                return;
+            } catch (IntentSender.SendIntentException e) {
+                Log.w(TAG, "Failed to open App Lock", e);
+            }
+        }
+        // No intent means the state already matches; the list is stale.
+        loadComponents();
     }
 
     @Override
