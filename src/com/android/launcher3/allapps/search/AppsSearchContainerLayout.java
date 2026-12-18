@@ -330,7 +330,8 @@ public class AppsSearchContainerLayout extends ExtendedEditText
     }
 
     private void showSortingOptions() {
-        PopupMenu popup = new PopupMenu(getContext(), this, android.view.Gravity.END);
+        PopupMenu popup = new PopupMenu(getContext(), this, android.view.Gravity.END, 0,
+                R.style.DrawerSortPopupMenu);
         popup.getMenu().add(0, 0, 0, getContext().getString(R.string.sort_alphabetical));
         popup.getMenu().add(0, 1, 1, getContext().getString(R.string.sort_install_date));
         popup.getMenu().add(0, 2, 2, getContext().getString(R.string.sort_usage));

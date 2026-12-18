@@ -649,4 +649,11 @@
         <item name="qsbIconTintTertiary">@color/qsb_tertiary</item>
     </style>
 
+    <!-- App drawer sort menu. Any set offset will do: left at 0, the background's padding
+         pulls the menu onto the search bar. -->
+    <style name="DrawerSortPopupMenu" parent="@android:style/Widget.DeviceDefault.PopupMenu">
+        <item name="android:popupBackground">@drawable/drawer_sort_popup_background</item>
+        <item name="android:dropDownVerticalOffset">1dp</item>
+    </style>
+
 </resources>
