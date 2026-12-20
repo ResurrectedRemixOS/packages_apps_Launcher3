@@ -3,7 +3,11 @@
 
     <include domain="database" path="launcher.db" />
     <include domain="database" path="launcher_5_by_8.db" />
+    <include domain="database" path="launcher_5_by_7.db" />
+    <include domain="database" path="launcher_6_by_6.db" />
     <include domain="database" path="launcher_6_by_5.db" />
+    <include domain="database" path="launcher_6_by_7.db" />
+    <include domain="database" path="launcher_6_by_10.db" />
     <include domain="database" path="launcher_5_by_6.db" />
     <include domain="database" path="launcher_4_by_6.db" />
     <include domain="database" path="launcher_4_by_5.db" />
@@ -17,6 +21,7 @@
     <include domain="database" path="launcher_13_by_6.db" />
     <include domain="database" path="launcher_16_by_8.db" />
     <include domain="database" path="launcher_22_by_11.db" />
+    <include domain="database" path="trust_apps_db" />
     <include domain="sharedpref" path="com.android.launcher3.prefs.xml" />
     <include domain="file" path="downgrade_schema.json" />
 
