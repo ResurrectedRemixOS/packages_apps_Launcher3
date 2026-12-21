@@ -45,6 +45,7 @@ import com.android.launcher3.util.Executors
 import com.android.launcher3.util.LayoutImportExportHelper
 import com.android.launcher3.widget.LauncherWidgetHolder
 import java.util.concurrent.Executor
+import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
 /**
@@ -228,7 +229,7 @@ constructor(
                 val resultFuture = layoutImportExportHelper.exportModelDbAsXmlFuture()
                 Bundle().apply {
                     try {
-                        putString(KEY_LAYOUT, resultFuture.get())
+                        putString(KEY_LAYOUT, resultFuture.get(EXPORT_TIMEOUT_S, TimeUnit.SECONDS))
                         putString(KEY_RESULT, SUCCESS)
                     } catch (e: Exception) {
                         putString(KEY_RESULT, FAILURE)
@@ -245,6 +246,7 @@ constructor(
 
     companion object {
         private const val TAG = "ModelProvider"
+        private const val EXPORT_TIMEOUT_S = 30L
 
         // Method API For Provider#call method.
         const val METHOD_EXPORT_LAYOUT_XML = "EXPORT_LAYOUT_XML"

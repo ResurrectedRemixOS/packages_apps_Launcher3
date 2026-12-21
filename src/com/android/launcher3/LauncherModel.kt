@@ -217,6 +217,15 @@ constructor(
         synchronized(mLock) { if (!isActive()) startLoader("activate") }
     }
 
+    fun whenLoaded(): CompletionStage<Unit> =
+        synchronized(mLock) {
+            when {
+                mLoaderTask != null -> mLoadCompleteFuture
+                mModelLoaded -> CompletableFuture.completedFuture(Unit)
+                else -> startLoader("whenLoaded")
+            }
+        }
+
     /** Starts the loader, and returns a completion stage indicating when the loading is complete */
     fun startLoader(callerName: String): CompletionStage<Unit> = startLoader(callerName, arrayOf())
 

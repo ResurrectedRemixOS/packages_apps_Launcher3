@@ -83,7 +83,9 @@ constructor(
 
     fun exportModelDbAsXmlFuture(): CompletableFuture<String> {
         val future = CompletableFuture<String>()
-        exportModelDbAsXml { xmlString -> future.complete(xmlString) }
+        model.whenLoaded().thenRun {
+            exportModelDbAsXml { xmlString -> future.complete(xmlString) }
+        }
         return future
     }
 
