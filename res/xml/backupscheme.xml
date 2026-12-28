@@ -8,6 +8,9 @@
     <include domain="database" path="launcher_6_by_5.db" />
     <include domain="database" path="launcher_6_by_7.db" />
     <include domain="database" path="launcher_6_by_10.db" />
+    <include domain="database" path="launcher_5_by_9.db" />
+    <include domain="database" path="launcher_5_by_10.db" />
+    <include domain="database" path="launcher_6_by_9.db" />
     <include domain="database" path="launcher_5_by_6.db" />
     <include domain="database" path="launcher_4_by_6.db" />
     <include domain="database" path="launcher_4_by_5.db" />
