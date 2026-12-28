@@ -16,6 +16,8 @@
 package com.android.quickstep;
 
 import static android.app.WindowConfiguration.ACTIVITY_TYPE_HOME;
+import static android.app.WindowConfiguration.ACTIVITY_TYPE_STANDARD;
+import static android.app.WindowConfiguration.WINDOWING_MODE_FULLSCREEN;
 import static android.app.WindowConfiguration.WINDOWING_MODE_FREEFORM;
 import static android.view.Surface.ROTATION_0;
 import static android.view.Surface.ROTATION_270;
@@ -84,6 +86,8 @@ import android.graphics.PointF;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.os.IBinder;
+import android.os.UserHandle;
+import android.provider.Settings;
 import android.util.Log;
 import android.util.Pair;
 import android.util.TimeUtils;
@@ -121,6 +125,7 @@ import com.android.launcher3.LauncherPrefs;
 import com.android.launcher3.R;
 import com.android.launcher3.Utilities;
 import com.android.launcher3.anim.AnimationSuccessListener;
+import com.android.internal.policy.RrAnimationStyle;
 import com.android.launcher3.anim.AnimatorPlaybackController;
 import com.android.launcher3.compat.AccessibilityManagerCompat;
 import com.android.launcher3.dagger.LauncherComponentProvider;
@@ -164,6 +169,7 @@ import com.android.quickstep.util.StaggeredWorkspaceAnim;
 import com.android.quickstep.util.SurfaceTransaction;
 import com.android.quickstep.util.SurfaceTransactionApplier;
 import com.android.quickstep.util.SwipePipToHomeAnimator;
+import com.android.quickstep.util.RrHomeGestureEffect;
 import com.android.quickstep.util.TaskViewSimulator;
 import com.android.quickstep.util.TransformParams;
 import com.android.quickstep.views.DesktopTaskView;
@@ -1940,6 +1946,13 @@ public abstract class AbsSwipeUpHandler<
                     && runningTaskTarget.taskInfo.pictureInPictureParams.isAutoEnterEnabled()
                     && !swipeUpInDesktopWindowing;
 
+            // Only replace the final, committed HOME animation. Split-screen, PiP,
+            // overview, quick-switch and canceled gestures never enter this path.
+            if (tryStartRrHomeEffect(start, velocityPxPerMs, runningTaskTarget,
+                    appCanEnterPip)) {
+                return;
+            }
+
             HomeAnimationFactory homeAnimFactory = createHomeAnimationFactory(
                     cookies,
                     duration,
@@ -2133,6 +2146,108 @@ public abstract class AbsSwipeUpHandler<
             animatorSet.start();
             mRunningWindowAnim = new RunningWindowAnim[]{RunningWindowAnim.wrap(animatorSet)};
         }
+    }
+
+    /** Launcher3 supplies a workspace-only factory and overlay host. Other Home providers
+     * retain their native gesture animation. */
+    @Nullable
+    protected HomeAnimationFactory createRrHomeAnimationFactory() {
+        return null;
+    }
+
+    @Nullable
+    protected ViewGroup getRrHomeEffectHost() {
+        return null;
+    }
+
+    private boolean tryStartRrHomeEffect(float start, PointF velocity, RemoteAnimationTarget task,
+            boolean appCanEnterPip) {
+        if (mGestureState.getEndTarget() != HOME || appCanEnterPip || mIsSwipeForSplit
+                || mRemoteTargetHandles.length != 1 || mRecentsAnimationController == null
+                || mRecentsAnimationTargets == null || mRecentsAnimationTargets.apps.length != 1
+                || task == null || task.taskInfo == null
+                || task.isTranslucent || task.leash == null || !task.leash.isValid()
+                || task.taskInfo.getActivityType() != ACTIVITY_TYPE_STANDARD
+                || task.taskInfo.getWindowingMode() != WINDOWING_MODE_FULLSCREEN
+                || task.rotationChange != 0
+                || (mRecentsView != null
+                        && mRecentsView.getCurrentPage() != mRecentsView.getRunningTaskIndex())
+                || Settings.Global.getFloat(mContext.getContentResolver(),
+                        Settings.Global.TRANSITION_ANIMATION_SCALE, 1f) == 0f
+                || !ValueAnimator.areAnimatorsEnabled()) return false;
+        int style = RrAnimationStyle.style(mContext, RrAnimationStyle.WINDOW_EXIT,
+                UserHandle.myUserId());
+        if (style == RrAnimationStyle.DEFAULT) return false;
+        ViewGroup host = getRrHomeEffectHost();
+        if (host == null || !host.isAttachedToWindow() || host.getWidth() == 0
+                || host.getHeight() == 0) return false;
+        HomeAnimationFactory factory = createRrHomeAnimationFactory();
+        if (factory == null) return false;
+        int speed = RrAnimationStyle.speed(mContext, RrAnimationStyle.WINDOW_SPEED,
+                UserHandle.myUserId());
+        RemoteTargetHandle handle = mRemoteTargetHandles[0];
+        updateProgressForStartRect(new Matrix[1], start);
+        TaskViewSimulator simulator = handle.getTaskViewSimulator();
+        Rect crop = new Rect();
+        new RectF(simulator.getCurrentCropRect()).roundOut(crop);
+        if (crop.isEmpty()) return false;
+
+        mIsSwipingPipToHome = false;
+        mSwipePipToHomeAnimator = null;
+        if (mSwipePipToHomeReleaseCheck != null) {
+            mSwipePipToHomeReleaseCheck.setCanRelease(true);
+            mSwipePipToHomeReleaseCheck = null;
+        }
+        AnimatorPlaybackController home = factory.createActivityAnimationToHome();
+        ValueAnimator effect = new RrHomeGestureEffect(host, task, handle.getTransformParams(),
+                simulator.getCurrentMatrix(), crop, simulator.getCurrentCornerRadius(),
+                style, speed).createAnimator();
+        SurfaceReleaseCheck release = new SurfaceReleaseCheck();
+        release.setCanRelease(false);
+        mRecentsAnimationTargets.addReleaseCheck(release);
+        effect.addUpdateListener(anim -> {
+            float p = anim.getAnimatedFraction();
+            home.setPlayFraction(p);
+            updateSysUiFlags(Math.max(p, getCurrentShiftValue()));
+        });
+        effect.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationStart(Animator animation) {
+                home.dispatchOnStart();
+            }
+
+            @Override
+            public void onAnimationCancel(Animator animation) {
+                factory.onCancel();
+            }
+
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                release.setCanRelease(true);
+            }
+        });
+        effect.addListener(getWindowAnimationToHomeListener());
+        effect.addListener(new AnimationSuccessListener() {
+            @Override
+            public void onAnimationSuccess(Animator animation) {
+                home.getAnimationPlayer().end();
+                if (mRecentsAnimationController != null) {
+                    mGestureState.setState(STATE_END_TARGET_ANIMATION_FINISHED);
+                }
+            }
+        });
+        mRunningWindowAnim = new RunningWindowAnim[]{RunningWindowAnim.wrap(effect)};
+        factory.setSwipeVelocity(velocity.y);
+        factory.playAtomicAnimation(velocity.y);
+        mLauncherTransitionController = null;
+        if (mRecentsView != null) {
+            AnimatorSet animatorSet = new AnimatorSet();
+            mRecentsView.onPrepareGestureEndAnimation(animatorSet, HOME,
+                    mRemoteTargetHandles, /* isHandlingAtomicEvent= */ true);
+            animatorSet.setDuration(0).start();
+        }
+        effect.start();
+        return true;
     }
 
     private void handOffAnimation(PointF velocityPxPerMs) {

@@ -38,6 +38,7 @@ import android.util.Size;
 import android.view.DisplayCutout;
 import android.view.RemoteAnimationTarget;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowInsets;
 
 import androidx.annotation.NonNull;
@@ -115,6 +116,20 @@ public class LauncherSwipeHandlerV2 extends AbsSwipeUpHandler<
                 displayId);
     }
 
+
+    @Override
+    protected HomeAnimationFactory createRrHomeAnimationFactory() {
+        if (mContainer == null) return null;
+        mContainer.getRootView().setForceHideBackArrow(true);
+        // No competing icon/widget/Island landing morph: the Studio effect owns the closing app.
+        // The native factory below remains unchanged when Studio is off or Default is selected.
+        return new LauncherHomeAnimationFactory();
+    }
+
+    @Override
+    protected ViewGroup getRrHomeEffectHost() {
+        return mContainer == null ? null : mContainer.getDragLayer();
+    }
 
     @Override
     protected HomeAnimationFactory createHomeAnimationFactory(
