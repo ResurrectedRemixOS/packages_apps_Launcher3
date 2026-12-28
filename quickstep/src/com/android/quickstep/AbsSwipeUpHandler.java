@@ -86,7 +86,6 @@ import android.graphics.PointF;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.os.IBinder;
-import android.os.UserHandle;
 import android.provider.Settings;
 import android.util.Log;
 import android.util.Pair;
@@ -2175,16 +2174,14 @@ public abstract class AbsSwipeUpHandler<
                 || Settings.Global.getFloat(mContext.getContentResolver(),
                         Settings.Global.TRANSITION_ANIMATION_SCALE, 1f) == 0f
                 || !ValueAnimator.areAnimatorsEnabled()) return false;
-        int style = RrAnimationStyle.style(mContext, RrAnimationStyle.WINDOW_EXIT,
-                UserHandle.myUserId());
+        int style = RrAnimationStyle.style(mContext, RrAnimationStyle.WINDOW_EXIT);
         if (style == RrAnimationStyle.DEFAULT) return false;
         ViewGroup host = getRrHomeEffectHost();
         if (host == null || !host.isAttachedToWindow() || host.getWidth() == 0
                 || host.getHeight() == 0) return false;
         HomeAnimationFactory factory = createRrHomeAnimationFactory();
         if (factory == null) return false;
-        int speed = RrAnimationStyle.speed(mContext, RrAnimationStyle.WINDOW_SPEED,
-                UserHandle.myUserId());
+        int speed = RrAnimationStyle.speed(mContext, RrAnimationStyle.WINDOW_SPEED);
         RemoteTargetHandle handle = mRemoteTargetHandles[0];
         updateProgressForStartRect(new Matrix[1], start);
         TaskViewSimulator simulator = handle.getTaskViewSimulator();

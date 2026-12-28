@@ -176,6 +176,7 @@ public final class RrHomeGestureEffect {
     private void removeSnapshot() {
         if (mSnapshot != null) {
             mHost.getOverlay().remove(mSnapshot);
+            mSnapshot.recycle();
             mSnapshot = null;
         }
     }
@@ -190,27 +191,20 @@ public final class RrHomeGestureEffect {
         private final Bitmap mBitmap;
         private final Matrix mDraw;
         private final Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-        private final RuntimeShader mMask;
+        private final int mStyle;
         private final RrFracture mFracture;
+        private RuntimeShader mMask;
         private float mVisibility = 1f;
 
         SnapshotView(Context context, Bitmap bitmap, Matrix draw, int style) {
             super(context);
             mBitmap = bitmap;
             mDraw = draw;
-            mFracture = style == RrAnimationStyle.FRACTURE ? new RrFracture(bitmap) : null;
-            int accent = RrAnimationStyle.gravityAccent(context);
-            mMask = switch (style) {
-                case RrAnimationStyle.FRACTURE -> null;
-                case RrAnimationStyle.PIXEL_DISSOLVE -> RrAnimationStyle.pixelMask();
-                case RrAnimationStyle.LIQUID_PEEL -> RrAnimationStyle.liquidPeelMask();
-                case RrAnimationStyle.GRAVITY_WELL -> RrAnimationStyle.gravityWellMask(accent);
-                case RrAnimationStyle.PRISM_SHIFT -> RrAnimationStyle.prismShiftMask(accent);
-                case RrAnimationStyle.DOMINO -> RrAnimationStyle.dominoMask(accent);
-                case RrAnimationStyle.INK_BLEED -> RrAnimationStyle.inkBleedMask(accent);
-                case RrAnimationStyle.TIME_ECHO -> RrAnimationStyle.timeEchoMask(accent);
-                default -> null;
-            };
+            mStyle = style;
+            int accent = RrAnimationStyle.accent(context);
+            mFracture = style == RrAnimationStyle.FRACTURE ? new RrFracture(bitmap, accent) : null;
+            mMask = mFracture == null && RrAnimationStyle.isSurfaceStyle(style)
+                    ? RrAnimationStyle.obtainMask(style, accent) : null;
             if (mMask != null) {
                 mMask.setFloatUniform("size", bitmap.getWidth(), bitmap.getHeight());
                 mMask.setInputShader("page", new BitmapShader(bitmap,
@@ -218,6 +212,13 @@ public final class RrHomeGestureEffect {
                 mPaint.setShader(mMask);
             }
             setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+        }
+
+        void recycle() {
+            if (mMask == null) return;
+            mPaint.setShader(null);
+            RrAnimationStyle.recycleMask(mStyle, mMask);
+            mMask = null;
         }
 
         void setVisibilityProgress(float visibility) {
