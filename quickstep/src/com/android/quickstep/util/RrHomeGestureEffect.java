@@ -46,6 +46,7 @@ public final class RrHomeGestureEffect {
     private final int mStyle;
     private final int mSpeed;
     private SnapshotView mSnapshot;
+    private ValueAnimator mAnimator;
     private boolean mReady;
     private boolean mDecided;
     private boolean mUseSnapshot;
@@ -72,6 +73,7 @@ public final class RrHomeGestureEffect {
         final Transformation frame = new Transformation();
         final Matrix matrix = new Matrix();
         ValueAnimator animator = ValueAnimator.ofFloat(0f, 1f);
+        mAnimator = animator;
         animator.setDuration(RrAnimationStyle.duration(RrAnimationStyle.WINDOW_DURATION_MS, mSpeed));
         animator.setInterpolator(new LinearInterpolator());
         if (surface && mHost.isHardwareAccelerated() && !mCrop.isEmpty()
@@ -164,7 +166,13 @@ public final class RrHomeGestureEffect {
             mHost.getOverlay().add(mSnapshot);
             // Hide the live app only once a matching screenshot frame is committed.
             mHost.getViewTreeObserver().registerFrameCommitCallback(() ->
-                    mMain.post(() -> { if (!mClosed && !mDecided) mReady = true; }));
+                    mMain.post(() -> {
+                        if (mClosed || mDecided) return;
+                        mReady = true;
+                        if (mAnimator.isStarted() && !mAnimator.isRunning()) {
+                            mAnimator.setCurrentFraction(0f);
+                        }
+                    }));
             mSnapshot.invalidate();
             mHost.invalidate();
         } catch (RuntimeException e) {
