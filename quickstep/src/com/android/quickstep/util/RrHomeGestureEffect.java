@@ -132,7 +132,7 @@ public final class RrHomeGestureEffect {
     private void capture() {
         try {
             var args = new ScreenCaptureInternal.LayerCaptureArgs.Builder(mTarget.leash)
-                    .setChildrenOnly(true)
+                    .setChildrenOnly(false)
                     .setSourceCrop(mCrop)
                     .setSecureContentPolicy(ScreenCaptureParams.SECURE_CONTENT_POLICY_THROW_EXCEPTION)
                     .setProtectedContentPolicy(
